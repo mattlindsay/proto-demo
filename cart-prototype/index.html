@@ -562,15 +562,16 @@ p{margin:0;}
   .addr .add { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 8px 0; font-weight: 600; font-size: 16px; line-height: 24px; color: #008446; text-align: left; }
   .addr .add img { width: 24px; height: 24px; }
   .addr .af { flex: none; border-top: 1px solid var(--border-weak); padding: 16px; background: #fff; }   /* same as the Reserve bar (.pf) */
-  /* Ribbon flow (Figma 737:59911): no button until a different address is picked; it slides up like the Reserve bar */
-  .addr.no-back .ab { padding-bottom: 96px; }
-  .addr.no-back .af { position: absolute; left: 0; right: 0; bottom: 0;
+  /* Footer slides up like the Reserve bar: from Edit ("Select address") once the addresses have loaded;
+     from the ribbon ("Save and continue") only once a different address is picked (Figma 737:59911) */
+  .addr .ab { padding-bottom: 96px; }
+  .addr .af { position: absolute; left: 0; right: 0; bottom: 0;
     transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s; }
-  .addr.no-back.pristine .af { transform: translateY(100%); visibility: hidden;
+  .addr.loading .af, .addr.no-back.pristine .af { transform: translateY(100%); visibility: hidden;
     transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s linear .34s; }
   @media (prefers-reduced-motion: reduce) {
-    .addr.no-back .af, .addr.no-back.pristine .af { transform: none; transition: opacity .12s ease, visibility 0s; }
-    .addr.no-back.pristine .af { opacity: 0; transition: opacity .12s ease, visibility 0s linear .12s; }
+    .addr .af, .addr.loading .af, .addr.no-back.pristine .af { transform: none; transition: opacity .12s ease, visibility 0s; }
+    .addr.loading .af, .addr.no-back.pristine .af { opacity: 0; transition: opacity .12s ease, visibility 0s linear .12s; }
   }
   .addr .af button { width: 100%; height: 48px; border-radius: 8px; background: #008446; color: #fff; font-size: 16px; line-height: 24px; font-weight: 500; }
   .addr .af button:hover { background: #0d5127; }
@@ -593,7 +594,7 @@ p{margin:0;}
 
   /* Edit → Select delivery address "smart animate" (View Transitions). Names only exist while the morph runs,
      and only on the side that's showing, so each pair is unique: Deliver to row ↔ selected card, title ↔ title,
-     back/close ↔ back/close, Reserve ↔ Select address. Sharp ease-out: fast start, soft settle. */
+     back/close ↔ back/close, Reserve ↔ Save and continue. Sharp ease-out: fast start, soft settle. */
   html.vt-addr #drawer:not(.addr-open) #locDelivery,
   html.vt-addr #drawer.addr-open .ar.cur { view-transition-name: addr-card; }
   html.vt-addr #drawer:not(.addr-open) #timePanel .pt-t,
@@ -603,7 +604,7 @@ p{margin:0;}
   html.vt-addr #drawer:not(.addr-open) #panelClose,
   html.vt-addr #drawer.addr-open #addrClose { view-transition-name: ph-close; }
   html.vt-addr #drawer:not(.addr-open) #timePanel .pf.show button,
-  html.vt-addr #drawer.addr-open #addrSelect { view-transition-name: panel-cta; }
+  html.vt-addr #drawer.addr-open #addrPanel:not(.loading) #addrSelect { view-transition-name: panel-cta; }
   html.vt-addr #drawer.addr-open #addrPanel h3 { view-transition-name: addr-label; }
   html.vt-addr #drawer.addr-open #addrPanel .sk { view-transition-name: addr-rest; }
   .pt-t { display: inline-block; }
@@ -631,6 +632,7 @@ p{margin:0;}
   .pc { flex: 1; overflow-y: auto; padding-bottom: 97px; display: flex; flex-direction: column; gap: 0; }
   .pc > * { flex: none; }
   /* Fulfilment method tabs + address row (Figma 5246:60783) */
+  .pm { flex: none; padding: 0 16px 8px; background: #fff; }   /* fixed Collection / Delivery tabs */
   .fmsel { padding: 0 16px 8px; background: #fff; }
   .method { position: relative; display: flex; align-items: center; justify-content: center; background: #f9f9f9; border-radius: 24px; padding: 4px; overflow: hidden; }
   /* The green selection: one element that slides between the tabs (positioned with % so it works while the panel is hidden) */
@@ -647,7 +649,7 @@ p{margin:0;}
   .mi-del img { position: absolute; max-width: none; object-fit: contain; }
   .mi-del .rd { left: 0; top: 0; width: 34.613px; height: 26.822px; }
   .mi-del .pt { left: 17.31px; top: 13.41px; width: 23.176px; height: 14.638px; }
-  .loc { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 48px; margin: 12px 0 0; padding: 8px 0; border-radius: 8px; background: #fff; text-align: left; cursor: pointer; }
+  .loc { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 48px; margin: 4px 0 0; padding: 8px 0; border-radius: 8px; background: #fff; text-align: left; cursor: pointer; }
   .loc .lt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .loc small { font-size: 12px; line-height: 16px; color: var(--text-medium); }
   .loc b { font-weight: 400; font-size: 16px; line-height: 24px; color: var(--text-strong); }
@@ -1149,14 +1151,17 @@ p{margin:0;}
       <h2><span class="pt-t">Select method and time</span></h2>
       <button id="panelClose" aria-label="Close"><img class="c" src="assets/fms_closeCancel.svg" alt=""></button>
     </div>
+    <!-- Method tabs stay put; everything below scrolls -->
+    <div class="pm">
+      <div class="method" role="tablist" aria-label="Fulfilment method">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" data-method="collection" aria-selected="false"><span class="mi-dtb" aria-hidden="true"><img src="assets/fms_iconDtbIsolated.png" alt=""></span><span class="mt"><b>Collection</b><small>$0 – $5</small></span></button>
+        <button type="button" role="tab" data-method="delivery" aria-selected="true" class="on"><span class="mi-del" aria-hidden="true"><img class="rd" src="assets/fms_deliveryRoadBase.png" alt=""><img class="pt" src="assets/fms_image25.png" alt=""></span><span class="mt"><b>Delivery</b><small>$0 – $15</small></span></button>
+      </div>
+    </div>
     <div class="pc">
       <div>
         <div class="fmsel">
-          <div class="method" role="tablist" aria-label="Fulfilment method">
-            <span class="pill" aria-hidden="true"></span>
-            <button type="button" role="tab" data-method="collection" aria-selected="false"><span class="mi-dtb" aria-hidden="true"><img src="assets/fms_iconDtbIsolated.png" alt=""></span><span class="mt"><b>Collection</b><small>$0 – $5</small></span></button>
-            <button type="button" role="tab" data-method="delivery" aria-selected="true" class="on"><span class="mi-del" aria-hidden="true"><img class="rd" src="assets/fms_deliveryRoadBase.png" alt=""><img class="pt" src="assets/fms_image25.png" alt=""></span><span class="mt"><b>Delivery</b><small>$0 – $15</small></span></button>
-          </div>
           <div class="locs">
             <button type="button" class="loc" id="locDelivery"><span class="lt"><small>Deliver to</small><b>46 Smith St, Surry Hills, NSW, 2010</b></span><span class="le">Edit</span></button>
             <button type="button" class="loc" id="locCollection" hidden><span class="lt"><small>Direct to boot from</small><b>Balgowlah (Manly Vale)</b></span><span class="le">Edit</span></button>
@@ -1719,6 +1724,7 @@ p{margin:0;}
   function openBm(opener) {
     bmOpener = opener || null;
     syncBmsm();
+    bmPanel.querySelectorAll('.bl, .pc').forEach(function (el) { el.scrollTop = 0; });   // always open at the top
     bmPanel.classList.add('open'); drawer.classList.add('panel-open');
     bmPanel.setAttribute('aria-hidden', 'false'); setInert(true);
     setTimeout(function () { document.getElementById('bmBack').focus(); }, 60);
@@ -1903,6 +1909,7 @@ p{margin:0;}
     var hasBack = backTo !== false;
     panel.classList.toggle('no-back', !hasBack);
     restorePanel();
+    panel.querySelector('.pc').scrollTop = 0;   // always open at the top
     panel.classList.add('open'); drawer.classList.add('panel-open');
     panel.setAttribute('aria-hidden', 'false'); setInert(true);
     setTimeout(function () { document.getElementById(hasBack ? 'panelBack' : 'panelClose').focus(); }, 60);
@@ -1954,8 +1961,7 @@ p{margin:0;}
   function addrRows() { return Array.prototype.slice.call(addrGroup.querySelectorAll('.ar')); }
   function checkAddr(row) {
     addrRows().forEach(function (r) { r.setAttribute('aria-checked', r === row); r.tabIndex = r === row ? 0 : -1; });
-    // Ribbon flow: Save and continue only once the choice differs from the saved address
-    addrPanel.classList.toggle('pristine', addrFlow && row.dataset.address === ADDRESS);
+    addrPanel.classList.toggle('pristine', row.dataset.address === ADDRESS);   // ribbon screen: no button until a change
   }
   // Smart animate between Select method and time and Select delivery address, where the browser can.
   // Elsewhere (no View Transitions, or reduced motion) the panel slides in as before.
@@ -1971,18 +1977,21 @@ p{margin:0;}
   var addrTimer = null;
   // The current address leads the list (it's the card the Deliver to row turns into); the rest "load" below it
   function prepAddr() {
+    var af = addrPanel.querySelector('.af'); af.style.transition = 'none';
     var cur = addrRows().find(function (r) { return r.dataset.address === ADDRESS; }) || addrRows()[0];
     addrRows().forEach(function (r) { r.classList.toggle('cur', r === cur); });
     addrGroup.insertBefore(cur, addrGroup.firstChild);
     checkAddr(cur);
     addrPanel.classList.remove('loaded'); addrPanel.classList.add('loading'); addrGroup.setAttribute('aria-busy', 'true');
     addrPanel.querySelector('.ab').scrollTop = 0;
+    af.offsetWidth; af.style.transition = '';
     clearTimeout(addrTimer);
     addrTimer = setTimeout(function () {   // fake API call for the other saved addresses
       addrPanel.classList.remove('loading'); addrPanel.classList.add('loaded'); addrGroup.removeAttribute('aria-busy');
     }, 900);
   }
   function openAddr() {
+    document.getElementById('addrSelect').textContent = 'Select address';
     prepAddr();
     var morphing = canMorph();
     function show() {
@@ -2001,13 +2010,12 @@ p{margin:0;}
   // Save and continue slides Select method and time in over it; its Back returns to the addresses.
   // Reserve, Close and Escape on the addresses close the cart and return to the page.
   var addrFlow = false;
-  var addrSelectBtn = document.getElementById('addrSelect');
   function openAddrFromRibbon(e) {
     e.preventDefault();
     addrFlow = true;
+    document.getElementById('addrSelect').textContent = 'Save and continue';
     prepAddr();
     addrPanel.classList.add('no-back');
-    addrSelectBtn.textContent = 'Save and continue';
     var still = [addrPanel, addrPanel.querySelector('.af')].concat(Array.prototype.slice.call(underlay));   // .af: start hidden, don't slide away
     still.forEach(function (el) { el.style.transition = 'none'; });
     open();
@@ -2019,11 +2027,23 @@ p{margin:0;}
     setTimeout(function () { document.getElementById('addrClose').focus(); }, 60);
   }
   document.querySelectorAll('[data-open-addr]').forEach(function (a) { a.addEventListener('click', openAddrFromRibbon); });
-  function forwardToTime() {
+  // fresh: a new address, so the time screen starts clean; otherwise it shows the reserved time as usual
+  function forwardToTime(fresh) {
     panel.classList.add('over');
     openPanel(true);
     if (state.method !== 'delivery') setMethod('delivery');   // a delivery address means Delivery
+    // New address, fresh choice (Figma 737:59358): no time picked, first day, Morning, no Reserve bar, top of the list
+    if (fresh) { resetBlock(blocks.delivery); updateReserve(); }
+    panel.querySelector('.pc').scrollTop = 0;
     addrPanel.classList.add('under'); addrPanel.setAttribute('inert', '');
+    // Once it has slid in, this is the normal cart flow: Back goes to the cart, Edit opens the addresses again
+    clearTimeout(overTimer);
+    overTimer = setTimeout(function () {
+      addrPanel.style.transition = 'none';
+      addrPanel.classList.remove('open'); addrPanel.setAttribute('aria-hidden', 'true');
+      endAddrFlow();
+      addrPanel.offsetWidth; addrPanel.style.transition = '';
+    }, 340);
   }
   var overTimer = null;
   function backToAddr() {
@@ -2031,16 +2051,13 @@ p{margin:0;}
     clearTimeout(overTimer);
     overTimer = setTimeout(function () { panel.classList.remove('over'); }, 340);   // drop below once it has slid out
     addrPanel.classList.remove('under'); addrPanel.removeAttribute('inert');
-    checkAddr(addrPanel.querySelector('.ar[aria-checked="true"]'));   // now saved, so the button hides until another change
     setTimeout(function () { addrPanel.querySelector('.ar[aria-checked="true"]').focus(); }, 60);
   }
   function endAddrFlow() {
     addrFlow = false;
     clearTimeout(overTimer);
     panel.classList.remove('over');
-    addrPanel.classList.remove('no-back', 'under'); addrPanel.removeAttribute('inert');
-    addrSelectBtn.textContent = 'Select address';
-    addrPanel.classList.remove('pristine');
+    addrPanel.classList.remove('no-back', 'under', 'pristine'); addrPanel.removeAttribute('inert');
   }
   // animate: false when the whole cart is closing, so the panel just goes with it
   function closeAddr(returnFocus, animate) {
@@ -2070,20 +2087,29 @@ p{margin:0;}
   document.getElementById('addrClose').addEventListener('click', function () { close(); });
   document.getElementById('addrSelect').addEventListener('click', function () {
     var chosen = addrPanel.querySelector('.ar[aria-checked="true"]');
-    if (addrFlow) {   // Save and continue
-      ADDRESS = chosen.dataset.address;
-      locs.delivery.querySelector('b').textContent = ADDRESS;
-      var rr = state.reserved;
-      setFmsRow(rr ? rr.method : state.method, rr ? rr.label : null);
-      forwardToTime();
+    if (addrFlow) {   // Save and continue: a new address always needs a new time; the same one keeps it
+      var fresh = chosen.dataset.address !== ADDRESS;
+      if (fresh) {
+        ADDRESS = chosen.dataset.address;
+        locs.delivery.querySelector('b').textContent = ADDRESS;
+        state.reserved = null;
+        setFmsRow('delivery', null);
+      }
+      forwardToTime(fresh);
       return;
     }
     addrRows().forEach(function (r) { r.classList.toggle('cur', r === chosen); });   // the chosen card morphs back into Deliver to
+    var moved = chosen.dataset.address !== ADDRESS;
     ADDRESS = chosen.dataset.address;
+    // A new delivery address means Delivery at a new place: drop any reservation (even Collection) and the
+    // picked slot, so the cart row and page ribbon switch to Delivery + this address with no time
+    if (moved) state.reserved = null;
     var r = state.reserved;
     function apply() {
       locs.delivery.querySelector('b').textContent = ADDRESS;
-      setFmsRow(r ? r.method : state.method, r ? r.label : null);   // cart row and page ribbon pick up the new address
+      if (moved) setFmsRow('delivery', null);
+      else setFmsRow(r ? r.method : state.method, r ? r.label : null);
+      if (moved) { resetBlock(blocks.delivery); updateReserve(); }
     }
     if (addrPanel.classList.contains('snap')) {
       // apply the new address inside the morph so the card lands on the updated row
