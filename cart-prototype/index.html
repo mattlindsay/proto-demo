@@ -534,7 +534,8 @@ p{margin:0;}
   .ph button:hover { background: var(--bg-tertiary); }
   .ph button img.b { width: 16px; height: 16px; }
   /* Opened from the page ribbon there's nothing to go back to: no Back, title moves left (Figma 737:56188) */
-  .panel.no-back #panelBack { display: none; }
+  .panel.no-back #panelBack, .panel.no-back #addrBack { display: none; }
+  .panel.over { z-index: 10; }   /* ribbon address flow: Select method and time slides in over the addresses */
   .panel.no-back .ph h2 { text-align: left; padding-left: 8px; }
   .ph button img.c { width: 24px; height: 24px; }
 
@@ -543,7 +544,7 @@ p{margin:0;}
   .panel.under > * { opacity: .6; transition: opacity .34s ease; }
   .addr { z-index: 9; }
   .addr .ph h2 { font-family: 'Roboto', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 28px; color: #25251f; }
-  .addr .ph button img { width: 32px; height: 32px; }
+  .addr .ph button img:not(.b) { width: 32px; height: 32px; }   /* Back uses the shared 16px chevron (.ph img.b) */
   .addr .ab { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 20px 24px 24px; }
   .addr .ab h3 { font-size: 14px; line-height: 18px; font-weight: 700; color: #25251f; }
   .addr .ag { display: flex; flex-direction: column; gap: 8px; }
@@ -826,7 +827,7 @@ p{margin:0;}
     <div class="fms-method">
       <span class="fms-method-ico"><img data-rib-ico="delivery" src="assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="assets/fms_layer4.svg" alt="" hidden></span>
       <span class="fms-method-label" data-rib-where-label>Delivery to:</span>
-      <a href="#" class="fms-method-link">
+      <a href="#" class="fms-method-link" data-open-addr aria-haspopup="dialog" aria-controls="addrPanel">
         <span class="fms-method-value" data-rib-where>46 Smith St, Surry Hills, NSW, 2010</span>
         <span class="fms-method-choose"><u>Change</u><img class="fms-chev" src="assets/rib_imgChevronRight.svg" alt="" width="8" height="8"></span>
       </a>
@@ -887,7 +888,7 @@ p{margin:0;}
       <span class="fms-method-ico"><img data-rib-ico="delivery" src="assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="assets/fms_layer4.svg" alt="" hidden></span>
       <div class="fms-text">
         <span class="fms-label" data-rib-where-label>Delivery to:</span>
-        <span class="fms-value"><a href="#" data-rib-where>46 Smith St, Surry Hills, NSW, 2010</a></span>
+        <span class="fms-value"><a href="#" data-rib-where data-open-addr aria-haspopup="dialog" aria-controls="addrPanel">46 Smith St, Surry Hills, NSW, 2010</a></span>
       </div>
     </div>
     <div class="fms-mobile-divider"></div>
@@ -1199,7 +1200,7 @@ p{margin:0;}
   <!-- "Select delivery address" panel: opens from Edit on the Deliver to row, slides over Select method and time -->
   <section class="panel addr" id="addrPanel" role="dialog" aria-label="Select delivery address" aria-hidden="true">
     <div class="ph">
-      <button id="addrBack" aria-label="Back to Select method and time"><img src="assets/addr_back.svg" alt="" width="32" height="32"></button>
+      <button id="addrBack" aria-label="Back to Select method and time"><img class="b" src="assets/fms_chevronLeft.svg" alt=""></button>
       <h2><span class="pt-t">Select delivery address</span></h2>
       <button id="addrClose" aria-label="Close"><img src="assets/addr_close.svg" alt="" width="32" height="32"></button>
     </div>
@@ -1297,6 +1298,7 @@ p{margin:0;}
     scrim.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
     if (typeof closeAddr === 'function') closeAddr(false, false);
+    if (typeof endAddrFlow === 'function') endAddrFlow();
     if (typeof closePanel === 'function') closePanel(false);
     if (typeof closeBm === 'function') closeBm(false);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1914,7 +1916,7 @@ p{margin:0;}
     panel.offsetWidth;   // apply the open panel before the transitions come back
     still.forEach(function (el) { el.style.transition = ''; });
   }
-  function leavePanel() { if (fromRibbon) close(); else closePanel(); }
+  function leavePanel() { if (addrFlow) backToAddr(); else if (fromRibbon) close(); else closePanel(); }
   document.querySelectorAll('[data-open-time]').forEach(function (a) { a.addEventListener('click', openPanelFromRibbon); });
   document.getElementById('panelBack').addEventListener('click', leavePanel);
   document.getElementById('panelClose').addEventListener('click', function () { closePanel(false); close(); });
@@ -1934,7 +1936,7 @@ p{margin:0;}
     var days = Array.prototype.slice.call(blocks[state.method].querySelectorAll('.day'));
     state.reserved = { method: state.method, label: rowLabel(sel), slot: sel.dataset.label, day: days.indexOf(blocks[state.method].querySelector('.day.on')) };
     setFmsRow(state.method, state.reserved.label);
-    leavePanel();
+    if (addrFlow) close(); else leavePanel();
   });
   // ---- "Select delivery address" panel: Edit on the Deliver to row ----
   var addrPanel = document.getElementById('addrPanel');
@@ -1953,14 +1955,21 @@ p{margin:0;}
   }
   function focusAfter(ready, el) { (ready || Promise.resolve()).then(function () { el.focus(); }); }
   var addrTimer = null;
-  function openAddr() {
-    // The current address leads the list (it's the card the Deliver to row turns into); the rest "load" below it
+  // The current address leads the list (it's the card the Deliver to row turns into); the rest "load" below it
+  function prepAddr() {
     var cur = addrRows().find(function (r) { return r.dataset.address === ADDRESS; }) || addrRows()[0];
     addrRows().forEach(function (r) { r.classList.toggle('cur', r === cur); });
     addrGroup.insertBefore(cur, addrGroup.firstChild);
     checkAddr(cur);
     addrPanel.classList.remove('loaded'); addrPanel.classList.add('loading'); addrGroup.setAttribute('aria-busy', 'true');
     addrPanel.querySelector('.ab').scrollTop = 0;
+    clearTimeout(addrTimer);
+    addrTimer = setTimeout(function () {   // fake API call for the other saved addresses
+      addrPanel.classList.remove('loading'); addrPanel.classList.add('loaded'); addrGroup.removeAttribute('aria-busy');
+    }, 900);
+  }
+  function openAddr() {
+    prepAddr();
     var morphing = canMorph();
     function show() {
       addrPanel.classList.toggle('snap', morphing);
@@ -1972,10 +1981,50 @@ p{margin:0;}
     var back = document.getElementById('addrBack');
     if (morphing) focusAfter(morph(show), back);
     else { show(); setTimeout(function () { back.focus(); }, 60); }
-    clearTimeout(addrTimer);
-    addrTimer = setTimeout(function () {   // fake API call for the other saved addresses
-      addrPanel.classList.remove('loading'); addrPanel.classList.add('loaded'); addrGroup.removeAttribute('aria-busy');
-    }, 900);
+  }
+
+  // ---- Page ribbon "Delivery to … Change": the cart opens already on Select delivery address (no Back).
+  // Save and continue slides Select method and time in over it; its Back returns to the addresses.
+  // Reserve, Close and Escape on the addresses close the cart and return to the page.
+  var addrFlow = false;
+  var addrSelectBtn = document.getElementById('addrSelect');
+  function openAddrFromRibbon(e) {
+    e.preventDefault();
+    addrFlow = true;
+    prepAddr();
+    addrPanel.classList.add('no-back');
+    addrSelectBtn.textContent = 'Save and continue';
+    var still = [addrPanel].concat(Array.prototype.slice.call(underlay));
+    still.forEach(function (el) { el.style.transition = 'none'; });
+    open();
+    addrPanel.classList.add('open'); addrPanel.setAttribute('aria-hidden', 'false');
+    drawer.classList.add('panel-open'); setInert(true);
+    lastFocus = e.currentTarget;   // focus returns to the ribbon link when the cart closes
+    addrPanel.offsetWidth;
+    still.forEach(function (el) { el.style.transition = ''; });
+    setTimeout(function () { document.getElementById('addrClose').focus(); }, 60);
+  }
+  document.querySelectorAll('[data-open-addr]').forEach(function (a) { a.addEventListener('click', openAddrFromRibbon); });
+  function forwardToTime() {
+    panel.classList.add('over');
+    openPanel(true);
+    if (state.method !== 'delivery') setMethod('delivery');   // a delivery address means Delivery
+    addrPanel.classList.add('under'); addrPanel.setAttribute('inert', '');
+  }
+  var overTimer = null;
+  function backToAddr() {
+    panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true');
+    clearTimeout(overTimer);
+    overTimer = setTimeout(function () { panel.classList.remove('over'); }, 340);   // drop below once it has slid out
+    addrPanel.classList.remove('under'); addrPanel.removeAttribute('inert');
+    setTimeout(function () { addrPanel.querySelector('.ar[aria-checked="true"]').focus(); }, 60);
+  }
+  function endAddrFlow() {
+    addrFlow = false;
+    clearTimeout(overTimer);
+    panel.classList.remove('over');
+    addrPanel.classList.remove('no-back', 'under'); addrPanel.removeAttribute('inert');
+    addrSelectBtn.textContent = 'Select address';
   }
   // animate: false when the whole cart is closing, so the panel just goes with it
   function closeAddr(returnFocus, animate) {
@@ -1991,7 +2040,8 @@ p{margin:0;}
     else { hide(); addrPanel.classList.remove('snap'); }
     if (returnFocus !== false) focusAfter(ready, locs.delivery);
   }
-  locs.delivery.addEventListener('click', openAddr);
+  // In the ribbon flow the addresses are already underneath, so Edit just goes back to them
+  locs.delivery.addEventListener('click', function () { if (addrFlow) backToAddr(); else openAddr(); });
   addrRows().forEach(function (r) { r.addEventListener('click', function () { checkAddr(r); }); });
   addrPanel.querySelector('.ag').addEventListener('keydown', function (e) {
     var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
@@ -2004,6 +2054,14 @@ p{margin:0;}
   document.getElementById('addrClose').addEventListener('click', function () { close(); });
   document.getElementById('addrSelect').addEventListener('click', function () {
     var chosen = addrPanel.querySelector('.ar[aria-checked="true"]');
+    if (addrFlow) {   // Save and continue
+      ADDRESS = chosen.dataset.address;
+      locs.delivery.querySelector('b').textContent = ADDRESS;
+      var rr = state.reserved;
+      setFmsRow(rr ? rr.method : state.method, rr ? rr.label : null);
+      forwardToTime();
+      return;
+    }
     addrRows().forEach(function (r) { r.classList.toggle('cur', r === chosen); });   // the chosen card morphs back into Deliver to
     ADDRESS = chosen.dataset.address;
     var r = state.reserved;
@@ -2023,6 +2081,7 @@ p{margin:0;}
   });
 
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && addrFlow) { e.stopImmediatePropagation(); if (panel.classList.contains('open')) backToAddr(); else close(); return; }
     if (e.key === 'Escape' && addrPanel.classList.contains('open')) { e.stopImmediatePropagation(); closeAddr(); return; }
     if (e.key === 'Escape' && panel.classList.contains('open')) { e.stopImmediatePropagation(); leavePanel(); }
   }, true);
