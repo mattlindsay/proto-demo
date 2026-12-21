@@ -705,6 +705,11 @@ p{margin:0;}
   .mi-del .rd { left: 0; top: 0; width: 34.613px; height: 26.822px; }
   .mi-del .pt { left: 17.31px; top: 13.41px; width: 23.176px; height: 14.638px; }
   .loc { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 48px; margin: 4px 0 0; padding: 8px 0; border-radius: 8px; background: #fff; text-align: left; cursor: pointer; }
+  /* How the store hands the order over: car (Figma 759:38554) or bags (759:38520), in one 40px slot so the text never shifts */
+  .loc .li { flex: none; position: relative; width: 40px; height: 40px; }
+  .loc .li img { position: absolute; max-width: none; }
+  .loc .li .car { left: -7.51%; top: 10.26%; width: 130.49%; height: 86.41%; object-fit: cover; }
+  .loc .li .bags { left: 4px; top: .85px; width: 34.08px; height: 38.29px; object-fit: contain; }
   .loc .lt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .loc small { font-size: 12px; line-height: 16px; color: var(--text-medium); }
   .loc b { font-weight: 400; font-size: 16px; line-height: 24px; color: var(--text-strong); }
@@ -1237,7 +1242,7 @@ p{margin:0;}
         <div class="fmsel">
           <div class="locs">
             <button type="button" class="loc" id="locDelivery"><span class="lt"><small>Deliver to</small><b>46 Smith St, Surry Hills, NSW, 2010</b></span><span class="le">Edit</span></button>
-            <button type="button" class="loc" id="locCollection" hidden><span class="lt"><small>Direct to boot from</small><b>Balgowlah (Manly Vale)</b></span><span class="le">Edit</span></button>
+            <button type="button" class="loc" id="locCollection" hidden><span class="li"><img class="car" src="assets/fms_storeDtb.png" alt=""><img class="bags" src="assets/fms_storeBags.png" alt="" hidden></span><span class="lt"><small>Direct to boot from</small><b>Balgowlah (Manly Vale)</b></span><span class="le">Edit</span></button>
           </div>
         </div>
       </div>
@@ -2580,6 +2585,8 @@ p{margin:0;}
     STORE = shortName(st); STORE_WAY = way;
     locs.collection.querySelector('small').textContent = wayName() + ' from';
     locs.collection.querySelector('b').textContent = STORE;
+    locs.collection.querySelector('.car').hidden = way === 'i';
+    locs.collection.querySelector('.bags').hidden = way !== 'i';
     blocks.collection.querySelector('.slot[data-label="Direct to boot Now"]').hidden = way === 'i' || st[2].indexOf('n') < 0;
   }
   document.getElementById('storeSave').addEventListener('click', function () {
