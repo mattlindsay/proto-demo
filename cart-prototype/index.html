@@ -689,7 +689,7 @@ p{margin:0;}
   /* Fulfilment method tabs + address row (Figma 5246:60783) */
   .pm { flex: none; padding: 0 16px 8px; background: #fff; }   /* fixed Collection / Delivery tabs */
   .fmsel { padding: 0 16px 8px; background: #fff; }
-  .method { position: relative; display: flex; align-items: center; justify-content: center; background: #f9f9f9; border-radius: 24px; padding: 4px; overflow: hidden; }
+  .method { position: relative; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary);   /* #f4f4f4, Figma 699:38653 */ border-radius: 24px; padding: 4px; overflow: hidden; }
   /* The green selection: one element that slides between the tabs (positioned with % so it works while the panel is hidden) */
   .method .pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 24px; background: #008446; filter: drop-shadow(-1px 1px 3px rgba(23,28,31,.17)); pointer-events: none; will-change: transform; }
   .method button { position: relative; z-index: 1; transition: color .2s ease; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 4px 16px; border-radius: 24px; border: 2px solid transparent; text-align: left; color: var(--text-strong); }
