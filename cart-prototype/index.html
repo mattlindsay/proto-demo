@@ -451,7 +451,6 @@ p{margin:0;}
   .sp-goal { height: 9px; display: flex; align-items: center; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text-medium); white-space: nowrap; } /* label overhangs the 9px bar, as in Figma */
   .sp-txt { margin: 2px 0 0; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-start; align-items: center; font-size: 14px; line-height: 20px; color: var(--text-strong); }
   .sp-m { display: inline-flex; align-items: flex-start; }
-  .sp-d { width: 9px; height: 16px; }
   /* Rolling figures: each digit is a window onto a column of 0-9 that slides */
   .sp-roll { display: inline-flex; height: 20px; font-variant-numeric: tabular-nums; }
   .rl { display: inline-block; height: 20px; width: 8px; overflow: hidden; opacity: 1; transition: width .3s cubic-bezier(.33,0,.2,1), opacity .4s ease; }
@@ -1091,7 +1090,7 @@ p{margin:0;}
           <div class="sp-bar" id="spBar" role="progressbar" aria-label="Minimum spend" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><span class="sp-fill" id="spFill"><span class="sp-shine"></span></span></div>
           <span class="sp-goal">$50</span>
         </div>
-        <p class="sp-txt"><span class="sp-m"><img class="sp-d" src="assets/spend_dollar.svg" alt="$">50</span><span>minimum spend. Add</span><span class="sp-m"><img class="sp-d" src="assets/spend_dollar.svg" alt="$"><span class="sp-roll" id="spLeft" aria-hidden="true"></span><span class="sr-only" id="spLeftTxt">50.00</span></span><span>more to place this order</span></p>
+        <p class="sp-txt"><span class="sp-m">$50</span><span>minimum spend. Add</span><span class="sp-m">$<span class="sp-roll" id="spLeft" aria-hidden="true"></span><span class="sr-only" id="spLeftTxt">50.00</span></span><span>more to place this order</span></p>
       </div></div>
     </div>
     <div class="dc-top">
