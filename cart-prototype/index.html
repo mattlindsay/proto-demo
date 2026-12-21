@@ -532,7 +532,7 @@ p{margin:0;}
   .ph h2 { flex: 1; text-align: center; font-family: 'Roboto', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 32px; color: var(--text-strong); }
   .ph button { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 8px; }
   .ph button:hover { background: var(--bg-tertiary); }
-  .ph button img.b { width: 16px; height: 16px; }
+  .ph button img.b { width: 32px; height: 32px; }   /* shared Back arrow (Figma back-button 690:31219) */
   /* Opened from the page ribbon there's nothing to go back to: no Back, title moves left (Figma 737:56188) */
   .panel.no-back #panelBack, .panel.no-back #addrBack { display: none; }
   .panel.over { z-index: 10; }   /* ribbon address flow: Select method and time slides in over the addresses */
@@ -544,7 +544,7 @@ p{margin:0;}
   .panel.under > * { opacity: .6; transition: opacity .34s ease; }
   .addr { z-index: 9; }
   .addr .ph h2 { font-family: 'Roboto', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 28px; color: #25251f; }
-  .addr .ph button img:not(.b) { width: 32px; height: 32px; }   /* Back uses the shared 16px chevron (.ph img.b) */
+  .addr .ph button img:not(.b) { width: 32px; height: 32px; }
   .addr .ab { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 20px 24px 24px; }
   .addr .ab h3 { font-size: 14px; line-height: 18px; font-weight: 700; color: #25251f; }
   .addr .ag { display: flex; flex-direction: column; gap: 8px; }
@@ -672,7 +672,7 @@ p{margin:0;}
   .bt-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; padding: 8px; }
   .bt-bar button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 8px; }
   .bt-bar button:hover { background: var(--bg-tertiary); }
-  .bt-bar img.b { width: 16px; height: 16px; }
+  .bt-bar img.b { width: 32px; height: 32px; }
   .bt-bar img.c { width: 24px; height: 24px; }
   .ry { position: absolute; left: 50%; top: 13px; width: 112px; height: 112px; transform: translateX(-50%); z-index: 2; }
   .ry .rb { position: absolute; left: 0; right: 0; top: 0; bottom: .49px; width: 100%; height: calc(100% - .49px); }
@@ -1108,7 +1108,7 @@ p{margin:0;}
   <!-- "Select a time" panel (slides over the cart inside the drawer) -->
   <section class="panel" id="timePanel" role="dialog" aria-label="Select method and time" aria-hidden="true">
     <div class="ph">
-      <button id="panelBack" aria-label="Back to cart"><img class="b" src="assets/fms_chevronLeft.svg" alt=""></button>
+      <button id="panelBack" aria-label="Back to cart"><img class="b" src="assets/back_chevronLeft.svg" alt=""></button>
       <h2>Select method and time</h2>
       <button id="panelClose" aria-label="Close"><img class="c" src="assets/fms_closeCancel.svg" alt=""></button>
     </div>
@@ -1176,7 +1176,7 @@ p{margin:0;}
   <!-- "Select delivery address" panel: opens from Edit on the Deliver to row, slides over Select method and time -->
   <section class="panel addr" id="addrPanel" role="dialog" aria-label="Select delivery address" aria-hidden="true">
     <div class="ph">
-      <button id="addrBack" aria-label="Back to Select method and time"><img class="b" src="assets/fms_chevronLeft.svg" alt=""></button>
+      <button id="addrBack" aria-label="Back to Select method and time"><img class="b" src="assets/back_chevronLeft.svg" alt=""></button>
       <h2>Select delivery address</h2>
       <button id="addrClose" aria-label="Close"><img src="assets/addr_close.svg" alt="" width="32" height="32"></button>
     </div>
@@ -1198,7 +1198,7 @@ p{margin:0;}
     <div class="bt">
       <div class="confetti" id="bmConfetti" aria-hidden="true"></div>
       <div class="bt-bar">
-        <button type="button" id="bmBack" aria-label="Back to cart"><img class="b" src="assets/fms_chevronLeft.svg" alt=""></button>
+        <button type="button" id="bmBack" aria-label="Back to cart"><img class="b" src="assets/back_chevronLeft.svg" alt=""></button>
         <button type="button" id="bmClose" aria-label="Close"><img class="c" src="assets/fms_closeCancel.svg" alt=""></button>
       </div>
       <div class="ry" aria-hidden="true"><img class="rb" src="assets/bmsm_roundelBase.svg" alt=""><span class="rt"><img src="assets/bmsm_roundelText.svg" alt=""></span></div>
