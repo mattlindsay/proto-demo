@@ -618,6 +618,7 @@ p{margin:0;}
   .st-tag span { padding: 0 2px; }
   .st-all { display: flex; align-items: center; gap: 10px; padding-left: 2px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 600; color: #00723d; overflow-wrap: anywhere; }
   .st-all:hover { text-decoration: underline; }
+  .st-all[aria-expanded="true"] img { transform: rotate(-90deg); }   /* Show less points up */
   .st-all img { flex: none; width: 24px; height: 24px; }
   .st-none { display: flex; align-items: flex-start; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 8px; background: #ffebeb; font-size: 16px; line-height: 24px; color: #13130c; }
   .st-none img { flex: none; width: 24px; height: 24px; }
@@ -2326,18 +2327,21 @@ p{margin:0;}
     storeBody.append(h, list);
     return list;
   }
-  // A capped section: the first five, then "See all …", which opens the rest in place
+  // A capped section: the first five, then "See all …", which opens the rest in place and becomes "Show less"
   function addSection(title, rows, cls, q) {
     var list = addList(title, rows.slice(0, STORE_CAP), cls);
     if (rows.length <= STORE_CAP) return;
     var wrap = mk('div'), more = mk('button', 'st-all');
     wrap.setAttribute('role', 'listitem');
     more.type = 'button';
-    more.append(icon('store_chevron'), 'See all ' + title.toLowerCase() + ' matching “' + q + '”');
+    var rest = rows.slice(STORE_CAP), all = false, text = mk('span');
+    function label() { text.textContent = all ? 'Show less' : 'See all ' + title.toLowerCase() + ' matching “' + q + '”'; more.setAttribute('aria-expanded', all); }
+    more.append(icon('store_chevron'), text); label();
     more.addEventListener('click', function () {
-      var rest = rows.slice(STORE_CAP);
-      wrap.remove(); rest.forEach(function (r) { list.append(r); });
-      rest[0].querySelector('button').focus({ preventScroll: true });   // keep keyboard users where they were
+      all = !all; label();
+      rest.forEach(function (r) { if (all) list.insertBefore(r, wrap); else r.remove(); });
+      if (all) rest[0].querySelector('button').focus({ preventScroll: true });   // keep keyboard users where they were
+      else more.focus();   // also scrolls back to the end of the short list
     });
     wrap.append(more); list.append(wrap);
   }
@@ -2426,10 +2430,12 @@ p{margin:0;}
   }
   function kmText(km) { return Math.max(km, .05).toFixed(2) + 'km'; }
   function shortName(st) { var n = st[0].replace(/^Woolworths /, ''); return PREVIOUS.some(function (p) { return p[0] === n; }) ? n : st[0]; }
+  function focusField() { storeInput.focus({ preventScroll: true }); storeInput.setSelectionRange(storeInput.value.length, storeInput.value.length); }
   function openNear(place) {
     storeBackTo = storeInput.value;
     storeNear = place;
     storeInput.value = place.name; storeClear.hidden = false;
+    focusField();   // the field now holds the chosen place, ready to change
     clearTimeout(storeTimer);
     showSkeleton();
     storeTimer = setTimeout(function () {
@@ -2520,11 +2526,9 @@ p{margin:0;}
     });
     if (!storeNear.store) storeBody.append(mk('h3', '', 'Stores near ' + storeNear.name + ', nearest first'));
     storeBody.append(list, more);
-    var row = firstWay(cards[0]);   // the nearest store, or the one picked by name, starts open
-    choose(row);
+    choose(firstWay(cards[0]));   // the nearest store, or the one picked by name, starts open
     storePanel.classList.add('can-save');
     storeStatus.textContent = plural(near.length, 'store') + ' near ' + storeNear.name;
-    if (storePanel.contains(document.activeElement) || document.activeElement === document.body) row.focus({ preventScroll: true });
   }
   // Arrow keys: Down from the field walks the list (results, "See all", the near-me switch, store cards); Up from the top
   // of it goes back to the field. Inside the open card Up/Down also pick the method, and Left/Right cycle through them.
@@ -2551,7 +2555,7 @@ p{margin:0;}
     var next = list[i + (down ? 1 : -1)];
     if (up && i === 0) {
       storeBody.scrollTop = 0;
-      storeInput.focus({ preventScroll: true }); storeInput.setSelectionRange(storeInput.value.length, storeInput.value.length);
+      focusField();
       return;
     }
     if (!next) return;   // the end of the list, or still loading
