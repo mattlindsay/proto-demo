@@ -352,7 +352,7 @@ p{margin:0;}
   /* Direct to boot car (Figma 5332:121454): 45.7 x 32.2 box, image cropped inside it */
   .fms .tr .dtb { position: absolute; left: 0; top: 50%; width: 45.704px; height: 32.175px; margin-top: -16.09px; overflow: hidden; }
   .fms .tr .dtb img { position: absolute; left: -6.27%; top: -5.68%; width: 112.54%; height: 109.09%; max-width: none; transform: none; aspect-ratio: auto; object-fit: fill; }
-  .fms .tr img#fmsIcoBag { left: 50%; top: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); }   /* In-store pick up */
+  .fms .tr img#fmsIcoBag { left: calc(50% + .5px); top: -.5px; width: 43.64px; height: 47.35px; aspect-ratio: auto; }   /* In-store pick up bags (Cart Redesign 6041:159783) */
   .fms .tx { flex: 1; min-width: 0; }
   /* No time selected (Figma 5332:121457): green "Select a time" sits beside the chevron */
   .fms .cta { display: none; flex: none; color: #008446; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; margin-right: -8px; }
@@ -1105,7 +1105,7 @@ p{margin:0;}
     </div>
     <div class="dc-top">
       <button class="fms" id="fmsBtn" aria-haspopup="dialog" aria-controls="timePanel">
-        <span class="tr"><img id="fmsIcoDel" src="assets/cart_imgDeliveryRoadBase.png" alt=""><img id="fmsIcoBag" src="assets/store_bag.svg" alt="" hidden><span class="dtb" id="fmsIcoDtb" hidden><img src="assets/fms_iconDtbIsolated.png" alt=""></span></span>
+        <span class="tr"><img id="fmsIcoDel" src="assets/cart_imgDeliveryRoadBase.png" alt=""><img id="fmsIcoBag" src="assets/cart_inStoreBags.png" alt="" hidden><span class="dtb" id="fmsIcoDtb" hidden><img src="assets/fms_iconDtbIsolated.png" alt=""></span></span>
         <span class="tx"><b id="fmsTitle">Delivery • Today 9am – 2pm</b><span id="fmsSub">46 Smith St, Surry Hills, NSW, 2010</span></span>
         <span class="cta">Select a time</span>
         <span class="chev"><img src="assets/cart_imgIcon.svg" alt=""></span>
