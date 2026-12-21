@@ -590,45 +590,6 @@ p{margin:0;}
   .addr.loaded .ar:not(.cur):nth-child(3) { animation-delay: .08s; }
   .addr.loaded .add { animation-delay: .12s; }
   @keyframes addr-rise { from { opacity: 0; transform: translateY(8px); } }
-  .panel.snap { transition: none; }
-
-  /* Edit → Select delivery address "smart animate" (View Transitions). Names only exist while the morph runs,
-     and only on the side that's showing, so each pair is unique: Deliver to row ↔ selected card, title ↔ title,
-     back/close ↔ back/close, Reserve ↔ Save and continue. Sharp ease-out: fast start, soft settle. */
-  html.vt-addr #drawer:not(.addr-open) #locDelivery,
-  html.vt-addr #drawer.addr-open .ar.cur { view-transition-name: addr-card; }
-  html.vt-addr #drawer:not(.addr-open) #timePanel .pt-t,
-  html.vt-addr #drawer.addr-open #addrPanel .pt-t { view-transition-name: ph-title; }
-  html.vt-addr #drawer:not(.addr-open) #panelBack,
-  html.vt-addr #drawer.addr-open #addrBack { view-transition-name: ph-back; }
-  html.vt-addr #drawer:not(.addr-open) #panelClose,
-  html.vt-addr #drawer.addr-open #addrClose { view-transition-name: ph-close; }
-  html.vt-addr #drawer:not(.addr-open) #timePanel .pf.show button,
-  html.vt-addr #drawer.addr-open #addrPanel:not(.loading) #addrSelect { view-transition-name: panel-cta; }
-  html.vt-addr #drawer.addr-open #addrPanel h3 { view-transition-name: addr-label; }
-  html.vt-addr #drawer.addr-open #addrPanel .sk { view-transition-name: addr-rest; }
-  .pt-t { display: inline-block; }
-  ::view-transition-group(addr-card), ::view-transition-group(ph-title), ::view-transition-group(ph-back),
-  ::view-transition-group(ph-close), ::view-transition-group(panel-cta) { animation-duration: .42s; animation-timing-function: cubic-bezier(.16,1,.3,1); }
-  /* Content inside a morphing box keeps its size (no stretched text): old content leaves fast, new content lands */
-  ::view-transition-old(addr-card), ::view-transition-new(addr-card) { width: 100%; height: 100%; object-fit: none; object-position: left center; }
-  ::view-transition-old(ph-title), ::view-transition-new(ph-title),
-  ::view-transition-old(panel-cta), ::view-transition-new(panel-cta) { width: 100%; height: 100%; object-fit: none; object-position: center; }
-  ::view-transition-old(addr-card), ::view-transition-old(ph-title), ::view-transition-old(panel-cta) { animation: vt-out .14s ease-out both; }
-  ::view-transition-new(addr-card), ::view-transition-new(ph-title), ::view-transition-new(panel-cta) { animation: vt-in .26s .06s cubic-bezier(.16,1,.3,1) both; }
-  /* Keep the effect inside the side panel: the page and scrim don't animate; the drawer cross-fades as one
-     piece with the browser's default blend (no dip to white), and the named parts morph on top of it */
-  html.vt-addr #drawer { view-transition-name: addr-drawer; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  ::view-transition-group(addr-drawer) { animation: none; }
-  ::view-transition-old(addr-drawer), ::view-transition-new(addr-drawer) { animation-duration: .2s; animation-timing-function: ease-out; }
-  ::view-transition-new(addr-label) { animation: vt-in .3s .08s cubic-bezier(.16,1,.3,1) both; }
-  ::view-transition-new(addr-rest) { animation: addr-rise .4s .12s cubic-bezier(.16,1,.3,1) both; }
-  ::view-transition-old(addr-label), ::view-transition-old(addr-rest) { animation: vt-out .14s ease-out both; }
-  ::view-transition-new(ph-back) { animation: vt-in .26s .08s ease-out both; }
-  ::view-transition-old(ph-back) { animation: vt-out .14s ease-out both; }
-  @keyframes vt-out { to { opacity: 0; } }
-  @keyframes vt-in { from { opacity: 0; } }
   .pc { flex: 1; overflow-y: auto; padding-bottom: 97px; display: flex; flex-direction: column; gap: 0; }
   .pc > * { flex: none; }
   /* Fulfilment method tabs + address row (Figma 5246:60783) */
@@ -1148,7 +1109,7 @@ p{margin:0;}
   <section class="panel" id="timePanel" role="dialog" aria-label="Select method and time" aria-hidden="true">
     <div class="ph">
       <button id="panelBack" aria-label="Back to cart"><img class="b" src="assets/fms_chevronLeft.svg" alt=""></button>
-      <h2><span class="pt-t">Select method and time</span></h2>
+      <h2>Select method and time</h2>
       <button id="panelClose" aria-label="Close"><img class="c" src="assets/fms_closeCancel.svg" alt=""></button>
     </div>
     <!-- Method tabs stay put; everything below scrolls -->
@@ -1216,7 +1177,7 @@ p{margin:0;}
   <section class="panel addr" id="addrPanel" role="dialog" aria-label="Select delivery address" aria-hidden="true">
     <div class="ph">
       <button id="addrBack" aria-label="Back to Select method and time"><img class="b" src="assets/fms_chevronLeft.svg" alt=""></button>
-      <h2><span class="pt-t">Select delivery address</span></h2>
+      <h2>Select delivery address</h2>
       <button id="addrClose" aria-label="Close"><img src="assets/addr_close.svg" alt="" width="32" height="32"></button>
     </div>
     <div class="ab">
@@ -1312,7 +1273,7 @@ p{margin:0;}
     drawer.classList.remove('open');
     scrim.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
-    if (typeof closeAddr === 'function') closeAddr(false, false);
+    if (typeof closeAddr === 'function') closeAddr(false);
     if (typeof endAddrFlow === 'function') endAddrFlow();
     if (typeof closePanel === 'function') closePanel(false);
     if (typeof closeBm === 'function') closeBm(false);
@@ -1963,17 +1924,6 @@ p{margin:0;}
     addrRows().forEach(function (r) { r.setAttribute('aria-checked', r === row); r.tabIndex = r === row ? 0 : -1; });
     addrPanel.classList.toggle('pristine', row.dataset.address === ADDRESS);   // ribbon screen: no button until a change
   }
-  // Smart animate between Select method and time and Select delivery address, where the browser can.
-  // Elsewhere (no View Transitions, or reduced motion) the panel slides in as before.
-  function canMorph() { return !!document.startViewTransition && !reduceMq.matches; }
-  // Returns a promise for when the new state is in the DOM (focus can only move then)
-  function morph(update, done) {
-    document.documentElement.classList.add('vt-addr');
-    var t = document.startViewTransition(update);
-    t.finished.finally(function () { document.documentElement.classList.remove('vt-addr'); if (done) done(); });
-    return t.updateCallbackDone;
-  }
-  function focusAfter(ready, el) { (ready || Promise.resolve()).then(function () { el.focus(); }); }
   var addrTimer = null;
   // The current address leads the list (it's the card the Deliver to row turns into); the rest "load" below it
   function prepAddr() {
@@ -1993,17 +1943,9 @@ p{margin:0;}
   function openAddr() {
     document.getElementById('addrSelect').textContent = 'Select address';
     prepAddr();
-    var morphing = canMorph();
-    function show() {
-      addrPanel.classList.toggle('snap', morphing);
-      addrPanel.classList.add('open'); addrPanel.setAttribute('aria-hidden', 'false');
-      drawer.classList.add('addr-open');
-      if (!morphing) panel.classList.add('under');
-      panel.setAttribute('inert', '');
-    }
-    var back = document.getElementById('addrBack');
-    if (morphing) focusAfter(morph(show), back);
-    else { show(); setTimeout(function () { back.focus(); }, 60); }
+    addrPanel.classList.add('open'); addrPanel.setAttribute('aria-hidden', 'false');
+    panel.classList.add('under'); panel.setAttribute('inert', '');
+    setTimeout(function () { document.getElementById('addrBack').focus(); }, 60);
   }
 
   // ---- Page ribbon "Delivery to … Change": the cart opens already on Select delivery address (no Back).
@@ -2059,19 +2001,12 @@ p{margin:0;}
     panel.classList.remove('over');
     addrPanel.classList.remove('no-back', 'under', 'pristine'); addrPanel.removeAttribute('inert');
   }
-  // animate: false when the whole cart is closing, so the panel just goes with it
-  function closeAddr(returnFocus, animate) {
+  function closeAddr(returnFocus) {
     if (!addrPanel.classList.contains('open')) return;
     clearTimeout(addrTimer);
-    function hide() {
-      addrPanel.classList.remove('open'); addrPanel.setAttribute('aria-hidden', 'true');
-      drawer.classList.remove('addr-open');
-      panel.classList.remove('under'); panel.removeAttribute('inert');
-    }
-    var ready = null;
-    if (animate !== false && addrPanel.classList.contains('snap')) ready = morph(hide, function () { addrPanel.classList.remove('snap'); });
-    else { hide(); addrPanel.classList.remove('snap'); }
-    if (returnFocus !== false) focusAfter(ready, locs.delivery);
+    addrPanel.classList.remove('open'); addrPanel.setAttribute('aria-hidden', 'true');
+    panel.classList.remove('under'); panel.removeAttribute('inert');
+    if (returnFocus !== false) locs.delivery.focus();
   }
   // In the ribbon flow the addresses are already underneath, so Edit just goes back to them
   locs.delivery.addEventListener('click', function () { if (addrFlow) backToAddr(); else openAddr(); });
@@ -2098,28 +2033,16 @@ p{margin:0;}
       forwardToTime(fresh);
       return;
     }
-    addrRows().forEach(function (r) { r.classList.toggle('cur', r === chosen); });   // the chosen card morphs back into Deliver to
     var moved = chosen.dataset.address !== ADDRESS;
     ADDRESS = chosen.dataset.address;
     // A new delivery address means Delivery at a new place: drop any reservation (even Collection) and the
     // picked slot, so the cart row and page ribbon switch to Delivery + this address with no time
     if (moved) state.reserved = null;
     var r = state.reserved;
-    function apply() {
-      locs.delivery.querySelector('b').textContent = ADDRESS;
-      if (moved) setFmsRow('delivery', null);
-      else setFmsRow(r ? r.method : state.method, r ? r.label : null);
-      if (moved) { resetBlock(blocks.delivery); updateReserve(); }
-    }
-    if (addrPanel.classList.contains('snap')) {
-      // apply the new address inside the morph so the card lands on the updated row
-      clearTimeout(addrTimer);
-      focusAfter(morph(function () {
-        apply();
-        addrPanel.classList.remove('open'); addrPanel.setAttribute('aria-hidden', 'true');
-        drawer.classList.remove('addr-open'); panel.removeAttribute('inert');
-      }, function () { addrPanel.classList.remove('snap'); }), locs.delivery);
-    } else { apply(); closeAddr(); }
+    locs.delivery.querySelector('b').textContent = ADDRESS;
+    if (moved) { setFmsRow('delivery', null); resetBlock(blocks.delivery); updateReserve(); }
+    else setFmsRow(r ? r.method : state.method, r ? r.label : null);
+    closeAddr();
   });
 
   document.addEventListener('keydown', function (e) {
