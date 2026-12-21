@@ -642,6 +642,23 @@ p{margin:0;}
   .dn .ic { width: 16px; height: 16px; position: relative; }
   .dn .ic img { position: absolute; inset: 24.48% 6.25%; width: 87.5%; height: 51%; }
   .dn span { padding: 0 2px; }
+  /* Times loading after a new address or store: every card keeps its size, its content becomes shimmer bars.
+     Delivery cards have one square for the car / truck; Collection cards have no picture. */
+  .loading-times .slot { cursor: default; }
+  .loading-times .slot :is(.t, .m, .p, .dn), .loading-times .day small { position: relative; color: transparent; }
+  .loading-times .slot .si { height: 40px; }
+  .loading-times .slot .si img, .loading-times .slot .dn > *, .loading-times .day .tag { visibility: hidden; }
+  .loading-times .slot .dn { background: none; }
+  .loading-times .slot :is(.si, .t, .m, .p, .dn)::after, .loading-times .day small::after { content: ''; position: absolute; left: 0; border-radius: 4px;
+    background: linear-gradient(90deg, #eee 25%, #f7f7f7 37%, #eee 63%) 0 0 / 400% 100%; animation: sk-shimmer 1.2s ease-in-out infinite; }
+  .loading-times .slot .si::after { inset: 0; border-radius: 8px; }
+  .loading-times .slot .dn::after { top: 2px; bottom: 2px; width: 104px; }
+  .loading-times .slot .t::after { top: 4px; bottom: 4px; width: 55%; }
+  .loading-times .slot .m::after { top: 4px; bottom: 4px; width: 38%; }
+  .loading-times .slot .p::after { top: 4px; bottom: 4px; left: auto; right: 0; width: 32px; }
+  .loading-times .day small::after { top: 6px; left: 50%; width: 32px; height: 12px; margin-left: -16px; background-image: linear-gradient(90deg, #dedede 25%, #ececec 37%, #dedede 63%); }
+  .loading-times .day.on small::after { background-image: linear-gradient(90deg, #ffffff4d 25%, #ffffff80 37%, #ffffff4d 63%); }
+  @media (prefers-reduced-motion: reduce) { .loading-times .slot *::after, .loading-times .day small::after { animation: none; } }
   .days { display: flex; gap: 12px; padding-left: 16px; overflow-x: auto; scrollbar-width: none; }
   .days::-webkit-scrollbar { display: none; }
   .day { flex: none; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; }
@@ -1130,6 +1147,7 @@ p{margin:0;}
         </div>
       </div>
       <div class="fmsblk" id="fmsDelivery">
+        <span class="sr-only" role="status" data-times-status></span>
         <div class="sugg">
           <div class="h"><span>Suggested for you</span><img src="assets/fms_info.svg" alt=""></div>
           <div class="list">
@@ -1154,6 +1172,7 @@ p{margin:0;}
       </div>
       </div>
       <div class="fmsblk" id="fmsCollection" hidden>
+        <span class="sr-only" role="status" data-times-status></span>
         <div class="days"><button class="day on" data-day="Today"><span>Today</span><span class="c"><b>1</b><small>From<br>$5</small></span></button><button class="day" data-day="Sun"><span>Sun</span><span class="c"><b>2</b><small>From<br>$5</small></span></button><button class="day" data-day="Mon"><span>Mon</span><span class="c"><b>3</b><small>From<br>$5</small></span></button><button class="day" data-day="Tue"><span>Tue</span><span class="c"><b>4</b><small>From<br>$5</small></span></button><button class="day" data-day="Wed"><span>Wed</span><span class="c"><b>5</b><small>From<br>$5</small></span></button><button class="day" data-day="Thu"><span>Thu</span><span class="c"><b>6</b><small>From<br>$5</small></span></button><button class="day" data-day="Fri"><span>Fri</span><span class="c"><b>7</b><small>From<br>$5</small></span></button></div>
         <div class="tod">
           <div class="chips2">
@@ -1817,7 +1836,9 @@ p{margin:0;}
   function cancelSwitch() {
     swTimers.forEach(clearTimeout); swTimers = [];
     [pill].concat(Object.keys(blocks).map(function (k) { return blocks[k]; }), Object.keys(locs).map(function (k) { return locs[k]; }))
-      .forEach(function (el) { el.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); }); });
+      .forEach(function (el) { el.getAnimations({ subtree: true }).forEach(function (a) {
+        if (!(window.CSSAnimation && a instanceof CSSAnimation)) a.cancel();   // leave the loading shimmer running
+      }); });
   }
   function showOnly(method) {
     Object.keys(blocks).forEach(function (k) { blocks[k].hidden = k !== method; locs[k].hidden = k !== method; });
@@ -1852,6 +1873,27 @@ p{margin:0;}
     updateReserve();
     pill.style.transform = method === 'delivery' ? 'translateX(100%)' : 'none';
     if (animated && prev !== method) animateSwitch(method, pillFrom); else showOnly(method);
+  }
+  // Fake API call: a new address (or store) needs its times fetched again. Call it after the block is reset.
+  // Covers the panel's slide plus about 1.2s of skeleton, then the times fade in with a slight rise.
+  var LOAD_MS = 1500, loadTimers = {};
+  function loadTimes(method) {
+    var blk = blocks[method], picks = blk.querySelectorAll('.sugg .list, .slots'), status = blk.querySelector('[data-times-status]');
+    clearTimeout(loadTimers[method]);
+    blk.classList.add('loading-times');
+    picks.forEach(function (el) { el.setAttribute('inert', ''); el.setAttribute('aria-busy', 'true'); });
+    status.textContent = 'Loading available times';
+    loadTimers[method] = setTimeout(function () {
+      blk.classList.remove('loading-times');
+      picks.forEach(function (el) { el.removeAttribute('inert'); el.removeAttribute('aria-busy'); });
+      status.textContent = 'Available times updated';
+      var rm = reduceMq.matches;
+      blk.querySelectorAll('.slot').forEach(function (el, i) {
+        el.animate(rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+          { duration: rm ? 120 : 360, delay: rm ? 0 : Math.min(i, 6) * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      });
+      blk.querySelectorAll('.day small').forEach(function (el) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: rm ? 120 : 360, easing: 'ease' }); });
+    }, LOAD_MS);
   }
   // Opening shows the reserved method with its slot picked, or a clean current method when nothing is reserved
   function restorePanel() {
@@ -1975,7 +2017,7 @@ p{margin:0;}
     openPanel(true);
     if (state.method !== 'delivery') setMethod('delivery');   // a delivery address means Delivery
     // New address, fresh choice (Figma 737:59358): no time picked, first day, Morning, no Reserve bar, top of the list
-    if (fresh) { resetBlock(blocks.delivery); updateReserve(); }
+    if (fresh) { resetBlock(blocks.delivery); updateReserve(); loadTimes('delivery'); }
     panel.querySelector('.pc').scrollTop = 0;
     addrPanel.classList.add('under'); addrPanel.setAttribute('inert', '');
     // Once it has slid in, this is the normal cart flow: Back goes to the cart, Edit opens the addresses again
@@ -2040,7 +2082,7 @@ p{margin:0;}
     if (moved) state.reserved = null;
     var r = state.reserved;
     locs.delivery.querySelector('b').textContent = ADDRESS;
-    if (moved) { setFmsRow('delivery', null); resetBlock(blocks.delivery); updateReserve(); }
+    if (moved) { setFmsRow('delivery', null); resetBlock(blocks.delivery); updateReserve(); loadTimes('delivery'); }
     else setFmsRow(r ? r.method : state.method, r ? r.label : null);
     closeAddr();
   });
