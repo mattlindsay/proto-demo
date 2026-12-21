@@ -449,7 +449,7 @@ p{margin:0;}
   .sp-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 200px; background: linear-gradient(to right, #a5c84d 53.8%, #158841 82.7%); transition: width .9s cubic-bezier(.2,.8,.2,1); }
   .sp-shine { position: absolute; left: 1.4px; right: 1.9px; top: .57px; bottom: 2.63px; border-radius: 200px; background: rgba(255,255,255,.2); }
   .sp-goal { height: 9px; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-medium); white-space: nowrap; } /* label overhangs the 9px bar, as in Figma */
-  .sp-txt { margin: 2px 0 0; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-start; align-items: center; font-size: 16px; line-height: 14px; color: var(--text-strong); }   /* Figma 6248:35007; 14px keeps the two lines close when it wraps */
+  .sp-txt { margin: 2px 0 0; padding-top: 4px; font-size: 16px; line-height: 18px; color: var(--text-strong); }   /* Figma 6248:35007; flows as normal text. The digits make their line 24px, so wrapped lines sit 21px apart */
   .sp-txt .sb { font-weight: 600; }
   .sp-m { display: inline-flex; align-items: center; }   /* keeps the $ level with the 24px rolling digits */
   /* Rolling figures: each digit is a window onto a column of 0-9 that slides */
@@ -1091,7 +1091,7 @@ p{margin:0;}
           <div class="sp-bar" id="spBar" role="progressbar" aria-label="Minimum spend" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><span class="sp-fill" id="spFill"><span class="sp-shine"></span></span></div>
           <span class="sp-goal">$50</span>
         </div>
-        <p class="sp-txt"><span class="sp-m">$50</span><span>minimum spend.&nbsp;</span><span class="sb">Add</span><span class="sp-m sb">$<span class="sp-roll" id="spLeft" aria-hidden="true"></span><span class="sr-only" id="spLeftTxt">50.00</span></span><span class="sb">more to place this order</span></p>
+        <p class="sp-txt">$50 minimum spend. <span class="sb">Add <span class="sp-m">$<span class="sp-roll" id="spLeft" aria-hidden="true"></span><span class="sr-only" id="spLeftTxt">50.00</span></span> more to place this order</span></p>
       </div></div>
     </div>
     <div class="dc-top">
