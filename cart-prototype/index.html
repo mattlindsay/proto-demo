@@ -623,6 +623,7 @@ p{margin:0;}
   .st-none img { flex: none; width: 24px; height: 24px; }
   .st-none div { min-width: 0; overflow-wrap: anywhere; }
   .st-none b { display: block; margin-bottom: 4px; font-weight: 500; }
+  .st-hint { margin: -4px 0 0; font-size: 14px; line-height: 20px; color: var(--text-medium); }   /* "Postcodes have 4 digits", under the field */
   /* Rows are buttons: a soft highlight that reaches halfway into the gaps, so the whole list is tappable */
   .st-row { position: relative; width: 100%; text-align: left; cursor: pointer; z-index: 0; }
   .st-row::before { content: ''; position: absolute; inset: -6px -8px; border-radius: 8px; z-index: -1; }
@@ -2285,26 +2286,42 @@ p{margin:0;}
   var PREVIOUS = [['Balgowlah (Manly Vale)', '17-31 Roseberry Street, Balgowlah NSW 2093', 'ndi'],
     ['Warringah Mall (Brookvale)', '145 Old Pittwater Rd, Brookvale NSW 2100', 'nd']];
   var SERVICES = { n: ['Direct to boot Now', 'store_tagNow', 'now'], d: ['Direct to boot', 'store_tagDtb', ''], i: ['In-store pick up', 'store_tagInstore', ''] };
-  var STORE_MIN = 3, STORE_CAP = 5, STORE_LOAD_MS = 400;
+  // Look-up rules. 2+ letters: suburbs and stores whose name starts with the text. 3+ letters: also a word inside
+  // the name or the store's address. Digits only (AU): nothing until 4 digits, then that postcode.
+  // Market config: postcodes are AU-only; NZ (?market=nz) matches store name and suburb text only.
+  var MARKET = /[?&]market=nz\b/i.test(location.search) ? { code: 'NZ', postcodes: false } : { code: 'AU', postcodes: true };
+  var STORE_MIN = 2, LOOSE_MIN = 3, POSTCODE_LEN = 4, STORE_CAP = 5, STORE_LOAD_MS = 400;
+  if (!MARKET.postcodes) document.querySelector('label[for="storeInput"]').textContent = 'Enter suburb or store';
   var storePanel = document.getElementById('storePanel'), storeInput = document.getElementById('storeInput');
   var storeBody = document.getElementById('storeBody'), storeStatus = document.getElementById('storeStatus'), storeClear = document.getElementById('storeClear');
-  var storeTimer = null, storeLive = false, storeFlow = false;   // storeLive: results are up; storeFlow: opened from the ribbon
+  var storeTimer = null, storeLive = false, storeFlow = false, storeHint = false;   // storeLive: results are up; storeFlow: opened from the ribbon
 
   function mk(tag, cls, text) { var el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; }
   function icon(name) { var i = mk('img'); i.src = 'assets/' + name + '.svg'; i.alt = ''; return i; }
   function storeQuery() { return storeInput.value.trim().replace(/\s+/g, ' '); }
-  // Where the query starts a word in the text, or -1. Digits only look at the postcode, never street numbers.
-  function matchAt(text, q) {
-    var t = text.toLowerCase(), k = q.toLowerCase();
-    if (/^\d+$/.test(k)) { var pc = t.match(/\d{4}$/); return pc && pc[0].indexOf(k) === 0 ? t.length - 4 : -1; }
-    for (var i = t.indexOf(k); i !== -1; i = t.indexOf(k, i + 1)) if (i === 0 || /[^a-z0-9]/.test(t[i - 1])) return i;
+  function isPostcode(q) { return MARKET.postcodes && /^\d+$/.test(q); }
+  // What the field holds: 'idle' (previous stores), 'hint' (1 to 3 digits) or 'search'
+  function queryKind(q) {
+    if (isPostcode(q)) return q.length < POSTCODE_LEN ? 'hint' : 'search';
+    return q.length < STORE_MIN ? 'idle' : 'search';
+  }
+  function norm(q) { return q.toLowerCase().replace(/^woolworths /, ''); }   // "Woolworths North" finds North Sydney too
+  // Where the query matches in the text, or -1. Prefix only: the start of the name (after "Woolworths", which every
+  // store shares). Loose (3+ letters): the start of any word. Postcodes match the whole postcode, never street numbers.
+  function matchAt(text, q, prefixOnly) {
+    var t = text.toLowerCase(), k = norm(q), from = t.indexOf('woolworths ') === 0 ? 11 : 0;
+    if (isPostcode(k)) { var pc = t.match(/\b\d{4}$/); return pc && pc[0] === k ? t.length - 4 : -1; }
+    if (!MARKET.postcodes) t = t.replace(/\d{4}$/, '    ');   // no postcode matching outside AU (same length, so highlights line up)
+    if (prefixOnly || k.length < LOOSE_MIN) return t.indexOf(k, from) === from ? from : -1;
+    for (var i = t.indexOf(k, from); i !== -1; i = t.indexOf(k, i + 1)) if (i === from || /[^a-z0-9]/.test(t[i - 1])) return i;
     return -1;
   }
   // Text with the matched part bold. Always text nodes, so typed characters can't become HTML.
   function marked(el, text, q) {
     var i = q ? matchAt(text, q) : -1;
     if (i < 0) { el.append(text); return el; }
-    el.append(text.slice(0, i), mk('b', '', text.slice(i, i + q.length)), text.slice(i + q.length));
+    var n = norm(q).length;
+    el.append(text.slice(0, i), mk('b', '', text.slice(i, i + n)), text.slice(i + n));
     return el;
   }
   function rowButton(place) { var r = mk('button', 'st-row'); r.type = 'button'; r.addEventListener('click', function () { openNear(place); }); return r; }
@@ -2388,19 +2405,23 @@ p{margin:0;}
   function clearBody() { clearTimeout(nearTimer); storePanel.classList.remove('can-save'); storeBody.textContent = ''; storeBody.classList.remove('rise'); storeBody.removeAttribute('aria-busy'); storeBody.scrollTop = 0; }
   function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
   function showResults() {
-    var q = storeQuery(), digits = /^\d+$/.test(q);
-    var subs = SUBURBS.filter(function (n) { var i = matchAt(n, q); return digits ? i >= 0 : i === 0; });
-    if (digits) subs.sort(function (a, b) { return a.slice(-4) - b.slice(-4); });
-    var stores = STORES.filter(function (st) { return matchAt(st[0], q) >= 0 || matchAt(st[1], q) >= 0; });
-    // Once more than one word is typed, a store named that beats one only on a street or suburb with it (Figma "North R")
-    if (q.indexOf(' ') > 0) stores.sort(function (a, b) { return (matchAt(b[0], q) >= 0) - (matchAt(a[0], q) >= 0); });
+    var q = storeQuery();
+    // Rank: name starts with it, then a word in the name, then the store's address. The sort is stable, so ties keep their order.
+    function rank(name, addr) { return matchAt(name, q, true) >= 0 ? 0 : matchAt(name, q) >= 0 ? 1 : addr && matchAt(addr, q) >= 0 ? 2 : 3; }
+    function ranked(list, score) { return list.map(function (x) { return [score(x), x]; }).filter(function (r) { return r[0] < 3; })
+      .sort(function (a, b) { return a[0] - b[0]; }).map(function (r) { return r[1]; }); }
+    // Suburbs and addresses match on words only: their state and postcode are left out, so "nsw" isn't every store
+    function words(t) { return t.replace(/ [A-Z]{2,3} \d{4}$/, ''); }
+    var subs = ranked(SUBURBS, function (n) { return isPostcode(q) ? (matchAt(n, q) >= 0 ? 0 : 3) : rank(words(n)); });
+    var stores = ranked(STORES, function (st) { return isPostcode(q) ? (matchAt(st[1], q) >= 0 ? 0 : 3) : rank(st[0], words(st[1])); });
     clearBody();
     if (!subs.length && !stores.length) {
       var box = mk('div', 'st-none'), tx = mk('div');
-      tx.append(mk('b', '', 'No location found for “' + q + '”'), 'Check spelling, or try a postcode');
+      var tip = MARKET.postcodes ? 'Check spelling, or try a postcode' : 'Check spelling';
+      tx.append(mk('b', '', 'No location found for “' + q + '”'), tip);
       box.append(icon('store_error'), tx); storeBody.append(box);
       addPrevious(); addNearYou(false);
-      storeStatus.textContent = 'No location found for ' + q + '. Check spelling, or try a postcode';
+      storeStatus.textContent = 'No location found for ' + q + '. ' + tip;
       return;
     }
     if (subs.length) addSection('Suburbs', subs.map(function (n) { return suburbRow(n, q); }), 'sub', q);
@@ -2413,12 +2434,21 @@ p{margin:0;}
     storeStatus.textContent = 'Searching';
     for (var i = 0; i < 6; i++) storeBody.append(skeletonRow());
   }
-  function resetResults() { clearTimeout(storeTimer); storeTimer = null; storeLive = false; storeNear = null; storeStatus.textContent = ''; clearBody(); addPrevious(); addNearYou(true); }
-  // Under three characters: previous stores. The third starts a short fake API call; after that results follow the typing.
+  // Previous stores, with "Postcodes have 4 digits" above them while 1 to 3 digits are typed (no call is made)
+  function resetResults(hint) {
+    clearTimeout(storeTimer); storeTimer = null; storeLive = false; storeNear = null; storeHint = !!hint;
+    storeStatus.textContent = hint ? 'Postcodes have ' + POSTCODE_LEN + ' digits' : '';
+    clearBody();
+    if (hint) storeBody.append(mk('p', 'st-hint', 'Postcodes have ' + POSTCODE_LEN + ' digits'));
+    addPrevious(); addNearYou(true);
+  }
+  // Under two letters, or 1 to 3 digits: previous stores. A search starts a short fake API call; after that results follow the typing.
   function onStoreInput() {
     storeNear = null;   // typing leaves the store cards
     storeClear.hidden = !storeInput.value;
-    if (storeQuery().length < STORE_MIN) { if (storeTimer || storeLive) resetResults(); return; }
+    var kind = queryKind(storeQuery());
+    if (kind !== 'search') { if (storeTimer || storeLive || storeHint !== (kind === 'hint')) resetResults(kind === 'hint'); return; }
+    storeHint = false;
     if (storeLive) { showResults(); return; }
     if (storeTimer) return;   // already loading: it reads the latest text when it lands
     showSkeleton();
@@ -2574,7 +2604,8 @@ p{margin:0;}
   function backFromNear() {
     storeInput.value = storeBackTo; storeClear.hidden = !storeBackTo;
     clearTimeout(storeTimer); storeTimer = null; storeNear = null;
-    if (storeQuery().length >= STORE_MIN) { storeLive = true; showResults(); } else resetResults();
+    var kind = queryKind(storeQuery());
+    if (kind === 'search') { storeLive = true; showResults(); } else resetResults(kind === 'hint');
     storeInput.focus({ preventScroll: true });
   }
   function backOrClose() { if (storeNear) backFromNear(); else closeStore(); }
