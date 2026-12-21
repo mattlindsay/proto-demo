@@ -448,17 +448,18 @@ p{margin:0;}
   .sp-bar { position: relative; flex: 1; height: 9px; border-radius: 100px; background: #e9e9e9; }
   .sp-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 200px; background: linear-gradient(to right, #a5c84d 53.8%, #158841 82.7%); transition: width .9s cubic-bezier(.2,.8,.2,1); }
   .sp-shine { position: absolute; left: 1.4px; right: 1.9px; top: .57px; bottom: 2.63px; border-radius: 200px; background: rgba(255,255,255,.2); }
-  .sp-goal { height: 9px; display: flex; align-items: center; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text-medium); white-space: nowrap; } /* label overhangs the 9px bar, as in Figma */
-  .sp-txt { margin: 2px 0 0; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-start; align-items: center; font-size: 14px; line-height: 20px; color: var(--text-strong); }
+  .sp-goal { height: 9px; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-medium); white-space: nowrap; } /* label overhangs the 9px bar, as in Figma */
+  .sp-txt { margin: 2px 0 0; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-start; align-items: center; font-size: 16px; line-height: 24px; color: var(--text-strong); }   /* Figma 6248:35007 */
+  .sp-txt .sb { font-weight: 600; }
   .sp-m { display: inline-flex; align-items: flex-start; }
   /* Rolling figures: each digit is a window onto a column of 0-9 that slides */
-  .sp-roll { display: inline-flex; height: 20px; font-variant-numeric: tabular-nums; }
-  .rl { display: inline-block; height: 20px; width: 8px; overflow: hidden; opacity: 1; transition: width .3s cubic-bezier(.33,0,.2,1), opacity .4s ease; }
+  .sp-roll { display: inline-flex; height: 24px; font-variant-numeric: tabular-nums; }
+  .rl { display: inline-block; height: 24px; width: 9.2px; overflow: hidden; opacity: 1; transition: width .3s cubic-bezier(.33,0,.2,1), opacity .4s ease; }
   .rl.fade { opacity: 0; transition: width .3s cubic-bezier(.33,0,.2,1), opacity .15s ease; }
   .rl.blank { width: 0; }
   .rl-c { display: flex; flex-direction: column; transition: transform var(--roll-ms, .6s) cubic-bezier(.65,0,.35,1); }   /* --roll-ms: how long the digits take to settle */
-  .rl-c span { display: block; height: 20px; line-height: 20px; text-align: center; }
-  .rl-dot { display: inline-block; height: 20px; line-height: 20px; }
+  .rl-c span { display: block; height: 24px; line-height: 24px; text-align: center; }
+  .rl-dot { display: inline-block; height: 24px; line-height: 24px; }
   .sp-roll.no-anim, .sp-roll.no-anim * { transition: none !important; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .df .co:disabled { background: #d2d2d2; color: #fff; cursor: not-allowed; }
@@ -1090,7 +1091,7 @@ p{margin:0;}
           <div class="sp-bar" id="spBar" role="progressbar" aria-label="Minimum spend" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><span class="sp-fill" id="spFill"><span class="sp-shine"></span></span></div>
           <span class="sp-goal">$50</span>
         </div>
-        <p class="sp-txt"><span class="sp-m">$50</span><span>minimum spend. Add</span><span class="sp-m">$<span class="sp-roll" id="spLeft" aria-hidden="true"></span><span class="sr-only" id="spLeftTxt">50.00</span></span><span>more to place this order</span></p>
+        <p class="sp-txt"><span class="sp-m">$50</span><span>minimum spend.&nbsp;</span><span class="sb">Add</span><span class="sp-m sb">$<span class="sp-roll" id="spLeft" aria-hidden="true"></span><span class="sr-only" id="spLeftTxt">50.00</span></span><span class="sb">more to place this order</span></p>
       </div></div>
     </div>
     <div class="dc-top">
@@ -1473,7 +1474,7 @@ p{margin:0;}
     var slots = [tens, ones, t1, t2];
     var last = null;
 
-    function y(sl, digit) { return 'translateY(' + (-(digit + sl.off) * 20) + 'px)'; }
+    function y(sl, digit) { return 'translateY(' + (-(digit + sl.off) * 24) + 'px)'; }
     function place(sl, digit, i) {
       clearTimeout(sl.t); sl.w.classList.remove('fade');
       sl.idx = digit;
