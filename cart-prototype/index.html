@@ -352,7 +352,7 @@ p{margin:0;}
   /* Direct to boot car (Figma 5332:121454): 45.7 x 32.2 box, image cropped inside it */
   .fms .tr .dtb { position: absolute; left: 0; top: 50%; width: 45.704px; height: 32.175px; margin-top: -16.09px; overflow: hidden; }
   .fms .tr .dtb img { position: absolute; left: -6.27%; top: -5.68%; width: 112.54%; height: 109.09%; max-width: none; transform: none; aspect-ratio: auto; object-fit: fill; }
-  .fms .tr img#fmsIcoBag { left: 50%; top: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); }   /* In-Store pick up */
+  .fms .tr img#fmsIcoBag { left: 50%; top: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); }   /* In-store pick up */
   .fms .tx { flex: 1; min-width: 0; }
   /* No time selected (Figma 5332:121457): green "Select a time" sits beside the chevron */
   .fms .cta { display: none; flex: none; color: #008446; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; margin-right: -8px; }
@@ -1214,7 +1214,7 @@ p{margin:0;}
   </div>
 
   <div class="df">
-    <button class="os">Order Summary <img src="assets/cart_imgChevronUp.svg" alt=""></button>
+    <button class="os">Order summary <img src="assets/cart_imgChevronUp.svg" alt=""></button>
     <div class="tot">
       <div class="l"><b>Subtotal</b><small>Excl. service, bag &amp; delivery fees</small></div>
       <div class="rr"><b data-cart-total>$0.00</b><span class="sv" id="saving" hidden></span></div>
@@ -1882,8 +1882,8 @@ p{margin:0;}
   var fmsTitle = document.getElementById('fmsTitle');
   var fmsSub = document.getElementById('fmsSub');
   var STORE = 'Balgowlah (Manly Vale)', ADDRESS = '46 Smith St, Surry Hills, NSW, 2010';   // ADDRESS changes via Select delivery address
-  var STORE_WAY = 'd';   // how the order is collected from STORE: d = Direct to boot, i = In-Store pick up
-  function wayName() { return STORE_WAY === 'i' ? 'In-Store pick up' : 'Direct to boot'; }
+  var STORE_WAY = 'd';   // how the order is collected from STORE: d = Direct to boot, i = In-store pick up
+  function wayName() { return STORE_WAY === 'i' ? 'In-store pick up' : 'Direct to boot'; }
   var ribbonMethod = 'delivery';   // what the page ribbon shows: its Change opens addresses or the store search
   // Cart row: icon, title, subtitle and CTA for a method; label null = no time chosen yet
   function setFmsRow(method, label) {
@@ -2249,7 +2249,7 @@ p{margin:0;}
     'Hurstville NSW 2220': [-33.967, 151.102], 'Cronulla NSW 2230': [-34.055, 151.152], 'Penrith NSW 2750': [-33.751, 150.694]
   };
   var SUBURBS = Object.keys(PLACES);
-  // [name, address, services]: n = Direct to boot Now, d = Direct to boot, i = In-Store pick up; then where it is
+  // [name, address, services]: n = Direct to boot Now, d = Direct to boot, i = In-store pick up; then where it is
   var STORES = [
     ['Woolworths North Sydney', '100 Miller St, North Sydney NSW 2060', 'i', [-33.838, 151.207]],
     ['Woolworths North Parramatta', '1 Windsor Rd, North Parramatta NSW 2151', 'ndi', [-33.799, 151.005]],
@@ -2285,7 +2285,7 @@ p{margin:0;}
     ['Woolworths Melbourne Street', '80 Melbourne St, Adelaide SA 5006', 'i', [-34.908, 138.606]]];
   var PREVIOUS = [['Balgowlah (Manly Vale)', '17-31 Roseberry Street, Balgowlah NSW 2093', 'ndi'],
     ['Warringah Mall (Brookvale)', '145 Old Pittwater Rd, Brookvale NSW 2100', 'nd']];
-  var SERVICES = { n: ['Direct to boot Now', 'store_tagNow', 'now'], d: ['Direct to boot', 'store_tagDtb', ''], i: ['In-Store pick up', 'store_tagInstore', ''] };
+  var SERVICES = { n: ['Direct to boot Now', 'store_tagNow', 'now'], d: ['Direct to boot', 'store_tagDtb', ''], i: ['In-store pick up', 'store_tagInstore', ''] };
   var STORE_MIN = 3, STORE_CAP = 5, STORE_LOAD_MS = 400;
   var storePanel = document.getElementById('storePanel'), storeInput = document.getElementById('storeInput');
   var storeBody = document.getElementById('storeBody'), storeStatus = document.getElementById('storeStatus'), storeClear = document.getElementById('storeClear');
@@ -2457,7 +2457,7 @@ p{margin:0;}
     if (way === 'd') {
       line('store_dtb', 'Direct to boot');
       if (st[2].indexOf('n') >= 0) { r.classList.add('now'); line('store_dtbNow', 'Direct to boot Now').append(mk('em', '', 'Ready from 30mins')); }
-    } else line('store_bag', 'In-Store pick up');
+    } else line('store_bag', 'In-store pick up');
     r.append(rd, lines);
     r.choice = { store: st, way: way };
     r.addEventListener('click', function (e) { e.stopPropagation(); choose(r); });
