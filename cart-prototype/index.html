@@ -55,9 +55,9 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 /* ===== PRIMARY NAV — sticky, slides up/down with scroll direction ===== */
 .primary-nav{position:sticky;top:var(--header-h);z-index:99;background:var(--w);border-bottom:1px solid var(--bd);padding:0 var(--px) 0 calc(var(--px) - 16px);display:flex;align-items:center;justify-content:space-between;height:56px;transition:transform .25s ease,opacity .25s ease;}
 .primary-nav.nav-hidden{transform:translateY(-100%);opacity:0;pointer-events:none;}
-.nav-left{display:flex;align-items:center;gap:0;}
-.nav-right{display:flex;align-items:center;gap:0;}
-.nav-item{display:flex;align-items:center;gap:4px;padding:16px 16px;font-size:16px;color:var(--dk);text-decoration:none;background:var(--w);border:none;font-family:inherit;cursor:pointer;height:56px;white-space:nowrap;border-radius:0;}
+.nav-left{display:flex;align-items:center;gap:0;align-self:stretch;}
+.nav-right{display:flex;align-items:center;gap:0;align-self:stretch;}
+.nav-item{display:flex;align-items:center;gap:4px;padding:16px 16px;font-size:16px;color:var(--dk);text-decoration:none;background:var(--w);border:none;font-family:inherit;cursor:pointer;height:100%;white-space:nowrap;border-radius:0;}
 .nav-item:hover{background:var(--bg);color:var(--dk);}
 .nav-item.browse{font-weight:500;padding:16px;}
 .nav-item svg{width:20px;height:20px;flex-shrink:0;}
