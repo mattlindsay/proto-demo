@@ -618,6 +618,9 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   var car = document.getElementById('hpCar'); if(!car) return;
   var track = document.getElementById('hpTrack'), slides = track.children, count = document.getElementById('hpCount');
   var pauseBtn = document.getElementById('hpPause'), i = 0, timer = null, DELAY = 6000;
+  // STATIC: show slide 1 only, no auto-play and no button actions. Set to false to bring the carousel back
+  // (slides 2-7 are waiting on their images).
+  var STATIC = true;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go(n){
     i = (n + slides.length) % slides.length;
@@ -631,6 +634,7 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   function play(){ stop(); timer = setInterval(function(){ go(i + 1); }, DELAY); car.classList.remove('paused'); pauseBtn.setAttribute('aria-label','Pause'); }
   function stop(){ clearInterval(timer); timer = null; }
   function pause(){ stop(); car.classList.add('paused'); pauseBtn.setAttribute('aria-label','Play'); }
+  if (STATIC) { go(0); return; }
   pauseBtn.addEventListener('click', function(){ if (car.classList.contains('paused')) play(); else pause(); });
   document.getElementById('hpPrev').addEventListener('click', function(){ go(i - 1); if (timer) play(); });
   document.getElementById('hpNext').addEventListener('click', function(){ go(i + 1); if (timer) play(); });
