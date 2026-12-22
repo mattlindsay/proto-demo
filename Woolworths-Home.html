@@ -1034,11 +1034,16 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
     });
   });
   document.getElementById('cvpClose').addEventListener('click', close);
+  // RETURNING: Select delivery / Select collect open the saved addresses and the store search, which are for
+  // return customers. Off for now: the guest experience comes later. Set to true to bring the tap-through back.
+  var RETURNING = false;
   document.getElementById('cvpDelivery').addEventListener('click', function () {
+    if (!RETURNING) return;
     prepAddr(false); over(addrPanel);
     later(function () { document.getElementById('addrBack').focus(); });
   });
   document.getElementById('cvpCollect').addEventListener('click', function () {
+    if (!RETURNING) return;
     prepStore(false); over(storePanel); focusStoreInput();
   });
 
