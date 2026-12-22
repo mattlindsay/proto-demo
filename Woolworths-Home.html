@@ -340,8 +340,7 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   .ph button:hover { background: var(--bg-tertiary); }
   .ph button img.b { width: 32px; height: 32px; }   /* shared Back arrow (Figma back-button 690:31219) */
   /* Opened from the page ribbon there's nothing to go back to: no Back, title moves left (Figma 737:56188) */
-  .panel.no-back #panelBack, .panel.no-back #addrBack, .panel.no-back #storeBack { display: none; }
-  .panel.over { z-index: 10; }   /* ribbon address flow: Select method and time slides in over the addresses */
+  .panel.no-back #addrBack, .panel.no-back #storeBack { display: none; }
   .panel.no-back .ph h2 { text-align: left; padding-left: 8px; }
   .ph button img.c { width: 24px; height: 24px; }
 
@@ -490,106 +489,32 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   .st-body.rise > * { animation: addr-rise .36s cubic-bezier(.16,1,.3,1) both; }
   @media (prefers-reduced-motion: reduce) { .st-body.rise > *, .st-body .skr i { animation: none; } }
 
-  .pc { flex: 1; overflow-y: auto; padding-bottom: 97px; display: flex; flex-direction: column; gap: 0; }
-  .pc > * { flex: none; }
-  /* Fulfilment method tabs + address row (Figma 5246:60783) */
-  .pm { flex: none; padding: 0 16px 8px; background: #fff; }   /* fixed Collection / Delivery tabs */
-  .fmsel { padding: 0 16px 8px; background: #fff; }
-  .method { position: relative; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary);   /* #f4f4f4, Figma 699:38653 */ border-radius: 24px; padding: 4px; overflow: hidden; }
-  /* The green selection: one element that slides between the tabs (positioned with % so it works while the panel is hidden) */
-  .method .pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 24px; background: #008446; filter: drop-shadow(-1px 1px 3px rgba(23,28,31,.17)); pointer-events: none; will-change: transform; }
-  .method button { position: relative; z-index: 1; transition: color .2s ease; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 4px 16px; border-radius: 24px; border: 2px solid transparent; text-align: left; color: var(--text-strong); }
-  .method .mt { display: flex; flex-direction: column; }
-  .method .mt b { font-weight: 400; font-size: 14px; line-height: 20px; white-space: nowrap; }
-  .method .mt small { font-size: 12px; line-height: 16px; white-space: nowrap; }
-  .method button.on { color: #fff; }
-  .method button.on .mt b { font-weight: 500; }
-  .mi-dtb { position: relative; width: 39.773px; height: 28px; overflow: hidden; flex: none; }
-  .mi-dtb img { position: absolute; width: 112.54%; height: 109.09%; left: -6.27%; top: -5.68%; max-width: none; }
-  .mi-del { position: relative; width: 40.49px; height: 28.05px; flex: none; }
-  .mi-del img { position: absolute; max-width: none; object-fit: contain; }
-  .mi-del .rd { left: 0; top: 0; width: 34.613px; height: 26.822px; }
-  .mi-del .pt { left: 17.31px; top: 13.41px; width: 23.176px; height: 14.638px; }
-  .loc { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 48px; margin: 4px 0 0; padding: 8px 0; border-radius: 8px; background: #fff; text-align: left; cursor: pointer; }
-  /* How the store hands the order over: car (Figma 759:38554) or bags (759:38520), in one 40px slot so the text never shifts */
-  .loc .li { flex: none; position: relative; width: 40px; height: 40px; }
-  .loc .li img { position: absolute; max-width: none; }
-  .loc .li .car { left: -7.51%; top: 10.26%; width: 130.49%; height: 86.41%; object-fit: cover; }
-  .loc .li .bags { left: 4px; top: .85px; width: 34.08px; height: 38.29px; object-fit: contain; }
-  .loc .lt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .loc small { font-size: 12px; line-height: 16px; color: var(--text-medium); }
-  .loc b { font-weight: 400; font-size: 16px; line-height: 24px; color: var(--text-strong); }
-  .loc .le { flex: none; font-size: 16px; line-height: 24px; color: #008446; text-decoration: underline; text-underline-position: from-font; }
-  /* Both methods live in the page; one block shows at a time. Address rows stack in one grid cell so they can cross-fade */
-  .locs { display: grid; }
-  .locs > .loc { grid-area: 1 / 1; }
-  .locs > .loc[hidden], .fmsblk[hidden] { display: none; }
-  .fmsblk { display: flex; flex-direction: column; gap: 16px; }
-  #fmsCollection { margin-top: 16px; }
-  #fmsCollection .slot { min-height: 56px; }
-  .sugg { background: #f4ffdb; padding-bottom: 16px; }
-  .sugg .h { display: flex; align-items: center; justify-content: space-between; padding: 16px; font-size: 16px; line-height: 24px; font-weight: 500; }
-  .sugg .h img { width: 20px; height: 20px; }
-  .sugg .list { display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
-  .sugg .slot .sc { gap: 0; }   /* Figma 737:56443: 68px cards, title and detail lines touch */
-  .slots { display: flex; flex-direction: column; gap: 12px; }
-  .slot { width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #fff; border: 1px solid var(--border-weak); border-radius: 12px; }
-  .slot:hover { border-color: #bdbdbd; }
-  .slot[hidden] { display: none; }
-  .slot.sel { border-color: #008446; box-shadow: inset 0 0 0 1px #008446; }
-  .slot .si { width: 40px; height: 28px; position: relative; flex: none; }
-  .slot .si img { position: absolute; inset: 7.45% 0 2.89% 0; width: 100%; height: 89.66%; object-fit: contain; }
-  .slot .si img.truck { inset: -4.26% 0 -4.24% 0; height: auto; }
-  .slot .sc { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-  .slot .t { font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text-strong); white-space: nowrap; }
-  .slot .m { font-size: 14px; line-height: 20px; color: var(--text-medium); }
-  .slot .p { font-size: 16px; line-height: 24px; font-weight: 500; }
-  .dn { display: inline-flex; align-items: center; gap: 0; padding: 2px; border-radius: 2px; background: #c8f170; font-size: 12px; line-height: 16px; font-weight: 700; align-self: flex-start; }
-  .dn .ic { width: 16px; height: 16px; position: relative; }
-  .dn .ic img { position: absolute; inset: 24.48% 6.25%; width: 87.5%; height: 51%; }
-  .dn span { padding: 0 2px; }
-  /* Times loading after a new address or store: every card keeps its size, its content becomes shimmer bars.
-     Delivery cards have one square for the car / truck; Collection cards have no picture. */
-  .loading-times .slot { cursor: default; }
-  .loading-times .slot :is(.t, .m, .p, .dn), .loading-times .day small { position: relative; color: transparent; }
-  .loading-times .slot .si { height: 40px; }
-  .loading-times .slot .si img, .loading-times .slot .dn > *, .loading-times .day .tag { visibility: hidden; }
-  .loading-times .slot .dn { background: none; }
-  .loading-times .slot :is(.si, .t, .m, .p, .dn)::after, .loading-times .day small::after { content: ''; position: absolute; left: 0; border-radius: 4px;
-    background: linear-gradient(90deg, #eee 25%, #f7f7f7 37%, #eee 63%) 0 0 / 400% 100%; animation: sk-shimmer 1.2s ease-in-out infinite; }
-  .loading-times .slot .si::after { inset: 0; border-radius: 8px; }
-  .loading-times .slot .dn::after { top: 2px; bottom: 2px; width: 104px; }
-  .loading-times .slot .t::after { top: 4px; bottom: 4px; width: 55%; }
-  .loading-times .slot .m::after { top: 4px; bottom: 4px; width: 38%; }
-  .loading-times .slot .p::after { top: 4px; bottom: 4px; left: auto; right: 0; width: 32px; }
-  .loading-times .day small::after { top: 6px; left: 50%; width: 32px; height: 12px; margin-left: -16px; background-image: linear-gradient(90deg, #dedede 25%, #ececec 37%, #dedede 63%); }
-  .loading-times .day.on small::after { background-image: linear-gradient(90deg, #ffffff4d 25%, #ffffff80 37%, #ffffff4d 63%); }
-  @media (prefers-reduced-motion: reduce) { .loading-times .slot *::after, .loading-times .day small::after { animation: none; } }
-  .days { display: flex; gap: 12px; padding-left: 16px; overflow-x: auto; scrollbar-width: none; }
-  .days::-webkit-scrollbar { display: none; }
-  .day { flex: none; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; }
-  .day .c { width: 72px; height: 72px; border-radius: 100px; background: var(--bg-tertiary); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-strong); }
-  .day .c b { font-size: 16px; line-height: 18px; font-weight: 500; }
-  .day .c small { font-size: 12px; line-height: 16px; text-align: center; }
-  .day:hover .c { background: #e6e6e6; }
-  .day.on .c { background: #008446; color: #fff; }
-  .day .tag { display: inline-block; background: var(--yellow); border-radius: 4px; padding: 0 2px; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--text-strong); }
-  .tod { padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
-  .chips2 { display: flex; gap: 8px; }
-  .chips2 button { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 16px 8px 12px; border-radius: 24px; background: var(--bg-chip); color: var(--text-nav); font-size: 14px; line-height: 20px; font-weight: 500; }
-  .chips2 button:hover { background: #e1e3e4; }
-  .chips2 button.on { background: #178841; color: #fff; }
-  .chips2 img { width: 20px; height: 20px; }
-  .pf { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border-weak); padding: 16px;
-    transform: translateY(100%); visibility: hidden; transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s linear .34s; }
-  .panel.open .pf.show { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s; }
-  @media (prefers-reduced-motion: reduce) {
-    .pf, .panel.open .pf.show { transform: none; }
-    .pf { opacity: 0; transition: opacity .12s ease, visibility 0s linear .12s; }
-    .panel.open .pf.show { opacity: 1; transition: opacity .12s ease, visibility 0s; }
-  }
-  .pf button { width: 100%; height: 48px; border-radius: 8px; background: #008446; color: #fff; font-size: 16px; line-height: 24px; font-weight: 500; }
-  .pf button:hover { background: #0d5127; }
+  /* ---------- "How would you like to shop?" (Figma FDC 778:38857): opens from the empty ribbon ---------- */
+  .cvp-h { flex: none; display: flex; align-items: center; gap: 12px; padding: 24px; background: #fff; }
+  .cvp-h h2 { flex: 1; min-width: 0; font-family: 'Roboto', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 28px; color: #25251f; }
+  .cvp-h button { flex: none; width: 32px; height: 32px; border-radius: 4px; }
+  .cvp-h button img { width: 32px; height: 32px; }
+  .cvp-b { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 4px 24px 32px 23px; }
+  .cvp-card { flex: none; display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid #e8e8e8; border-radius: 8px; background: #fff; color: #3a474e; }
+  .cvp-t { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 4px; font-size: 20px; line-height: 26px; font-weight: 700; white-space: nowrap; }
+  .cvp-t h3 { font: inherit; }
+  .cvp-row { display: flex; align-items: center; gap: 10px; }
+  .cvp-c { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px; }
+  .cvp-c b { font-weight: 500; }
+  .cvp-c ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .cvp-c li { display: flex; gap: 8px; }
+  .cvp-c li::before { content: '\2022'; flex: none; width: 4px; text-align: right; }
+  .cvp-ic { flex: none; position: relative; width: 60px; height: 43.053px; }
+  .cvp-ic img { position: absolute; max-width: none; width: auto; height: auto; }
+  .cvp-ic.del img { inset: -4.26% 0 -4.24% 0; width: 100%; height: 108.5%; object-fit: contain; }
+  .cvp-ic.dtb { border-radius: 16px; }
+  .cvp-ic.dtb img { left: .06%; right: -.06%; top: 7.45%; bottom: .28%; width: 100%; height: 92.27%; object-fit: cover; }
+  .cvp-ic.bag img { left: 18.32%; right: 17.82%; top: 0; width: 63.86%; height: 100%; object-fit: contain; }
+  .cvp-div { height: 1px; background: #e1e3e4; }
+  .cvp .cvp-btn { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 44px; padding: 12px 16px; border-radius: 8px; background: #008446; color: #fff; font-size: 16px; line-height: 24px; font-weight: 500; }
+  .cvp .cvp-btn:hover { background: #0d5127; }
+  .cvp-btn img { width: 20px; height: 20px; }
+  .cvp-btn:focus-visible, .cvp-h button:focus-visible { outline: 2px solid #008446; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .panel, .dh, .dc, .df { transition: none; } }
   @media (prefers-reduced-motion: reduce) { .drawer, .scrim { transition: none; } }
   @media (max-width: 600px) { .drawer { top: 0; right: 0; bottom: 0; left: 0; width: auto; max-width: none; border-radius: 0; } }
@@ -659,20 +584,20 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 <div class="fms-ribbon">
   <div class="fms-content">
     <div class="fms-method">
-      <span class="fms-method-ico"><img data-rib-ico="delivery" src="cart-prototype/assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="cart-prototype/assets/fms_layer4.svg" alt="" hidden></span>
+      <span class="fms-method-ico"><img data-rib-ico="delivery" src="cart-prototype/assets/rib_imgDelivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="cart-prototype/assets/fms_layer4.svg" alt="" hidden></span>
       <span class="fms-method-label" data-rib-where-label>Delivery to:</span>
-      <a href="#" class="fms-method-link" data-open-addr aria-haspopup="dialog" aria-controls="addrPanel">
-        <span class="fms-method-value" data-rib-where>46 Smith St, Surry Hills, NSW, 2010</span>
-        <span class="fms-method-choose"><u>Change</u><img class="fms-chev" src="cart-prototype/assets/rib_imgChevronRight.svg" alt="" width="8" height="8"></span>
+      <a href="#" class="fms-method-link" data-open-addr aria-haspopup="dialog" aria-controls="cvpPanel">
+        <span class="fms-method-value" data-rib-where>Set your delivery address</span>
+        <span class="fms-method-choose"><u data-rib-where-action>Choose</u><img class="fms-chev" src="cart-prototype/assets/rib_imgChevronRight.svg" alt="" width="8" height="8"></span>
       </a>
     </div>
     <div class="fms-divider"></div>
     <div class="fms-method">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 3"/></svg>
+      <span class="fms-method-ico"><img src="cart-prototype/assets/rib_imgTime.svg" alt="" width="20" height="20"></span>
       <span class="fms-method-label">Select a time:</span>
-      <a href="#" class="fms-method-link" data-open-time aria-haspopup="dialog" aria-controls="timePanel">
-        <span class="fms-method-value" data-rib-time>Today 9am – 2pm</span>
-        <span class="fms-method-choose"><u data-rib-time-action>Change</u><img class="fms-chev" src="cart-prototype/assets/rib_imgChevronRight.svg" alt="" width="8" height="8"></span>
+      <a href="#" class="fms-method-link" data-open-time aria-haspopup="dialog" aria-controls="cvpPanel">
+        <span class="fms-method-value">View available times</span>
+        <span class="fms-method-choose"><u>Choose</u><img class="fms-chev" src="cart-prototype/assets/rib_imgChevronRight.svg" alt="" width="8" height="8"></span>
       </a>
     </div>
   </div>
@@ -718,18 +643,18 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 <div class="fms-mobile">
   <div class="fms-mobile-row">
     <div class="fms-mobile-item">
-      <span class="fms-method-ico"><img data-rib-ico="delivery" src="cart-prototype/assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="cart-prototype/assets/fms_layer4.svg" alt="" hidden></span>
+      <span class="fms-method-ico"><img data-rib-ico="delivery" src="cart-prototype/assets/rib_imgDelivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="cart-prototype/assets/fms_layer4.svg" alt="" hidden></span>
       <div class="fms-text">
         <span class="fms-label" data-rib-where-label>Delivery to:</span>
-        <span class="fms-value"><a href="#" data-rib-where data-open-addr aria-haspopup="dialog" aria-controls="addrPanel">46 Smith St, Surry Hills, NSW, 2010</a></span>
+        <span class="fms-value"><a href="#" data-rib-where data-open-addr aria-haspopup="dialog" aria-controls="cvpPanel">Set your delivery address</a></span>
       </div>
     </div>
     <div class="fms-mobile-divider"></div>
     <div class="fms-mobile-item">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 3"/></svg>
+      <span class="fms-method-ico"><img src="cart-prototype/assets/rib_imgTime.svg" alt="" width="20" height="20"></span>
       <div class="fms-text">
         <span class="fms-label">Select a time:</span>
-        <span class="fms-value"><a href="#" data-rib-time data-open-time aria-haspopup="dialog" aria-controls="timePanel">Today 9am – 2pm</a></span>
+        <span class="fms-value"><a href="#" data-open-time aria-haspopup="dialog" aria-controls="cvpPanel">View available times</a></span>
       </div>
     </div>
   </div>
@@ -851,80 +776,42 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 
 <!-- FMS panels: the ribbon opens these on the right, as in the cart prototype -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Delivery method and time" aria-hidden="true">
-  <section class="panel" id="timePanel" role="dialog" aria-label="Select method and time" aria-hidden="true">
-    <div class="ph">
-      <button id="panelBack" aria-label="Back to cart"><img class="b" src="cart-prototype/assets/back_chevronLeft.svg" alt=""></button>
-      <h2>Select method and time</h2>
-      <button id="panelClose" aria-label="Close"><img class="c" src="cart-prototype/assets/fms_closeCancel.svg" alt=""></button>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="How would you like to shop?" aria-hidden="true">
+<!-- "How would you like to shop?" (Figma FDC 778:38857): the empty ribbon opens this first -->
+  <section class="panel cvp" id="cvpPanel" role="dialog" aria-labelledby="cvpTitle" aria-hidden="true">
+    <div class="cvp-h">
+      <h2 id="cvpTitle">How would you like to shop?</h2>
+      <button type="button" id="cvpClose" aria-label="Close"><img src="cart-prototype/assets/addr_close.svg" alt="" width="32" height="32"></button>
     </div>
-    <!-- Method tabs stay put; everything below scrolls -->
-    <div class="pm">
-      <div class="method" role="tablist" aria-label="Fulfilment method">
-        <span class="pill" aria-hidden="true"></span>
-        <button type="button" role="tab" data-method="collection" aria-selected="false"><span class="mi-dtb" aria-hidden="true"><img src="cart-prototype/assets/fms_iconDtbIsolated.png" alt=""></span><span class="mt"><b>Collection</b><small>$0 – $5</small></span></button>
-        <button type="button" role="tab" data-method="delivery" aria-selected="true" class="on"><span class="mi-del" aria-hidden="true"><img class="rd" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""><img class="pt" src="cart-prototype/assets/fms_image25.png" alt=""></span><span class="mt"><b>Delivery</b><small>$0 – $15</small></span></button>
+    <div class="cvp-b">
+      <div class="cvp-card">
+        <div class="cvp-t"><h3>Deliver my order</h3><span>$0 – $15</span></div>
+        <div class="cvp-row">
+          <div class="cvp-c"><b>Delivered to your door</b><ul><li>Order by 6pm for next day Delivery</li><li>$50 minimum spend</li></ul></div>
+          <span class="cvp-ic del"><img src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span>
+        </div>
+        <button type="button" class="cvp-btn" id="cvpDelivery">Select delivery<img src="images/home/icon-chevron-right-small.svg" alt="" width="20" height="20"></button>
       </div>
-    </div>
-    <div class="pc">
-      <div>
-        <div class="fmsel">
-          <div class="locs">
-            <button type="button" class="loc" id="locDelivery"><span class="lt"><small>Deliver to</small><b>46 Smith St, Surry Hills, NSW, 2010</b></span><span class="le">Edit</span></button>
-            <button type="button" class="loc" id="locCollection" hidden><span class="li"><img class="car" src="cart-prototype/assets/fms_storeDtb.png" alt=""><img class="bags" src="cart-prototype/assets/fms_storeBags.png" alt="" hidden></span><span class="lt"><small>Direct to boot from</small><b>Balgowlah (Manly Vale)</b></span><span class="le">Edit</span></button>
-          </div>
+      <div class="cvp-card">
+        <div class="cvp-t"><h3>Collect my order</h3><span>$0 – $5</span></div>
+        <div class="cvp-row">
+          <div class="cvp-c"><b>Your order placed in your car boot w/ Direct to boot</b><ul><li>Order by 1pm for same day Direct to boot</li><li>$50 minimum spend</li></ul></div>
+          <span class="cvp-ic dtb"><img src="cart-prototype/assets/fms_storeDtb.png" alt=""></span>
         </div>
-      </div>
-      <div class="fmsblk" id="fmsDelivery">
-        <span class="sr-only" role="status" data-times-status></span>
-        <div class="sugg">
-          <div class="h"><span>Suggested for you</span><img src="cart-prototype/assets/fms_info.svg" alt=""></div>
-          <div class="list">
-            <button class="slot" data-label="Today • 10am – 11am" data-price="$15"><span class="si"><img src="cart-prototype/assets/fms_image25.png" alt=""></span><span class="sc"><span class="t">Today • 10am – 11am</span><span class="m">1 hr • 75 item limit</span></span><span class="p">$15</span></button>
-            <button class="slot" data-label="Mon 3 Jul • 10am – 1pm" data-price="$14"><span class="si"><img class="truck" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span><span class="sc"><span class="t">Mon, 3 Jul • 10am – 1pm</span><span class="m">3 hrs</span></span><span class="p">$14</span></button>
-          </div>
+        <div class="cvp-div"></div>
+        <div class="cvp-row">
+          <div class="cvp-c"><b>Or, Pick up your order in store</b><ul><li>Order by 1pm for same day Pick up</li><li>$50 minimum spend</li></ul></div>
+          <span class="cvp-ic bag"><img src="cart-prototype/assets/fms_storeBags.png" alt=""></span>
         </div>
-      <div class="days"><button class="day on" data-day="Today"><span>Today</span><span class="c"><b>1</b><small>From<br>$8</small></span></button><button class="day" data-day="Sun"><span>Sun</span><span class="c"><b>2</b><small>From<br>$10</small></span></button><button class="day" data-day="Mon"><span>Mon</span><span class="c"><b>3</b><small>From<br>$8</small></span></button><button class="day" data-day="Tue"><span>Tue</span><span class="c"><b>4</b><small>From<br>$15</small></span></button><button class="day" data-day="Wed"><span>Wed</span><span class="c"><b>5</b><small>From<br>$15</small></span></button><button class="day" data-day="Thu"><span>Thu</span><span class="c"><b>6</b><small>From<br><span class="tag">$2</span></small></span></button><button class="day" data-day="Fri"><span>Fri</span><span class="c"><b>7</b><small>From<br>$8</small></span></button></div>
-      <div class="tod">
-        <div class="chips2">
-          <button class="on" type="button" data-icon="cart-prototype/assets/fms_morning.svg"><img src="cart-prototype/assets/fms_tick.svg" alt="">Morning</button>
-          <button type="button" data-icon="cart-prototype/assets/fms_afternoon.svg"><img src="cart-prototype/assets/fms_afternoon.svg" alt="">Afternoon</button>
-          <button type="button" data-icon="cart-prototype/assets/fms_evening.svg"><img src="cart-prototype/assets/fms_evening.svg" alt="">Evening</button>
-        </div>
-        <div class="slots">
-          <button class="slot" data-label="Delivery Now" data-price="$15"><span class="si"><img src="cart-prototype/assets/fms_image25.png" alt=""></span><span class="sc"><span class="dn"><span class="ic"><img src="cart-prototype/assets/fms_layer4.svg" alt=""></span><span>Delivery Now</span></span><span class="t">In approx. 55 mins</span><span class="m">60 item limit</span></span><span class="p">$15</span></button>
-          <button class="slot sel" data-label="Today 9am – 2pm" data-price="$8"><span class="si"><img class="truck" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span><span class="sc"><span class="t">9am – 2pm</span><span class="m">5 hrs</span></span><span class="p">$8</span></button>
-          <button class="slot" data-label="Today 10am – 11am" data-price="$15"><span class="si"><img src="cart-prototype/assets/fms_image25.png" alt=""></span><span class="sc"><span class="t">10am – 11am</span><span class="m">1 hr • 75 item limit</span></span><span class="p">$15</span></button>
-          <button class="slot" data-label="Today 10am – 1pm" data-price="$10"><span class="si"><img class="truck" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span><span class="sc"><span class="t">10am – 1pm</span><span class="m">3 hrs</span></span><span class="p">$10</span></button>
-          <button class="slot" data-label="Today 11am – 2pm" data-price="$10"><span class="si"><img class="truck" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span><span class="sc"><span class="t">11am – 2pm</span><span class="m">3 hrs</span></span><span class="p">$10</span></button>
-        </div>
-      </div>
-      </div>
-      <div class="fmsblk" id="fmsCollection" hidden>
-        <span class="sr-only" role="status" data-times-status></span>
-        <div class="days"><button class="day on" data-day="Today"><span>Today</span><span class="c"><b>1</b><small>From<br>$0</small></span></button><button class="day" data-day="Sun"><span>Sun</span><span class="c"><b>2</b><small>From<br>$0</small></span></button><button class="day" data-day="Mon"><span>Mon</span><span class="c"><b>3</b><small>From<br>$0</small></span></button><button class="day" data-day="Tue"><span>Tue</span><span class="c"><b>4</b><small>From<br>$0</small></span></button><button class="day" data-day="Wed"><span>Wed</span><span class="c"><b>5</b><small>From<br>$0</small></span></button><button class="day" data-day="Thu"><span>Thu</span><span class="c"><b>6</b><small>From<br>$0</small></span></button><button class="day" data-day="Fri"><span>Fri</span><span class="c"><b>7</b><small>From<br>$0</small></span></button></div>
-        <div class="tod">
-          <div class="chips2">
-            <button class="on" type="button" data-icon="cart-prototype/assets/fms_morning.svg"><img src="cart-prototype/assets/fms_tick.svg" alt="">Morning</button>
-            <button type="button" data-icon="cart-prototype/assets/fms_afternoon.svg"><img src="cart-prototype/assets/fms_afternoon.svg" alt="">Afternoon</button>
-            <button type="button" data-icon="cart-prototype/assets/fms_evening.svg"><img src="cart-prototype/assets/fms_evening.svg" alt="">Evening</button>
-          </div>
-          <div class="slots">
-            <button class="slot" data-label="Direct to boot Now" data-price="$5"><span class="sc"><span class="dn"><span class="ic"><img src="cart-prototype/assets/fms_layer4.svg" alt=""></span><span>Direct to boot Now</span></span><span class="t">Ready within 30 mins</span><span class="m">60 item limit</span></span><span class="p">$5</span></button>
-            <button class="slot" data-label="Today 9am – 10am" data-price="$0"><span class="sc"><span class="t">9am – 10am</span></span><span class="p">$0</span></button>
-            <button class="slot" data-label="Today 10am – 11am" data-price="$0"><span class="sc"><span class="t">10am – 11am</span></span><span class="p">$0</span></button>
-            <button class="slot" data-label="Today 11am – 12pm" data-price="$0"><span class="sc"><span class="t">11am – 12pm</span></span><span class="p">$0</span></button>
-          </div>
-        </div>
+        <button type="button" class="cvp-btn" id="cvpCollect">Select collect<img src="images/home/icon-chevron-right-small.svg" alt="" width="20" height="20"></button>
       </div>
     </div>
-    <div class="pf"><button id="reserveBtn" type="button">Reserve time</button></div>
   </section>
 
-  <!-- "Select delivery address" panel: opens from Edit on the Deliver to row, slides over Select method and time -->
+  <!-- "Select delivery address" panel: from Select delivery, or the ribbon once Delivery is set -->
   <section class="panel addr" id="addrPanel" role="dialog" aria-label="Select delivery address" aria-hidden="true">
     <div class="ph">
-      <button id="addrBack" aria-label="Back to Select method and time"><img class="b" src="cart-prototype/assets/back_chevronLeft.svg" alt=""></button>
+      <button id="addrBack" aria-label="Back to How would you like to shop?"><img class="b" src="cart-prototype/assets/back_chevronLeft.svg" alt=""></button>
       <h2>Select delivery address</h2>
       <button id="addrClose" aria-label="Close"><img src="cart-prototype/assets/addr_close.svg" alt="" width="32" height="32"></button>
     </div>
@@ -941,10 +828,10 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
     <div class="af"><button type="button" id="addrSelect">Select address</button></div>
   </section>
 
-  <!-- "Search pick up location" panel: opens from Edit on the Direct to boot from row, or the ribbon when Collection is set -->
+  <!-- "Search pick up location" panel: from Select collect, or the ribbon once Collection is set -->
   <section class="panel addr" id="storePanel" role="dialog" aria-label="Search pick up location" aria-hidden="true">
     <div class="ph">
-      <button id="storeBack" aria-label="Back to Select method and time"><img class="b" src="cart-prototype/assets/back_chevronLeft.svg" alt=""></button>
+      <button id="storeBack" aria-label="Back to How would you like to shop?"><img class="b" src="cart-prototype/assets/back_chevronLeft.svg" alt=""></button>
       <h2>Search pick up location</h2>
       <button id="storeClose" aria-label="Close"><img src="cart-prototype/assets/addr_close.svg" alt="" width="32" height="32"></button>
     </div>
@@ -1066,243 +953,106 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 })();
 </script>
 
-<!-- ===== FMS PANELS (copied from cart-prototype/index.html) ===== -->
+<!-- ===== FMS PANELS (search and addresses copied from cart-prototype/index.html) ===== -->
 <script>
 (function () {
   var drawer = document.getElementById('drawer');
   var scrim = document.getElementById('scrim');
   var lastFocus = null;
+  var A = 'cart-prototype/assets/';
+  // Empty state (Figma FDC 684:25263): no method, address or store until the customer picks one
+  var METHOD = null, ADDRESS = null, STORE = null, STORE_WAY = 'd';   // STORE_WAY: d = Direct to boot, i = In-store pick up
+  function wayName() { return STORE_WAY === 'i' ? 'In-store pick up' : 'Direct to boot'; }
+
+  // Ribbon: "Delivery to: Set your delivery address  Choose" until a method is set, then the address or store and "Change"
+  function setRibbon() {
+    var col = METHOD === 'collection';
+    function each(attr, fn) { document.querySelectorAll('[' + attr + ']').forEach(fn); }
+    each('data-rib-ico', function (el) {
+      el.hidden = el.dataset.ribIco !== (col ? 'collection' : 'delivery');
+      if (el.dataset.ribIco === 'collection') el.src = A + (STORE_WAY === 'i' ? 'store_bag.svg' : 'fms_layer4.svg');
+    });
+    each('data-rib-where-label', function (el) { el.textContent = col ? wayName() + ' from:' : 'Delivery to:'; });
+    each('data-rib-where', function (el) { el.textContent = col ? STORE : (ADDRESS || 'Set your delivery address'); });
+    each('data-rib-where-action', function (el) { el.textContent = METHOD ? 'Change' : 'Choose'; });
+    each('data-open-addr', function (el) { el.setAttribute('aria-controls', !METHOD ? 'cvpPanel' : col ? 'storePanel' : 'addrPanel'); });
+  }
+
+  var cvp = document.getElementById('cvpPanel');
+  var addrPanel = document.getElementById('addrPanel');
+  var storePanel = document.getElementById('storePanel');
+
   function open() {
-    lastFocus = document.activeElement;
-    drawer.querySelectorAll('.pc, .ab').forEach(function (el) { el.scrollTop = 0; });
     drawer.classList.add('open');
     scrim.classList.add('open');
     drawer.setAttribute('aria-hidden', 'false');
   }
   function close() {
-    fromRibbon = null;
     drawer.classList.remove('open');
     scrim.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
-    closeAddr(false);
-    closeStore(false);
-    endAddrFlow();
-    closePanel(false);
+    [cvp, addrPanel, storePanel].forEach(hide);
+    clearTimeout(addrTimer); clearTimeout(storeTimer); storeTimer = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  scrim.addEventListener('click', close);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && drawer.classList.contains('open')) close();
-  });
-
-  // ---- "Select a time" panel ----
-  var panel = document.getElementById('timePanel');
-  var STORE = 'Balgowlah (Manly Vale)', ADDRESS = '46 Smith St, Surry Hills, NSW, 2010';   // ADDRESS changes via Select delivery address
-  var STORE_WAY = 'd';   // how the order is collected from STORE: d = Direct to boot, i = In-store pick up
-  function wayName() { return STORE_WAY === 'i' ? 'In-store pick up' : 'Direct to boot'; }
-  var ribbonMethod = 'delivery';   // what the page ribbon shows: its Change opens addresses or the store search
-  // Cart row: icon, title, subtitle and CTA for a method; label null = no time chosen yet
-  // No cart on this page: the ribbon is the only place the method, address and time show
-  function setFmsRow(method, label) { setRibbon(method, label); }
-  // Page ribbon (desktop + mobile) mirrors the cart row: method, address/store and reserved time
-  function setRibbon(method, label) {
-    var del = method === 'delivery';
-    ribbonMethod = method;
-    function each(attr, fn) { document.querySelectorAll('[' + attr + ']').forEach(fn); }
-    each('data-rib-ico', function (el) {
-      el.hidden = el.dataset.ribIco !== (del ? 'delivery' : 'collection');
-      if (el.dataset.ribIco === 'collection') el.src = STORE_WAY === 'i' ? 'cart-prototype/assets/store_bag.svg' : 'cart-prototype/assets/fms_layer4.svg';
-    });
-    each('data-open-addr', function (el) { el.setAttribute('aria-controls', del ? 'addrPanel' : 'storePanel'); });
-    each('data-rib-where-label', function (el) { el.textContent = del ? 'Delivery to:' : wayName() + ' from:'; });
-    each('data-rib-where', function (el) { el.textContent = del ? ADDRESS : STORE; });
-    var when = label === 'Now' ? (del ? 'Delivery Now' : 'Direct to boot Now') : label;   // bare "Now" needs its method
-    each('data-rib-time', function (el) { el.textContent = when || 'View available times'; });
-    each('data-rib-time-action', function (el) { el.textContent = label ? 'Change' : 'Choose'; });
+  function hide(p) {
+    p.classList.remove('open', 'under'); p.removeAttribute('inert'); p.setAttribute('aria-hidden', 'true');
   }
-  var underlay = [];   // no cart under the panels on this page
-  function setInert(on) { underlay.forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); }
-  // ---- Fulfilment method tabs, selection and Reserve ----
-  var reserveBtn = document.getElementById('reserveBtn');
-  var pf = panel.querySelector('.pf');
-  var tabs = panel.querySelectorAll('.method [data-method]');
-  var blocks = { delivery: document.getElementById('fmsDelivery'), collection: document.getElementById('fmsCollection') };
-  var locs = { delivery: document.getElementById('locDelivery'), collection: document.getElementById('locCollection') };
-  var state = { method: /[?&]notime=collection\b/.test(location.search) ? 'collection' : 'delivery', reserved: /[?&]notime\b/.test(location.search) ? null : { method: 'delivery', label: 'Today 9am – 2pm', slot: 'Today 9am – 2pm' } };
-  // Cart row text for a slot: "Now" slots read just "Now"; the suggested list's "Today • 10am" bullet is dropped
-  // Day + time for a slot: "Suggested for you" carries its own day; list slots take the selected day ("Sun 2 Jul")
-  function slotLabel(slot) {
-    var l = slot.dataset.label;
-    if (/Now$/.test(l)) return l;
-    if (slot.closest('.sugg')) return l.replace(' • ', ' ');
-    var d = slot.closest('.fmsblk').querySelector('.day.on');
-    var day = !d || d.dataset.day === 'Today' ? 'Today' : d.dataset.day + ' ' + d.querySelector('b').textContent + ' Jul';
-    return day + ' ' + timeText(l);
-  }
-  function rowLabel(slot) { return /Now$/.test(slot.dataset.label) ? 'Now' : slotLabel(slot); }
-  // Reserve text: the time range when there is one, otherwise the slot's name ("Delivery Now")
-  function timeText(label) { var m = label.match(/\d{1,2}(?:am|pm) – \d{1,2}(?:am|pm)/); return m ? m[0] : label; }
-  function resetBlock(blk) {
-    blk.querySelectorAll('.slot.sel').forEach(function (x) { x.classList.remove('sel'); });
-    blk.querySelectorAll('.day').forEach(function (x, i) { x.classList.toggle('on', i === 0); });
-    blk.querySelectorAll('.chips2 button').forEach(function (x, i) { x.classList.toggle('on', i === 0); });
-    syncChips(blk);
-  }
-  // Time-of-day chips: tick on the selected one, each period's own icon on the rest
-  function syncChips(blk) {
-    blk.querySelectorAll('.chips2 button').forEach(function (x) { x.querySelector('img').src = x.classList.contains('on') ? 'cart-prototype/assets/fms_tick.svg' : x.dataset.icon; });
-  }
-  function updateReserve() {
-    var sel = blocks[state.method].querySelector('.slot.sel');
-    pf.toggleAttribute('inert', !sel);
-    pf.classList.toggle('show', !!sel);
-    // Button: day without date, dot, time ("Reserve Mon • 10am – 1pm"); "Now" slots stay as named
-    if (sel) reserveBtn.textContent = 'Reserve ' + slotLabel(sel).replace(/ \d{1,2} [A-Z][a-z]{2}(?= )/, '').replace(/ (?=\d{1,2}(?:am|pm) – )/, ' • ');
-  }
-  // Switching method always starts clean: no slot, first day, Morning, no Reserve button.
-  // animated = a tab tap (slide the pill and fade the content); otherwise it just snaps.
-  var pill = panel.querySelector('.method .pill');
-  var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // Fast out, a hair of overshoot, soft settle: the "liquid" ripple at the end
-  var SPRING = (window.CSS && CSS.supports('animation-timing-function', 'linear(0, 1)'))
-    ? 'linear(0, 0.42 9%, 0.8 18%, 0.96 27%, 1.012 36%, 1.014 42%, 1.004 52%, 0.998 62%, 1.001 76%, 1)'
-    : 'cubic-bezier(.22, 1, .36, 1)';
-  var EASE = 'cubic-bezier(.2,.8,.2,1)';
-  var swTimers = [];
-  function cancelSwitch() {
-    swTimers.forEach(clearTimeout); swTimers = [];
-    [pill].concat(Object.keys(blocks).map(function (k) { return blocks[k]; }), Object.keys(locs).map(function (k) { return locs[k]; }))
-      .forEach(function (el) { el.getAnimations({ subtree: true }).forEach(function (a) {
-        if (!(window.CSSAnimation && a instanceof CSSAnimation)) a.cancel();   // leave the loading shimmer running
-      }); });
-  }
-  function showOnly(method) {
-    Object.keys(blocks).forEach(function (k) { blocks[k].hidden = k !== method; locs[k].hidden = k !== method; });
-  }
-  function animateSwitch(to, pillFrom) {
-    var rm = reduceMq.matches, other = to === 'delivery' ? 'collection' : 'delivery';
-    if (!rm && pill.animate) pill.animate([{ transform: pillFrom }, { transform: pill.style.transform }], { duration: 380, easing: SPRING });
-    if (blocks[other].hidden) { showOnly(to); return; }   // the target was already on screen (quick tap back)
-    // Address / store row: plain cross-fade
-    locs[to].hidden = false;
-    locs[other].animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' });
-    locs[to].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' });
-    swTimers.push(setTimeout(function () { locs[other].hidden = true; locs[other].getAnimations().forEach(function (a) { a.cancel(); }); }, 200));
-    // Times: old content fades out, then the new content fades in with a slight rise, a little staggered down the page
-    blocks[other].animate([{ opacity: 1 }, { opacity: 0 }], { duration: rm ? 60 : 150, easing: 'ease-out', fill: 'forwards' });
-    swTimers.push(setTimeout(function () {
-      blocks[other].hidden = true; blocks[other].getAnimations().forEach(function (a) { a.cancel(); });
-      blocks[to].hidden = false;
-      var rows = blocks[to].querySelectorAll(':scope > .sugg, :scope > .days, :scope .chips2, :scope .slots > .slot');
-      rows.forEach(function (el, i) {
-        el.animate(rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-          { duration: rm ? 120 : 200, delay: rm ? 0 : Math.min(i, 6) * 25, easing: EASE, fill: 'backwards' });
-      });
-    }, rm ? 60 : 150));
-  }
-  function setMethod(method, animated) {
-    var prev = state.method, pillFrom = getComputedStyle(pill).transform;
-    cancelSwitch();
-    state.method = method;
-    tabs.forEach(function (b) { var on = b.dataset.method === method; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    resetBlock(blocks[method]);
-    updateReserve();
-    pill.style.transform = method === 'delivery' ? 'translateX(100%)' : 'none';
-    if (animated && prev !== method) animateSwitch(method, pillFrom); else showOnly(method);
-  }
-  // Fake API call: a new address (or store) needs its times fetched again. Call it after the block is reset.
-  // Covers the panel's slide plus about 1.2s of skeleton, then the times fade in with a slight rise.
-  var LOAD_MS = 1500, loadTimers = {};
-  function loadTimes(method) {
-    var blk = blocks[method], picks = blk.querySelectorAll('.sugg .list, .slots'), status = blk.querySelector('[data-times-status]');
-    clearTimeout(loadTimers[method]);
-    blk.classList.add('loading-times');
-    picks.forEach(function (el) { el.setAttribute('inert', ''); el.setAttribute('aria-busy', 'true'); });
-    status.textContent = 'Loading available times';
-    loadTimers[method] = setTimeout(function () {
-      blk.classList.remove('loading-times');
-      picks.forEach(function (el) { el.removeAttribute('inert'); el.removeAttribute('aria-busy'); });
-      status.textContent = 'Available times updated';
-      var rm = reduceMq.matches;
-      blk.querySelectorAll('.slot').forEach(function (el, i) {
-        el.animate(rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-          { duration: rm ? 120 : 360, delay: rm ? 0 : Math.min(i, 6) * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-      });
-      blk.querySelectorAll('.day small').forEach(function (el) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: rm ? 120 : 360, easing: 'ease' }); });
-    }, LOAD_MS);
-  }
-  // Opening shows the reserved method with its slot picked, or a clean current method when nothing is reserved
-  function restorePanel() {
-    var r = state.reserved;
-    setMethod(r ? r.method : state.method);
-    if (r && r.day) blocks[r.method].querySelectorAll('.day').forEach(function (x, i) { x.classList.toggle('on', i === r.day); });
-    if (r) blocks[r.method].querySelectorAll('.slot').forEach(function (x) { if (x.dataset.label === r.slot) x.classList.add('sel'); });
-    updateReserve();
-  }
-  restorePanel();
-  if (!state.reserved) setFmsRow(state.method, null);   // ?notime / ?notime=collection: start with no time chosen
-  tabs.forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.method !== state.method) setMethod(b.dataset.method, true); }); });
-
-  // backTo: true when the panel opens over the cart (Back returns there), false from the page ribbon
-  function openPanel(backTo) {
-    var hasBack = false;   // home page: nothing underneath, so no Back
-    panel.classList.toggle('no-back', !hasBack);
-    restorePanel();
-    panel.querySelector('.pc').scrollTop = 0;   // always open at the top
-    panel.classList.add('open'); drawer.classList.add('panel-open');
-    panel.setAttribute('aria-hidden', 'false'); setInert(true);
-    setTimeout(function () { document.getElementById(hasBack ? 'panelBack' : 'panelClose').focus(); }, 60);
-  }
-  function closePanel(returnFocus) {
-    panel.classList.remove('open'); drawer.classList.remove('panel-open');
-    panel.setAttribute('aria-hidden', 'true'); setInert(false);
-  }
-  // Page ribbon "Select a time": the cart slides in already on the Select a time panel.
-  // Opened this way, Back, Reserve and Escape close the whole cart and return to the page.
-  var fromRibbon = null;
-  function openPanelFromRibbon(e) {
+  // The drawer slides in already showing panel p (no slide of its own on the way in)
+  function openWith(p, e) {
     e.preventDefault();
-    var still = [panel].concat(Array.prototype.slice.call(underlay));
-    still.forEach(function (el) { el.style.transition = 'none'; });
+    lastFocus = e.currentTarget;   // Safari doesn't focus links on click, so set where focus returns
+    p.style.transition = 'none';
     open();
-    openPanel(false);
-    fromRibbon = lastFocus = e.currentTarget;   // Safari doesn't focus links on click, so set where focus returns
-    panel.offsetWidth;   // apply the open panel before the transitions come back
-    still.forEach(function (el) { el.style.transition = ''; });
+    p.classList.add('open'); p.setAttribute('aria-hidden', 'false');
+    p.offsetWidth; p.style.transition = '';
   }
-  function leavePanel() { if (addrFlow) backToAddr(); else close(); }
-  document.querySelectorAll('[data-open-time]').forEach(function (a) { a.addEventListener('click', openPanelFromRibbon); });
-  document.getElementById('panelBack').addEventListener('click', leavePanel);
-  document.getElementById('panelClose').addEventListener('click', function () { closePanel(false); close(); });
-  panel.addEventListener('click', function (e) {
-    var blk = e.target.closest('.fmsblk');
-    if (!blk) return;
-    var slot = e.target.closest('.slot');   // "Suggested for you" and day slots share one selection
-    if (slot) { blk.querySelectorAll('.slot.sel').forEach(function (x) { x.classList.remove('sel'); }); slot.classList.add('sel'); updateReserve(); return; }
-    var day = e.target.closest('.day');
-    if (day) { blk.querySelectorAll('.day.on').forEach(function (x) { x.classList.remove('on'); }); day.classList.add('on'); updateReserve(); return; }
-    var chip = e.target.closest('.chips2 button');
-    if (chip) { blk.querySelectorAll('.chips2 button.on').forEach(function (x) { x.classList.remove('on'); }); chip.classList.add('on'); syncChips(blk); }
+  // A second panel slides in over the CVP; Back slides it away again
+  function over(p) {
+    p.classList.add('open'); p.setAttribute('aria-hidden', 'false');
+    cvp.classList.add('under'); cvp.setAttribute('inert', '');
+  }
+  function backToCvp(p, focusId) {
+    hide(p);
+    cvp.classList.remove('under'); cvp.removeAttribute('inert');
+    setTimeout(function () { document.getElementById(focusId).focus(); }, 60);
+  }
+  function later(fn) { setTimeout(fn, 60); }
+
+  // ---- "How would you like to shop?" ----
+  function openCvp(e) {
+    openWith(cvp, e);
+    cvp.querySelector('.cvp-b').scrollTop = 0;
+    later(function () { document.getElementById('cvpClose').focus(); });
+  }
+  document.querySelectorAll('[data-open-time]').forEach(function (a) { a.addEventListener('click', openCvp); });
+  document.querySelectorAll('[data-open-addr]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!METHOD) openCvp(e);
+      else if (METHOD === 'collection') { prepStore(true); openWith(storePanel, e); focusStoreInput(); }
+      else { prepAddr(true); openWith(addrPanel, e); later(function () { document.getElementById('addrClose').focus(); }); }
+    });
   });
-  reserveBtn.addEventListener('click', function () {
-    var sel = blocks[state.method].querySelector('.slot.sel');
-    if (!sel) return;
-    var days = Array.prototype.slice.call(blocks[state.method].querySelectorAll('.day'));
-    state.reserved = { method: state.method, label: rowLabel(sel), slot: sel.dataset.label, day: days.indexOf(blocks[state.method].querySelector('.day.on')) };
-    setFmsRow(state.method, state.reserved.label);
-    if (addrFlow) close(); else leavePanel();
+  document.getElementById('cvpClose').addEventListener('click', close);
+  document.getElementById('cvpDelivery').addEventListener('click', function () {
+    prepAddr(false); over(addrPanel);
+    later(function () { document.getElementById('addrBack').focus(); });
   });
-  // ---- "Select delivery address" panel: Edit on the Deliver to row ----
-  var addrPanel = document.getElementById('addrPanel');
+  document.getElementById('cvpCollect').addEventListener('click', function () {
+    prepStore(false); over(storePanel); focusStoreInput();
+  });
+
+  // ---- "Select delivery address" ----
   var addrGroup = addrPanel.querySelector('.ag');
   function addrRows() { return Array.prototype.slice.call(addrGroup.querySelectorAll('.ar')); }
   function checkAddr(row) {
     addrRows().forEach(function (r) { r.setAttribute('aria-checked', r === row); r.tabIndex = r === row ? 0 : -1; });
-    addrPanel.classList.toggle('pristine', row.dataset.address === ADDRESS);   // ribbon screen: no button until a change
+    addrPanel.classList.toggle('pristine', row.dataset.address === ADDRESS);   // from the ribbon: no button until a change
   }
   var addrTimer = null;
-  // The current address leads the list (it's the card the Deliver to row turns into); the rest "load" below it
-  function prepAddr() {
+  // fromRib: opened by the ribbon's Change (no Back). The current address leads the list; the rest "load" below it
+  function prepAddr(fromRib) {
+    addrPanel.classList.toggle('no-back', fromRib);
     var af = addrPanel.querySelector('.af'); af.style.transition = 'none';
     var cur = addrRows().find(function (r) { return r.dataset.address === ADDRESS; }) || addrRows()[0];
     addrRows().forEach(function (r) { r.classList.toggle('cur', r === cur); });
@@ -1316,111 +1066,22 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
       addrPanel.classList.remove('loading'); addrPanel.classList.add('loaded'); addrGroup.removeAttribute('aria-busy');
     }, 900);
   }
-  function openAddr() {
-    document.getElementById('addrSelect').textContent = 'Select address';
-    prepAddr();
-    addrPanel.classList.add('open'); addrPanel.setAttribute('aria-hidden', 'false');
-    panel.classList.add('under'); panel.setAttribute('inert', '');
-    setTimeout(function () { document.getElementById('addrBack').focus(); }, 60);
-  }
-
-  // ---- Page ribbon "Delivery to … Change": the cart opens already on Select delivery address (no Back).
-  // Save and continue slides Select method and time in over it; its Back returns to the addresses.
-  // Reserve, Close and Escape on the addresses close the cart and return to the page.
-  var addrFlow = false;
-  function openAddrFromRibbon(e) {
-    e.preventDefault();
-    addrFlow = true;
-    document.getElementById('addrSelect').textContent = 'Save and continue';
-    prepAddr();
-    addrPanel.classList.add('no-back');
-    var still = [addrPanel, addrPanel.querySelector('.af')].concat(Array.prototype.slice.call(underlay));   // .af: start hidden, don't slide away
-    still.forEach(function (el) { el.style.transition = 'none'; });
-    open();
-    addrPanel.classList.add('open'); addrPanel.setAttribute('aria-hidden', 'false');
-    drawer.classList.add('panel-open'); setInert(true);
-    lastFocus = e.currentTarget;   // focus returns to the ribbon link when the cart closes
-    addrPanel.offsetWidth;
-    still.forEach(function (el) { el.style.transition = ''; });
-    setTimeout(function () { document.getElementById('addrClose').focus(); }, 60);
-  }
-  document.querySelectorAll('[data-open-addr]').forEach(function (a) {
-    a.addEventListener('click', function (e) { if (ribbonMethod === 'collection') openStoreFromRibbon(e); else openAddrFromRibbon(e); });
-  });
-  // fresh: a new address, so the time screen starts clean; otherwise it shows the reserved time as usual
-  function forwardToTime(fresh) {
-    panel.classList.add('over');
-    openPanel(true);
-    if (state.method !== 'delivery') setMethod('delivery');   // a delivery address means Delivery
-    // New address, fresh choice (Figma 737:59358): no time picked, first day, Morning, no Reserve bar, top of the list
-    if (fresh) { resetBlock(blocks.delivery); updateReserve(); loadTimes('delivery'); }
-    panel.querySelector('.pc').scrollTop = 0;
-    addrPanel.classList.add('under'); addrPanel.setAttribute('inert', '');
-    // Once it has slid in, this is the normal cart flow: Back goes to the cart, Edit opens the addresses again
-    clearTimeout(overTimer);
-    overTimer = setTimeout(function () {
-      addrPanel.style.transition = 'none';
-      addrPanel.classList.remove('open'); addrPanel.setAttribute('aria-hidden', 'true');
-      endAddrFlow();
-      addrPanel.offsetWidth; addrPanel.style.transition = '';
-    }, 340);
-  }
-  var overTimer = null;
-  function backToAddr() {
-    panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true');
-    clearTimeout(overTimer);
-    overTimer = setTimeout(function () { panel.classList.remove('over'); }, 340);   // drop below once it has slid out
-    addrPanel.classList.remove('under'); addrPanel.removeAttribute('inert');
-    setTimeout(function () { addrPanel.querySelector('.ar[aria-checked="true"]').focus(); }, 60);
-  }
-  function endAddrFlow() {
-    addrFlow = false;
-    clearTimeout(overTimer);
-    panel.classList.remove('over');
-    addrPanel.classList.remove('no-back', 'under', 'pristine'); addrPanel.removeAttribute('inert');
-  }
-  function closeAddr(returnFocus) {
-    if (!addrPanel.classList.contains('open')) return;
-    clearTimeout(addrTimer);
-    addrPanel.classList.remove('open'); addrPanel.setAttribute('aria-hidden', 'true');
-    panel.classList.remove('under'); panel.removeAttribute('inert');
-    if (returnFocus !== false) locs.delivery.focus();
-  }
-  // In the ribbon flow the addresses are already underneath, so Edit just goes back to them
-  locs.delivery.addEventListener('click', function () { if (addrFlow) backToAddr(); else openAddr(); });
+  function leaveAddr() { if (addrPanel.classList.contains('no-back')) close(); else backToCvp(addrPanel, 'cvpDelivery'); }
   addrRows().forEach(function (r) { r.addEventListener('click', function () { checkAddr(r); }); });
-  addrPanel.querySelector('.ag').addEventListener('keydown', function (e) {
+  addrGroup.addEventListener('keydown', function (e) {
     var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (!d) return;
     e.preventDefault();
     var list = addrRows().filter(function (r) { return r.offsetParent; }), i = list.indexOf(document.activeElement);
     var next = list[(i + d + list.length) % list.length]; checkAddr(next); next.focus();
   });
-  document.getElementById('addrBack').addEventListener('click', function () { closeAddr(); });
-  document.getElementById('addrClose').addEventListener('click', function () { close(); });
+  document.getElementById('addrBack').addEventListener('click', leaveAddr);
+  document.getElementById('addrClose').addEventListener('click', close);
   document.getElementById('addrSelect').addEventListener('click', function () {
-    var chosen = addrPanel.querySelector('.ar[aria-checked="true"]');
-    if (addrFlow) {   // Save and continue: a new address always needs a new time; the same one keeps it
-      var fresh = chosen.dataset.address !== ADDRESS;
-      if (fresh) {
-        ADDRESS = chosen.dataset.address;
-        locs.delivery.querySelector('b').textContent = ADDRESS;
-        state.reserved = null;
-        setFmsRow('delivery', null);
-      }
-      forwardToTime(fresh);
-      return;
-    }
-    var moved = chosen.dataset.address !== ADDRESS;
-    ADDRESS = chosen.dataset.address;
-    // A new delivery address means Delivery at a new place: drop any reservation (even Collection) and the
-    // picked slot, so the cart row and page ribbon switch to Delivery + this address with no time
-    if (moved) state.reserved = null;
-    var r = state.reserved;
-    locs.delivery.querySelector('b').textContent = ADDRESS;
-    if (moved) { setFmsRow('delivery', null); resetBlock(blocks.delivery); updateReserve(); loadTimes('delivery'); }
-    else setFmsRow(r ? r.method : state.method, r ? r.label : null);
-    closeAddr();
+    ADDRESS = addrPanel.querySelector('.ar[aria-checked="true"]').dataset.address;
+    METHOD = 'delivery';
+    setRibbon();
+    close();
   });
 
   // ---- "Search pick up location" panel: look up suburbs and stores as you type ----
@@ -1877,37 +1538,17 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   }
   function backOrClose() { if (storeNear) backFromNear(); else closeStore(); }
 
-  // "Direct to boot Now" is only offered where the store has it and the order is going to the boot
-  function setStore(st, way) {
-    STORE = shortName(st); STORE_WAY = way;
-    locs.collection.querySelector('small').textContent = wayName() + ' from';
-    locs.collection.querySelector('b').textContent = STORE;
-    locs.collection.querySelector('.car').hidden = way === 'i';
-    locs.collection.querySelector('.bags').hidden = way !== 'i';
-    blocks.collection.querySelector('.slot[data-label="Direct to boot Now"]').hidden = way === 'i' || st[2].indexOf('n') < 0;
-  }
+  function setStore(st, way) { STORE = shortName(st); STORE_WAY = way; }
   document.getElementById('storeSave').addEventListener('click', function () {
-    var fresh = shortName(pick.store) !== STORE || pick.way !== STORE_WAY;   // same store and method: nothing to reload
-    if (fresh) { setStore(pick.store, pick.way); state.reserved = null; setFmsRow('collection', null); }
-    function reload() { if (fresh) { resetBlock(blocks.collection); updateReserve(); loadTimes('collection'); } }
-    if (!storeFlow) { reload(); closeStore(); return; }
-    // From the ribbon: Select method and time slides in over the search, then it's the normal cart flow
-    panel.classList.add('over');
-    openPanel(true);
-    if (state.method !== 'collection') setMethod('collection');
-    reload();
-    panel.querySelector('.pc').scrollTop = 0;
-    storePanel.classList.add('under'); storePanel.setAttribute('inert', '');
-    storeOver = setTimeout(function () {
-      storePanel.style.transition = 'none';
-      closeStore(false);
-      storePanel.offsetWidth; storePanel.style.transition = '';
-    }, 340);
+    setStore(pick.store, pick.way);
+    METHOD = 'collection';
+    setRibbon();
+    close();
   });
-  var storeOver = null;
   storeInput.addEventListener('input', onStoreInput);
   storeClear.addEventListener('click', function () { storeInput.value = ''; onStoreInput(); storeInput.focus(); });
 
+  // fromRib: opened by the ribbon's Change (no Back)
   function prepStore(fromRib) {
     storeFlow = fromRib;
     storePanel.classList.toggle('no-back', fromRib);
@@ -1915,47 +1556,22 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
     resetResults();
   }
   function focusStoreInput() { setTimeout(function () { if (storePanel.classList.contains('open')) storeInput.focus({ preventScroll: true }); }, 60); }
-  function openStore() {
-    prepStore(false);
-    storePanel.classList.add('open'); storePanel.setAttribute('aria-hidden', 'false');
-    panel.classList.add('under'); panel.setAttribute('inert', '');
-    focusStoreInput();
+  function closeStore() {
+    clearTimeout(storeTimer); storeTimer = null;
+    if (storeFlow) close(); else backToCvp(storePanel, 'cvpCollect');
   }
-  // Page ribbon "Change" with Collection set: the cart slides in already on the search, with no Back
-  function openStoreFromRibbon(e) {
-    e.preventDefault();
-    prepStore(true);
-    var still = [storePanel].concat(Array.prototype.slice.call(underlay));
-    still.forEach(function (el) { el.style.transition = 'none'; });
-    open();
-    storePanel.classList.add('open'); storePanel.setAttribute('aria-hidden', 'false');
-    drawer.classList.add('panel-open'); setInert(true);
-    lastFocus = e.currentTarget;
-    storePanel.offsetWidth;
-    still.forEach(function (el) { el.style.transition = ''; });
-    focusStoreInput();
-  }
-  function closeStore(returnFocus) {
-    if (!storePanel.classList.contains('open')) return;
-    clearTimeout(storeOver); panel.classList.remove('over');
-    storePanel.classList.remove('under'); storePanel.removeAttribute('inert');
-    clearTimeout(storeTimer); storeTimer = null; storeFlow = false;
-    storePanel.classList.remove('open'); storePanel.setAttribute('aria-hidden', 'true');
-    panel.classList.remove('under'); panel.removeAttribute('inert');
-    if (returnFocus !== false) locs.collection.focus();
-  }
-  locs.collection.addEventListener('click', function () { closeStore(false); openStore(); });
   document.getElementById('storeBack').addEventListener('click', backOrClose);
-  document.getElementById('storeClose').addEventListener('click', function () { close(); });
+  document.getElementById('storeClose').addEventListener('click', close);
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && storePanel.classList.contains('open')) { e.stopImmediatePropagation(); if (storeFlow) close(); else backOrClose(); return; }
-    if (e.key === 'Escape' && addrFlow) { e.stopImmediatePropagation(); if (panel.classList.contains('open')) backToAddr(); else close(); return; }
-    if (e.key === 'Escape' && addrPanel.classList.contains('open')) { e.stopImmediatePropagation(); closeAddr(); return; }
-    if (e.key === 'Escape' && panel.classList.contains('open')) { e.stopImmediatePropagation(); leavePanel(); }
+    if (e.key !== 'Escape' || !drawer.classList.contains('open')) return;
+    e.stopImmediatePropagation();
+    if (storePanel.classList.contains('open')) backOrClose();
+    else if (addrPanel.classList.contains('open')) leaveAddr();
+    else close();
   }, true);
-
-  // Allow ?open to land with the cart already open
+  scrim.addEventListener('click', close);
+  setRibbon();
 })();
 </script>
 </body>
