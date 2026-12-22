@@ -92,6 +92,93 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 .product-card .add-btn{margin-top:auto;background:var(--g);color:var(--w);border:none;border-radius:4px;padding:10px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;text-align:center;}
 .product-card .add-btn:hover{background:var(--gd);}
 
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+/* ===== HOME CONTENT (Cart Redesign 6274:69219; breakpoints from the "Responsive" frames 6280:82018) =====
+   >1023px: banner carousel with Welcome + quick links in a 304px column beside it
+   768–1023px: banner full width; Welcome on the left, quick links in a 3 × 2 grid beside it
+   <=767px: banner image stacks above its text, full-width button; quick links in one column */
+.hp-font-brand{font-family:'Glider','Roboto',sans-serif;font-weight:500;}
+.hp-status{display:flex;align-items:flex-start;gap:12px;margin:4px 0;padding:12px 12px 12px 16px;border-radius:8px;background:var(--bi);font-size:16px;line-height:24px;color:#13130c;}
+.hp-status img{flex:none;width:24px;height:24px;}
+.hp-top{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:32px;align-items:start;}
+
+/* Banner carousel */
+.hp-car{padding:16px 0;min-width:0;}
+.hp-car-view{padding:2px;margin:-2px;overflow:hidden;border-radius:14px;}
+.hp-car-track{display:flex;gap:32px;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.hp-slide{flex:0 0 100%;display:flex;min-height:448px;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--slide-bg);color:var(--slide-fg);}
+.hp-panel{flex:0 0 384px;display:flex;flex-direction:column;gap:24px;padding:24px;background:var(--slide-bg);}
+.hp-slide.no-img .hp-panel{flex:1 1 auto;}
+.hp-graphics{display:flex;gap:16px;}
+.hp-graphics img{width:112px;height:112px;object-fit:cover;}
+.hp-text{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:336px;}
+.hp-text h3{font-size:32px;line-height:42px;}
+.hp-text p{font-size:16px;line-height:24px;}
+.hp-text small{display:block;font-size:14px;line-height:20px;}
+.hp-text a{color:inherit;}
+.hp-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:48px;padding:12px 16px;border:1px solid var(--dk);border-radius:8px;background:var(--w);color:var(--dk);font-size:16px;line-height:24px;font-weight:500;text-decoration:none;}
+.hp-cta:hover{background:#f4f4f4;}
+.hp-cta svg{width:20px;height:20px;}
+.hp-img{flex:1 1 auto;min-width:0;background:var(--w);}
+.hp-img img{display:block;width:100%;height:100%;object-fit:cover;}
+.hp-car-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:12px;height:44px;font-size:16px;line-height:24px;}
+.hp-car-btns{display:flex;gap:12px;padding-right:6px;}
+.hp-car-btns button{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:8px;background:var(--w);cursor:pointer;}
+.hp-car-btns button:hover{background:#f4f4f4;}
+.hp-car-btns img,.hp-car-btns svg{width:31.2px;height:31.2px;}
+.hp-car-btns .play{display:none;}
+.hp-car.paused .hp-car-btns .play{display:block;}
+.hp-car.paused .hp-car-btns .pause{display:none;}
+
+/* Welcome + quick links */
+.hp-side{padding-top:16px;display:flex;flex-direction:column;gap:16px;min-width:0;}
+.hp-welcome h2{font-size:20px;line-height:26px;font-weight:700;margin-bottom:16px;}
+.hp-welcome p{font-size:16px;line-height:24px;}
+.hp-welcome a{color:var(--gl);text-decoration:underline;font-size:16px;line-height:24px;}
+.hp-links{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;}
+.hp-link{display:flex;align-items:center;gap:8px;height:54px;padding:3px 3px 3px 1px;border:1px solid var(--bd);border-radius:8px;color:var(--dk);text-decoration:none;background:var(--w);}
+.hp-link:hover{background:#f4f4f4;}
+.hp-link .t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding-left:12px;}
+.hp-link .t b{font-size:12px;line-height:16px;font-weight:700;color:var(--pk);}
+.hp-link .t span{font-size:16px;line-height:24px;text-decoration:underline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hp-link img{flex:none;width:40px;height:40px;margin:0 4px;border-radius:4px;object-fit:contain;}
+
+/* Helping you find great value */
+.hp-value{margin-top:40px;margin-bottom:40px;}
+.hp-value h2{font-size:32px;line-height:42px;margin-bottom:16px;}
+.hp-tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(192px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 16px;scrollbar-width:thin;}
+.hp-tile{scroll-snap-align:start;display:flex;flex-direction:column;min-height:429px;border:1px solid var(--bd);border-radius:12px;overflow:hidden;color:var(--dk);text-decoration:none;background:var(--w);}
+.hp-tile-head{display:flex;align-items:center;height:104px;padding:12px 16px 12px 12px;background:var(--yl);}
+.hp-tile-head img{flex:none;width:80px;height:80px;object-fit:cover;}
+.hp-tile-head h3{flex:1;text-align:right;font-size:20px;line-height:26px;font-weight:700;}
+.hp-tile-head.full{padding:0;}
+.hp-tile-head.full img{width:100%;height:100%;}
+.hp-tile-body{flex:1;padding:16px 16px 0;}
+.hp-tile-body img{display:block;width:100%;aspect-ratio:212/159;object-fit:cover;}
+.hp-tile-body p{padding:16px 4px;font-size:16px;line-height:24px;}
+.hp-tile .shop{margin:0 16px 16px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--g);color:var(--w);font-size:16px;font-weight:500;}
+.hp-tile:hover .shop{background:var(--gd);}
+
+@media(max-width:1023px){
+  .hp-top{grid-template-columns:1fr;gap:0;}
+  .hp-side{flex-direction:row;align-items:flex-start;gap:12px;padding-top:12px;}
+  .hp-welcome{flex:0 0 280px;}
+  .hp-links{flex:1;grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:767px){
+  .hp-side{flex-direction:column;gap:16px;}
+  .hp-welcome{flex:none;}
+  .hp-links{grid-template-columns:1fr;width:100%;}
+  .hp-slide{flex-direction:column;min-height:0;}
+  .hp-img{flex:0 0 178px;order:-1;}
+  .hp-panel{flex:1 1 auto;gap:16px;padding:12px;}
+  .hp-graphics img{width:64px;height:64px;}
+  .hp-text{max-width:none;gap:8px;padding:0 4px;}
+  .hp-text h3{font-size:20px;line-height:26px;}
+  .hp-cta{align-self:stretch;justify-content:center;}
+  .hp-value h2{font-size:24px;line-height:32px;}
+}
+
 /* ===== FOOTER ===== */
 .footer{background:var(--dm);color:var(--w);padding:40px 0 0;}
 .footer-inner{max-width:var(--cx);margin:0 auto;padding:0 var(--px);display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:32px;}
@@ -343,70 +430,116 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 </div>
 
 <!-- ===== MAIN CONTENT ===== -->
-<main class="main-body">
-  <div class="hero-placeholder">
-    Fresh deals every week
+<main class="main-body hp">
+  <div class="hp-status" role="status"><img src="images/home/icon-info.svg" alt=""><p>Love OOSHIES™? To keep your collection growing, opt-in at the start of checkout with your next order. Grab yours while stocks last!</p></div>
+
+  <div class="hp-top">
+    <section class="hp-car" id="hpCar" aria-roledescription="carousel" aria-label="Offers">
+      <div class="hp-car-view">
+        <div class="hp-car-track" id="hpTrack" aria-live="off">
+      <div class="hp-slide" role="group" aria-roledescription="slide" aria-label="1 of 7" style="--slide-bg:#ffda00;--slide-fg:#25251f">
+        <div class="hp-panel">
+          <div class="hp-graphics"><img src="images/home/half-price.png" alt="Half price"><img src="images/home/bonus-ooshie.png" alt="Bonus OOSHIE"></div>
+          <div class="hp-text"><h3 class="hp-font-brand">Free OOSHIE when you spend $30^</h3><small>Price shown includes discount. *T&amp;Cs apply.</small></div>
+          <a class="hp-cta" href="#">Shop now</a>
+        </div>
+        <a class="hp-img" href="#" tabindex="-1"><img src="images/home/slide-ooshie-products.jpg" alt="Products shown: Omo Active or Sensitive Laundry Liquid 2L, Powder 2 kg or Capsules Pk 28 $15.00, Nescafe Coffee Sachets Pk 8-10 $4.00, Finish Ultimate Plus Material Care Dishwasher Tablets Pk 80 $39.00, Heinz Soup Classic Ital Minestrone 535g $2.20"></a>
+      </div>
+      <div class="hp-slide no-img" role="group" aria-roledescription="slide" aria-label="2 of 7" aria-hidden="true" style="--slide-bg:#008446;--slide-fg:#fff">
+        <div class="hp-panel">
+          <div class="hp-text"><h3 class="hp-font-brand">Take your tastebuds on a trip</h3><p>On over 60 La Mesita, La Gina, Lantern Alley products</p><small><a href="#">T&amp;C apply.</a></small></div>
+          <a class="hp-cta" href="#">Shop now</a>
+        </div>
+      </div>
+      <div class="hp-slide no-img" role="group" aria-roledescription="slide" aria-label="3 of 7" aria-hidden="true" style="--slide-bg:#ffda00;--slide-fg:#25251f">
+        <div class="hp-panel">
+          <div class="hp-text"><h3 class="hp-font-brand">Get more for your basket</h3><small>Prices shown include discount</small></div>
+          <a class="hp-cta" href="#">Shop now</a>
+        </div>
+      </div>
+      <div class="hp-slide no-img" role="group" aria-roledescription="slide" aria-label="4 of 7" aria-hidden="true" style="--slide-bg:#0c482c;--slide-fg:#fff">
+        <div class="hp-panel">
+          <div class="hp-text"><h3 class="hp-font-brand">Get up to $25 off</h3><p>Spend $50 get $10 off or spend $100 get $25 off.^^</p><small><a href="#">^^Ends 11/08/26. Online only. Excl &amp; T&amp;Cs apply.</a></small></div>
+          <a class="hp-cta" href="#">Shop now</a>
+        </div>
+      </div>
+      <div class="hp-slide no-img" role="group" aria-roledescription="slide" aria-label="5 of 7" aria-hidden="true" style="--slide-bg:#00139e;--slide-fg:#fff">
+        <div class="hp-panel">
+          <div class="hp-text"><h3 class="hp-font-brand">Buy 1 Get 1 bonus OOSHIE</h3><p>Buy ONE of these participating products in a $30 shop^</p><small>^T&amp;Cs apply. While stocks last.</small></div>
+          <a class="hp-cta" href="#">Shop now</a>
+        </div>
+      </div>
+      <div class="hp-slide no-img" role="group" aria-roledescription="slide" aria-label="6 of 7" aria-hidden="true" style="--slide-bg:#008446;--slide-fg:#fff">
+        <div class="hp-panel">
+          <div class="hp-text"><h3 class="hp-font-brand">Homemade taste, ready in minutes</h3><p>Woolworths Ready Meal Varieties</p></div>
+          <a class="hp-cta" href="#">Shop now</a>
+        </div>
+      </div>
+      <div class="hp-slide no-img" role="group" aria-roledescription="slide" aria-label="7 of 7" aria-hidden="true" style="--slide-bg:#25251f;--slide-fg:#fff">
+        <div class="hp-panel">
+          <div class="hp-text"><h3 class="hp-font-brand">Sign up for big savings</h3><p>Stock up on work essentials for less at our business site</p></div>
+          <a class="hp-cta" href="#" target="_blank" rel="noopener">Sign up<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 11v5H4V5h5"/><path d="M12 3h5v5"/><path d="M17 3l-8 8"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+        </div>
+      </div>
+      <div class="hp-car-ctl">
+        <span id="hpCount">1 / 7</span>
+        <div class="hp-car-btns">
+          <button type="button" id="hpPause" aria-label="Pause"><img class="pause" src="images/home/icon-pause.svg" alt=""><svg class="play" viewBox="0 0 31.2 31.2" aria-hidden="true"><path d="M11.6 9.2v12.8l10-6.4z" fill="#25251f"/></svg></button>
+          <button type="button" id="hpPrev" aria-label="Previous slide"><img src="images/home/icon-prev.svg" alt=""></button>
+          <button type="button" id="hpNext" aria-label="Next slide"><img src="images/home/icon-next.svg" alt=""></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="hp-side">
+      <div class="hp-welcome">
+        <h2>Welcome to Woolworths</h2>
+        <p>Get the most out of your shop</p>
+        <a href="#">Log in or sign up</a>
+      </div>
+      <ul class="hp-links" aria-label="Quick links">
+        <li><a class="hp-link" href="#"><span class="t"><b>New</b><span>Catalogue</span></span><img src="images/home/ql-catalogue.png" alt=""></a></li>
+        <li><a class="hp-link" href="#"><span class="t"><span>All Specials &amp; Offers</span></span><img src="images/home/ql-specials.png" alt=""></a></li>
+        <li><a class="hp-link" href="#"><span class="t"><span>Ways to Shop</span></span><img src="images/home/ql-ways-to-shop.png" alt=""></a></li>
+        <li><a class="hp-link" href="#"><span class="t"><span>Plan with Lists</span></span><img src="images/home/ql-lists.png" alt=""></a></li>
+        <li><a class="hp-link" href="#"><span class="t"><span>Everyday Extra</span></span><img src="images/home/ql-everyday-extra.png" alt=""></a></li>
+        <li><a class="hp-link" href="#"><span class="t"><b>New</b><span>Disney OOSHIES™</span></span><img src="images/home/ql-ooshies.png" alt=""></a></li>
+      </ul>
+    </aside>
   </div>
 
-  <h2 class="section-title">Popular products</h2>
-  <div class="product-grid">
-    <div class="product-card">
-      <div class="img-placeholder"></div>
-      <div class="name">Woolworths Full Cream Milk 2L</div>
-      <div class="price">$2.90</div>
-      <div class="unit">$1.45 per litre</div>
-      <button class="add-btn">Add to cart</button>
+  <section class="hp-value">
+    <h2 class="hp-font-brand">Helping you find great value</h2>
+    <div class="hp-tiles">
+      <a class="hp-tile" href="#">
+        <div class="hp-tile-head"><img src="images/home/tile-fresh-specials.png" alt="Fresh Specials"><h3>Fruit &amp; Veg</h3></div>
+        <div class="hp-tile-body"><img src="images/home/tile-tomatoes.jpg" alt="Tomato Gourmet"><p>~Online price per item, not kg.</p></div>
+        <span class="shop">Shop now</span>
+      </a>
+      <a class="hp-tile" href="#">
+        <div class="hp-tile-head"><img src="images/home/tile-specials.png" alt="Specials"><h3>Poultry, Meat &amp; Seafood</h3></div>
+        <div class="hp-tile-body"><img src="images/home/tile-lamb.jpg" alt="Australian Lamb Leg Roast"><p>Shop this week's Poultry, Meat &amp; Seafood Specials</p></div>
+        <span class="shop">Shop now</span>
+      </a>
+      <a class="hp-tile" href="#">
+        <div class="hp-tile-head full"><img src="images/home/tile-lower-shelf.png" alt="Lower Shelf Price"></div>
+        <div class="hp-tile-body"><img src="images/home/tile-doritos.jpg" alt="Doritos Corn Chips 150-170g, Mount Franklin Lightly Sparkling Mineral Water 1.25L"><p>New to Lower Shelf Price</p></div>
+        <span class="shop">Shop now</span>
+      </a>
+      <a class="hp-tile" href="#">
+        <div class="hp-tile-head"><img src="images/home/half-price.png" alt="1/2 Price"><h3>Cosmetics</h3></div>
+        <div class="hp-tile-body"><img src="images/home/tile-cosmetics.jpg" alt="Revlon Colorstay Makeup N/D N Beige 30ml, Maybelline Sky High Mascara Black Washable 7.2ml"><p>Glow up and save</p></div>
+        <span class="shop">Shop now</span>
+      </a>
+      <a class="hp-tile" href="#">
+        <div class="hp-tile-head"><img src="images/home/half-price.png" alt="1/2 Price"><h3>Red Rock Deli</h3></div>
+        <div class="hp-tile-body"><img src="images/home/tile-red-rock.jpg" alt="Red Rock Deli Potato Chips Share Pack Lime &amp; Pepper 165g, Sweet Chilli &amp; Sour Cream 165g"><p>Crunch into half price chips</p></div>
+        <span class="shop">Shop now</span>
+      </a>
     </div>
-    <div class="product-card">
-      <div class="img-placeholder"></div>
-      <div class="name">Woolworths White Sandwich Sliced Bread 650g</div>
-      <div class="price">$2.40</div>
-      <div class="unit">$0.37 per 100g</div>
-      <button class="add-btn">Add to cart</button>
-    </div>
-    <div class="product-card">
-      <div class="img-placeholder"></div>
-      <div class="name">Woolworths Free Range Eggs 12 pack</div>
-      <div class="price">$5.50</div>
-      <div class="unit">$0.46 per egg</div>
-      <button class="add-btn">Add to cart</button>
-    </div>
-    <div class="product-card">
-      <div class="img-placeholder"></div>
-      <div class="name">Woolworths Bananas Per Kg</div>
-      <div class="price">$3.90</div>
-      <div class="unit">$3.90 per kg</div>
-      <button class="add-btn">Add to cart</button>
-    </div>
-    <div class="product-card">
-      <div class="img-placeholder"></div>
-      <div class="name">Woolworths Strawberries 250g Punnet</div>
-      <div class="price">$3.50</div>
-      <div class="unit">$14.00 per kg</div>
-      <button class="add-btn">Add to cart</button>
-    </div>
-    <div class="product-card">
-      <div class="img-placeholder"></div>
-      <div class="name">Woolworths Greek Style Yoghurt 1kg</div>
-      <div class="price">$5.00</div>
-      <div class="unit">$0.50 per 100g</div>
-      <button class="add-btn">Add to cart</button>
-    </div>
-    <div class="product-card">
-      <div class="img-placeholder"></div>
-      <div class="name">Woolworths Avocados Each</div>
-      <div class="price">$2.50</div>
-      <div class="unit">$2.50 each</div>
-      <button class="add-btn">Add to cart</button>
-    </div>
-    <div class="product-card">
-      <div class="img-placeholder"></div>
-      <div class="name">Woolworths Chicken Breast Fillets 500g</div>
-      <div class="price">$8.00</div>
-      <div class="unit">$16.00 per kg</div>
-      <button class="add-btn">Add to cart</button>
-    </div>
-  </div>
+  </section>
 </main>
 
 <!-- ===== FOOTER ===== -->
@@ -476,6 +609,35 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   if(header.offsetParent !== null){
     document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
   }
+})();
+</script>
+
+<!-- ===== HOME BANNER CAROUSEL ===== -->
+<script>
+(function(){
+  var car = document.getElementById('hpCar'); if(!car) return;
+  var track = document.getElementById('hpTrack'), slides = track.children, count = document.getElementById('hpCount');
+  var pauseBtn = document.getElementById('hpPause'), i = 0, timer = null, DELAY = 6000;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n){
+    i = (n + slides.length) % slides.length;
+    track.style.transform = 'translateX(calc(' + (-i * 100) + '% - ' + (i * 32) + 'px))';
+    for (var k = 0; k < slides.length; k++) {
+      var off = k !== i; slides[k].setAttribute('aria-hidden', off);
+      slides[k].querySelectorAll('a,button').forEach(function(a){ if(off) a.setAttribute('tabindex','-1'); else if(!a.classList.contains('hp-img')) a.removeAttribute('tabindex'); });
+    }
+    count.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  function play(){ stop(); timer = setInterval(function(){ go(i + 1); }, DELAY); car.classList.remove('paused'); pauseBtn.setAttribute('aria-label','Pause'); }
+  function stop(){ clearInterval(timer); timer = null; }
+  function pause(){ stop(); car.classList.add('paused'); pauseBtn.setAttribute('aria-label','Play'); }
+  pauseBtn.addEventListener('click', function(){ if (car.classList.contains('paused')) play(); else pause(); });
+  document.getElementById('hpPrev').addEventListener('click', function(){ go(i - 1); if (timer) play(); });
+  document.getElementById('hpNext').addEventListener('click', function(){ go(i + 1); if (timer) play(); });
+  car.addEventListener('focusin', function(){ if (timer) stop(), car.dataset.resume = '1'; });
+  car.addEventListener('focusout', function(e){ if (!car.contains(e.relatedTarget) && car.dataset.resume) { delete car.dataset.resume; play(); } });
+  go(0);
+  if (still) pause(); else play();   // reduced motion: starts paused
 })();
 </script>
 
