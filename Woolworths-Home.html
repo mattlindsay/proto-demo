@@ -515,6 +515,54 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   .cvp .cvp-btn:hover { background: #0d5127; }
   .cvp-btn img { width: 20px; height: 20px; }
   .cvp-btn:focus-visible, .cvp-h button:focus-visible { outline: 2px solid #008446; outline-offset: 2px; }
+  /* ---------- Empty cart (Figma Cart Redesign 6292:83861): the header cart button opens it; empty-state CSS copied from cart-prototype/index.html ---------- */
+  .cartp-h { flex: none; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 20px; background: #fff; }
+  .cartp-h h2 { font-family: var(--font-brand); font-weight: 500; font-size: 24px; line-height: 32px; color: var(--text-strong); }
+  .cartp .cartp-x { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 8px; }
+  .cartp .cartp-x:hover { background: var(--bg-tertiary); }
+  .cartp-x img { width: 24px; height: 24px; }
+  .cartp-b { flex: 1; overflow-y: auto; }
+  .empty-state { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 48px; background: #fff; }
+  .es-art { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 16px; text-align: center; }
+  .es-art h3 { margin: 0; font-family: var(--font-brand); font-weight: 500; font-size: 24px; line-height: 32px; color: var(--text-strong); }
+  .es-art p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-medium); }
+  .es-ill { position: relative; width: 263px; height: 167px; flex: none; }
+  .es-ill > *, .es-ill span { position: absolute; display: block; transform: translateX(-50%); }
+  .es-ill img { display: block; width: 100%; height: 100%; max-width: none; }
+  .es-ill .g8 { bottom: 21.72px; height: 130.794px; width: 235.598px; left: calc(50% + 1.12px); }
+  .es-ill .fl1 { bottom: 45.67px; height: 118.226px; width: 81.569px; left: calc(50% - 62.96px); display: flex; align-items: center; justify-content: center; }
+  .es-ill .fl1 img { width: 55.646px; height: 107.486px; flex: none; transform: rotate(165deg) scaleY(-1); }
+  .es-ill .fl2 { bottom: 67.24px; height: 123px; width: 85.453px; left: calc(50% + 56.62px); display: flex; align-items: center; justify-content: center; }
+  .es-ill .fl2 img { width: 77.418px; height: 117.886px; flex: none; transform: rotate(-176deg) scaleY(-1); }
+  .es-ill .milk { bottom: 60.04px; height: 110.06px; width: 55.906px; left: calc(50% - 7.97px); }
+  .es-ill .apple { bottom: 59.78px; height: 67.899px; width: 53.79px; left: calc(50% + 42.83px); }
+  .es-ill .bag { bottom: 17.22px; height: 112.124px; width: 88.112px; left: calc(50% + .52px); }
+  .es-grid { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cartp .es-tile { position: relative; min-height: 161px; padding: 0; text-align: left; background: var(--bg-secondary, #f9f9f9); border: 1px solid var(--border-weak); border-radius: 16px; cursor: pointer; font: inherit; }
+  .cartp .es-tile:hover { background: #f1f1f1; }
+  .es-wide { grid-column: 1 / span 2; }
+  .es-txt { position: absolute; left: 15px; right: 15px; top: 78px; display: flex; flex-direction: column; gap: 4px; }
+  .es-wide .es-txt { top: 86px; }
+  .es-txt b { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-position: from-font; }
+  .es-txt small { font-size: 12px; line-height: 16px; color: var(--text-medium); }
+  .es-ico { position: absolute; left: 11px; top: 15px; width: 55px; height: 55px; }
+  .es-ico .orbs { position: absolute; left: -20.65%; top: -23.95%; width: 141.3%; height: 147.9%; max-width: none; }
+  .es-ico .cbg { position: absolute; left: calc(50% + .5px); top: 50%; width: 48px; height: 47px; transform: translate(-50%, -50%); max-width: none; }
+  .es-ico .bk { position: absolute; left: calc(50% + .5px); top: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); overflow: hidden; }
+  .es-ico .bk img { position: absolute; max-width: none; }
+  .es-ico .basket { left: .8px; top: .8px; width: 30.4px; height: 27.964px; }
+  .es-ico .glow { left: calc(50% + .43px); top: 3.12px; width: 20.107px; height: 20.88px; transform: translateX(-50%); }
+  .es-ico .plat { left: 7.15px; top: 2.35px; width: 17.787px; height: 17.787px; }
+  .es-ico .ai { left: 9.63px; top: 4.83px; width: 12.879px; height: 12.879px; }
+  .es-ico .cam { position: absolute; left: 15.42px; top: 16.22px; width: 25.17px; height: 22.548px; max-width: none; }
+  .es-beta { position: absolute; right: 12px; top: 11px; height: 14px; padding: 0 4px; border-radius: 18px; background: #9c9c9c; color: #fff; font-size: 9px; font-weight: 700; line-height: 14px; }
+  .es-stack .c { position: absolute; display: flex; align-items: center; justify-content: center; }
+  .es-stack .card { display: block; width: 44.81px; height: 44.81px; box-sizing: border-box; padding: 4px; background: #fff; border: 1px solid var(--border-weak); border-radius: 8px; filter: drop-shadow(0 2px 3px rgba(23,28,31,.17)); }
+  .es-stack .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .es-stack .c1 { left: 12px; top: 21.11px; width: 59.888px; height: 59.888px; transform: rotate(-25.92deg); }
+  .es-stack .c2 { left: 40.15px; top: 14px; width: 52.486px; height: 52.486px; transform: rotate(-10.92deg); }
+  .es-stack .c3 { left: 64.23px; top: 16.68px; width: 47.886px; height: 47.886px; transform: rotate(4.08deg); }
+  .es-stack .c4 { left: 90px; top: 21.48px; width: 56.997px; height: 56.997px; transform: rotate(19.08deg); }
   @media (prefers-reduced-motion: reduce) { .panel, .dh, .dc, .df { transition: none; } }
   @media (prefers-reduced-motion: reduce) { .drawer, .scrim { transition: none; } }
   @media (max-width: 600px) { .drawer { top: 0; right: 0; bottom: 0; left: 0; width: auto; max-width: none; border-radius: 0; } }
@@ -777,6 +825,62 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 <!-- FMS panels: the ribbon opens these on the right, as in the cart prototype -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="How would you like to shop?" aria-hidden="true">
+<!-- Empty cart (Figma Cart Redesign 6292:83861): the header cart button opens this -->
+  <section class="panel cartp" id="cartPanel" role="dialog" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cartp-h">
+      <h2 id="cartTitle">Cart</h2>
+      <button type="button" class="cartp-x" id="cartClose" aria-label="Close cart"><img src="cart-prototype/assets/cart_imgCloseCancel.svg" alt=""></button>
+    </div>
+    <div class="cartp-b">
+    <div class="empty-state">
+      <div class="es-art">
+        <div class="es-ill" aria-hidden="true">
+          <img class="g8" src="cart-prototype/assets/empty_group8.svg" alt="">
+          <span class="fl1"><img src="cart-prototype/assets/empty_flower.svg" alt=""></span>
+          <span class="fl2"><img src="cart-prototype/assets/empty_flower1.svg" alt=""></span>
+          <img class="milk" src="cart-prototype/assets/empty_milk.svg" alt="">
+          <img class="apple" src="cart-prototype/assets/empty_apple.svg" alt="">
+          <img class="bag" src="cart-prototype/assets/empty_bag.svg" alt="">
+        </div>
+        <h3>Your cart is empty</h3>
+        <p>Select from these options to help build your cart</p>
+      </div>
+      <div class="es-grid">
+        <button type="button" class="es-tile es-wide">
+          <span class="es-stack" aria-hidden="true">
+            <span class="c c1"><span class="card"><img src="cart-prototype/assets/empty_item1.png" alt=""></span></span>
+            <span class="c c2"><span class="card"><img src="cart-prototype/assets/empty_item2.png" alt=""></span></span>
+            <span class="c c3"><span class="card"><img src="cart-prototype/assets/empty_item3.png" alt=""></span></span>
+            <span class="c c4"><span class="card"><img src="cart-prototype/assets/empty_item4.png" alt=""></span></span>
+          </span>
+          <span class="es-txt"><b>Bought before</b><small>Start your shop by adding your most frequently purchased products.</small></span>
+        </button>
+        <button type="button" class="es-tile">
+          <span class="es-ico" aria-hidden="true">
+            <img class="orbs" src="cart-prototype/assets/empty_orbs.svg" alt="">
+            <img class="cbg" src="cart-prototype/assets/empty_circlebg.svg" alt="">
+            <span class="bk">
+              <img class="basket" src="cart-prototype/assets/empty_basket.svg" alt="">
+              <img class="glow" src="cart-prototype/assets/empty_glow.svg" alt="">
+              <img class="plat" src="cart-prototype/assets/empty_platter.svg" alt="">
+              <img class="ai" src="cart-prototype/assets/empty_iconframe.svg" alt="">
+            </span>
+          </span>
+          <span class="es-beta">BETA</span>
+          <span class="es-txt"><b>Smart basket</b><small>Get a list of products built for you</small></span>
+        </button>
+        <button type="button" class="es-tile">
+          <span class="es-ico" aria-hidden="true">
+            <img class="orbs" src="cart-prototype/assets/empty_orbs.svg" alt="">
+            <img class="cbg" src="cart-prototype/assets/empty_circlebg.svg" alt="">
+            <img class="cam" src="cart-prototype/assets/empty_camera.svg" alt="">
+          </span>
+          <span class="es-txt"><b>Snap &amp; shop</b><small>Upload an image or use a photo to create a list</small></span>
+        </button>
+      </div>
+    </div>
+    </div>
+  </section>
 <!-- "How would you like to shop?" (Figma FDC 778:38857): the empty ribbon opens this first -->
   <section class="panel cvp" id="cvpPanel" role="dialog" aria-labelledby="cvpTitle" aria-hidden="true">
     <div class="cvp-h">
@@ -981,6 +1085,7 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   var cvp = document.getElementById('cvpPanel');
   var addrPanel = document.getElementById('addrPanel');
   var storePanel = document.getElementById('storePanel');
+  var cartPanel = document.getElementById('cartPanel');
 
   function open() {
     drawer.classList.add('open');
@@ -991,7 +1096,7 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
     drawer.classList.remove('open');
     scrim.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
-    [cvp, addrPanel, storePanel].forEach(hide);
+    [cvp, addrPanel, storePanel, cartPanel].forEach(hide);
     clearTimeout(addrTimer); clearTimeout(storeTimer); storeTimer = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -1003,6 +1108,7 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
     e.preventDefault();
     lastFocus = e.currentTarget;   // Safari doesn't focus links on click, so set where focus returns
     p.style.transition = 'none';
+    drawer.setAttribute('aria-label', p.querySelector('h2').textContent);
     open();
     p.classList.add('open'); p.setAttribute('aria-hidden', 'false');
     p.offsetWidth; p.style.transition = '';
@@ -1025,6 +1131,16 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
     cvp.querySelector('.cvp-b').scrollTop = 0;
     later(function () { document.getElementById('cvpClose').focus(); });
   }
+  // ---- Empty cart: the header cart buttons (desktop and mobile) ----
+  document.querySelectorAll('.cart-btn, .mobile-cart').forEach(function (a) {
+    a.setAttribute('aria-controls', 'cartPanel');
+    a.addEventListener('click', function (e) {
+      openWith(cartPanel, e);
+      cartPanel.querySelector('.cartp-b').scrollTop = 0;
+      later(function () { document.getElementById('cartClose').focus(); });
+    });
+  });
+  document.getElementById('cartClose').addEventListener('click', close);
   document.querySelectorAll('[data-open-time]').forEach(function (a) { a.addEventListener('click', openCvp); });
   document.querySelectorAll('[data-open-addr]').forEach(function (a) {
     a.addEventListener('click', function (e) {
