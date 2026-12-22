@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Woolworths – Grocery Store Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cart-prototype/fonts/glider.css">
 <style>
 :root{--g:#008446;--gd:#00723d;--gl:#126c34;--dk:#25251f;--dm:#283136;--gt:#616c71;--bg:#f5f5f5;--pg:#eee;--bd:#e8e8e8;--yl:#ffda00;--pk:#e6007e;--bi:#ebf7ff;--bl:#0074bc;--w:#fff;--cx:1312px;--px:80px;--search-bg:#f9f9f9;--search-w:560px;--header-h:89px;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -67,10 +68,14 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 .fms-method svg{width:20px;height:20px;flex-shrink:0;color:var(--dk);}
 .fms-inner img{width:20px;height:20px;}
 .fms-method-label{font-size:14px;font-weight:500;color:var(--dk);}
-.fms-method-value{font-size:14px;color:var(--dk);}
-.fms-method-value a{color:var(--g);text-decoration:underline;cursor:pointer;}
-.fms-method-choose{font-size:14px;color:var(--g);text-decoration:none;cursor:pointer;font-weight:500;margin-left:auto;white-space:nowrap;}
-.fms-method-choose:hover{text-decoration:underline;}
+/* Value + action form one tap target, from the value to the end of the row */
+.fms-method-link{display:flex;align-items:center;gap:8px;flex:1;min-width:0;align-self:stretch;color:inherit;text-decoration:none;cursor:pointer;}
+.fms-method-link:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:4px;}
+.fms-method-value,.fms-method-choose u{font-size:14px;color:var(--gl);text-decoration:underline;}
+.fms-method-choose{display:flex;align-items:center;gap:8px;margin-left:auto;white-space:nowrap;}
+.fms-method-ico{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.fms-method-ico img[hidden]{display:none;}
+.fms-method-ico img.dtb{width:18px;height:auto;}
 .fms-divider{width:1px;height:24px;background:var(--bd);flex-shrink:0;}
 
 /* ===== MAIN BODY ===== */
@@ -291,6 +296,303 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   .mobile-cart{padding:12px;width:48px;height:48px;justify-content:center;}
 }
 
+/* ===== FMS PANELS — copied from cart-prototype/index.html: the ribbon opens them on the right ===== */
+:root{
+
+    --text-strong: #25251f;
+    --text-nav: #3a474e;
+    --text-medium: #666;
+    --text-muted: #616c71;
+    --link: #126c34;
+    --border-weak: #e8e8e8;
+    --border-tile: #e1e3e4;
+    --bg-secondary: #f9f9f9;
+    --bg-tertiary: #f4f4f4;
+    --bg-chip: #f5f6f6;
+    --green: #008446;
+    --green-mid: #178841;
+    --yellow: #ffda00;
+    --font: 'Roboto', system-ui, sans-serif;
+    --font-brand: 'Glider', 'Fresh Sans', 'Roboto', system-ui, sans-serif;
+  
+.drawer button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;}
+.drawer img{display:block;}
+.drawer p,.drawer h2,.drawer h3{margin:0;}
+[hidden]{display:none !important;}
+.drawer{font-size:14px;line-height:20px;font-feature-settings:"liga" 0;}
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 200; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 16px; right: 16px; bottom: 16px; width: 516px; max-width: calc(100vw - 32px); background: #fff; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.25); overflow: hidden; overflow: clip; z-index: 210;
+    transform: translateX(calc(100% + 32px)); visibility: hidden; transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s linear .32s; }
+  .drawer.open { transform: none; visibility: visible; transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  /* ---------- "Select a time" panel: slides over the cart, clipped by the drawer's rounded corners ---------- */
+  .drawer { isolation: isolate; }
+  .panel { position: absolute; inset: 0; z-index: 8; background: #fff; display: flex; flex-direction: column;
+    transform: translateX(100%); visibility: hidden; box-shadow: -8px 0 24px rgba(0,0,0,.12);
+    transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s linear .34s; }
+  .panel.open { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .drawer.panel-open .dh, .drawer.panel-open .dc, .drawer.panel-open .df { transform: translateX(-12%); opacity: .6; }
+  .dh, .dc, .df { transition: transform .34s cubic-bezier(.2,.8,.2,1), opacity .34s ease; }
+  /* Select a time header: same height and button style as the Cart header, no bottom border (Figma 5187:32645) */
+  .ph { flex: none; display: flex; align-items: center; gap: 8px; height: 76px; padding: 0 16px; background: #fff; }
+  .ph h2 { flex: 1; text-align: center; font-family: 'Roboto', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 32px; color: var(--text-strong); }
+  .ph button { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 8px; }
+  .ph button:hover { background: var(--bg-tertiary); }
+  .ph button img.b { width: 32px; height: 32px; }   /* shared Back arrow (Figma back-button 690:31219) */
+  /* Opened from the page ribbon there's nothing to go back to: no Back, title moves left (Figma 737:56188) */
+  .panel.no-back #panelBack, .panel.no-back #addrBack, .panel.no-back #storeBack { display: none; }
+  .panel.over { z-index: 10; }   /* ribbon address flow: Select method and time slides in over the addresses */
+  .panel.no-back .ph h2 { text-align: left; padding-left: 8px; }
+  .ph button img.c { width: 24px; height: 24px; }
+
+  /* ---------- "Select delivery address" panel (Figma 737:56454): slides over Select method and time ---------- */
+  .panel.open.under { transform: translateX(-12%); }
+  .panel.under > * { opacity: .6; transition: opacity .34s ease; }
+  .addr { z-index: 9; }
+  .addr .ph h2 { font-family: 'Roboto', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 28px; color: #25251f; }
+  .addr .ph button img:not(.b) { width: 32px; height: 32px; }
+  .addr .ab { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 20px 24px 24px; }
+  .addr .ab h3 { font-size: 14px; line-height: 18px; font-weight: 700; color: #25251f; }
+  .addr .ag { display: flex; flex-direction: column; gap: 8px; }
+  .addr .ar { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 12px 16px; text-align: left; background: #fff;
+    border: 1px solid var(--border-weak); border-radius: 8px; cursor: pointer; }
+  .addr .ar:hover { border-color: #bdbdbd; }
+  .addr .ar[aria-checked="true"] { border: 2px solid #008446; padding: 11px 15px; }
+  .addr .ar .rd { flex: none; width: 24px; height: 24px; border: 2px solid #3b3b37; border-radius: 100px; background: #fff; }
+  .addr .ar .rd img { display: none; }
+  .addr .ar[aria-checked="true"] .rd { border: 0; }
+  .addr .ar[aria-checked="true"] .rd img { display: block; }
+  .addr .ar .al { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .addr .ar b { font-weight: 600; font-size: 18px; line-height: 28px; color: #25251f; }
+  .addr .ar small { font-size: 14px; line-height: 20px; color: #666; }
+  .addr .add { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 8px 0; font-weight: 600; font-size: 16px; line-height: 24px; color: #008446; text-align: left; }
+  .addr .add img { width: 24px; height: 24px; }
+  .addr .af { flex: none; border-top: 1px solid var(--border-weak); padding: 16px; background: #fff; }   /* same as the Reserve bar (.pf) */
+  /* Footer slides up like the Reserve bar: from Edit ("Select address") once the addresses have loaded;
+     from the ribbon ("Save and continue") only once a different address is picked (Figma 737:59911) */
+  .addr .ab { padding-bottom: 96px; }
+  .addr .af { position: absolute; left: 0; right: 0; bottom: 0;
+    transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .addr.loading .af, .addr.no-back.pristine .af { transform: translateY(100%); visibility: hidden;
+    transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s linear .34s; }
+  @media (prefers-reduced-motion: reduce) {
+    .addr .af, .addr.loading .af, .addr.no-back.pristine .af { transform: none; transition: opacity .12s ease, visibility 0s; }
+    .addr.loading .af, .addr.no-back.pristine .af { opacity: 0; transition: opacity .12s ease, visibility 0s linear .12s; }
+  }
+  .addr .af button { width: 100%; height: 48px; border-radius: 8px; background: #008446; color: #fff; font-size: 16px; line-height: 24px; font-weight: 500; }
+  .addr .af button:hover { background: #0d5127; }
+
+  /* Fake address lookup: skeleton cards while loading, then the real rows rise in */
+  .addr .sk { display: flex; flex-direction: column; gap: 8px; }
+  .addr:not(.loading) .sk, .addr.loading .ar:not(.cur), .addr.loading .add { display: none; }
+  .addr .skr { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 16px; border: 1px solid var(--border-weak); border-radius: 8px; }
+  .addr .skr span { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .addr .skr i { display: block; height: 16px; width: 55%; border-radius: 4px; background: linear-gradient(90deg, #eee 25%, #f7f7f7 37%, #eee 63%) 0 0 / 400% 100%; animation: sk-shimmer 1.2s ease-in-out infinite; }
+  .addr .skr span i + i { height: 12px; width: 38%; }
+  .addr .skr i.c { flex: none; width: 24px; height: 24px; border-radius: 50%; }
+  @keyframes sk-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  .addr.loaded .ar:not(.cur), .addr.loaded .add { animation: addr-rise .36s cubic-bezier(.16,1,.3,1) both; }
+  .addr.loaded .ar:not(.cur):nth-child(2) { animation-delay: .04s; }
+  .addr.loaded .ar:not(.cur):nth-child(3) { animation-delay: .08s; }
+  .addr.loaded .add { animation-delay: .12s; }
+  @keyframes addr-rise { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- "Search pick up location" panel (Figma 690:31596): header, field and lists; only the lists scroll ---------- */
+  .st-field { flex: none; padding: 4px 24px 16px; background: #fff; }
+  .st-field label { display: block; margin-bottom: 2px; font-size: 16px; line-height: 24px; color: #25251f; }
+  .st-box { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 2px 0 16px; border: 1px solid #3b3b37; border-radius: 4px; background: #fff; }
+  .st-box:focus-within { box-shadow: inset 0 0 0 1px #3b3b37; }
+  .st-box img { flex: none; width: 20px; height: 20px; }
+  .st-box input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; line-height: 24px; color: #25251f; }
+  .st-box button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 4px; }
+  .st-box button[hidden] { display: none; }
+  .addr .st-body { gap: 16px; padding: 0 24px 32px; }
+  .st-body > * { flex: none; }
+  .st-list { display: flex; flex-direction: column; gap: 16px; }
+  .st-list.sub { gap: 12px; }
+  .st-list + h3 { padding-top: 12px; border-top: 1px solid var(--border-weak); }
+  .st-row { display: flex; align-items: flex-start; gap: 12px; outline: 0; }
+  .st-row > img { flex: none; width: 24px; height: 24px; }
+  .st-tx { flex: 1; min-width: 0; font-size: 16px; line-height: 24px; color: #25251f; }
+  .st-tx small { display: block; font-size: 14px; line-height: 20px; color: #666; }
+  .st-tx b { font-weight: 600; color: #25251f; }
+  .st-tags { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+  .st-tag { display: flex; align-items: center; padding: 2px; border-radius: 2px; background: #f5f6f6; font-size: 12px; line-height: 16px; font-weight: 700; color: #171c1f; white-space: nowrap; }
+  .st-tag.now { background: #c8f170; color: #25251f; }
+  .st-tag img { width: 16px; height: 16px; }
+  .st-tag span { padding: 0 2px; }
+  .st-all { display: flex; align-items: center; gap: 10px; padding-left: 2px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 600; color: #00723d; overflow-wrap: anywhere; }
+  .st-all:hover { text-decoration: underline; }
+  .st-all[aria-expanded="true"] img { transform: rotate(-90deg); }   /* Show less points up */
+  .st-all img { flex: none; width: 24px; height: 24px; }
+  .st-none { display: flex; align-items: flex-start; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 8px; background: #ffebeb; font-size: 16px; line-height: 24px; color: #13130c; }
+  .st-none img { flex: none; width: 24px; height: 24px; }
+  .st-none div { min-width: 0; overflow-wrap: anywhere; }
+  .st-none b { display: block; margin-bottom: 4px; font-weight: 500; }
+  .st-hint { margin: -4px 0 0; font-size: 14px; line-height: 20px; color: var(--text-medium); }   /* "Postcodes have 4 digits", under the field */
+  /* Rows are buttons: a soft highlight that reaches halfway into the gaps, so the whole list is tappable */
+  .st-row { position: relative; width: 100%; text-align: left; cursor: pointer; z-index: 0; }
+  .st-row::before { content: ''; position: absolute; inset: -6px -8px; border-radius: 8px; z-index: -1; }
+  .st-row:hover::before { background: #f5f6f6; }
+  .st-row:hover .st-tag:not(.now), .st-row:focus-visible .st-tag:not(.now) { background: #e6e8e8; }
+  .st-row:focus-visible::before, .st-near:focus-visible:hover::before { background: #f5f6f6; box-shadow: inset 0 0 0 2px #005fcc; }
+  .st-body { scroll-padding: 40px 0 16px; }   /* arrowing to a row keeps it clear of the edges, and of the save bar */
+  #storePanel.can-save .st-body { scroll-padding-bottom: 104px; }
+  /* "Near you": the location switch, then the stores near the customer (Figma 733:48310, off state 704:39013) */
+  .st-near { min-height: 48px; }
+  .st-near:hover::before { background: none; }
+  .st-near .st-tx b { display: block; }
+  .st-sw { flex: none; position: relative; width: 52px; height: 32px; }
+  .st-sw img { position: absolute; top: 0; left: 0; width: 54px; height: 36px; max-width: none; transition: opacity .15s ease; }
+  .st-sw img:first-child { left: -2px; }   /* each file has 2px on one side for the knob's shadow */
+  .st-near[aria-checked="false"] .st-sw img:last-child, .st-near[aria-checked="true"] .st-sw img:first-child { opacity: 0; }
+  .st-row .st-km { align-self: center; padding-right: 4px; }
+  .st-nearlist:empty { display: none; }
+  .st-nearlist.rise { animation: addr-rise .36s cubic-bezier(.16,1,.3,1) both; }
+  @media (prefers-reduced-motion: reduce) { .st-sw img { transition: none; } .st-nearlist.rise { animation: none; } }
+  /* Store cards (Figma 754:32027, 754:29441): the picked one opens in place to show its methods, the rest show tags */
+  .st-list.cards { gap: 16px; }
+  .st-card { border: 1px solid var(--border-weak); border-radius: 12px; background: #fff; overflow: hidden; }
+  .st-card:not(.on):hover { border-color: #bdbdbd; }
+  .st-card.on { border-color: #008446; box-shadow: inset 0 0 0 2px #008446; }
+  .st-info { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 20px 16px 16px; text-align: left; cursor: pointer; transition: padding .24s cubic-bezier(.2,.8,.2,1); }
+  .st-card.on .st-info { padding-bottom: 8px; cursor: default; }
+  .st-info:focus-visible { outline-offset: -4px; border-radius: 12px; }
+  .st-ct { flex: 1; min-width: 0; font-size: 12px; line-height: 16px; color: #25251f; }
+  .st-ct b { display: block; margin-bottom: 4px; font-size: 18px; line-height: 28px; font-weight: 400; color: #008446; }
+  .st-card.on .st-ct b { font-weight: 500; color: #25251f; }
+  .st-ct .st-tags { padding-top: 12px; }
+  .st-km { flex: none; font-size: 14px; line-height: 20px; color: #666; white-space: nowrap; }
+  /* Tags fold away as the methods fold open */
+  .st-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .24s cubic-bezier(.2,.8,.2,1), visibility 0s linear .24s; }
+  .st-fold > * { min-height: 0; overflow: hidden; }
+  .st-card.on .st-fold.ways, .st-card:not(.on) .st-fold.tags { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  .st-fold.ways > * { box-sizing: border-box; }
+  .st-way:last-child { margin-bottom: 2px; }
+  .st-way:focus-visible { outline-offset: -4px; }
+  @media (prefers-reduced-motion: reduce) { .st-info, .st-fold { transition: none; } }
+  .st-way { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-height: 48px; padding: 12px 16px; text-align: left; cursor: pointer; }
+  .st-way.boot { padding: 8px 16px; align-items: center; }
+  .st-way.boot.now { align-items: flex-start; }
+  .st-way + .st-way { padding-top: 13px; background: linear-gradient(var(--border-weak) 0 0) 2px 0 / calc(100% - 4px) 1px no-repeat; }   /* divider, stopping at the card's green border */
+  .st-way .rd { flex: none; width: 24px; height: 24px; border: 2px solid #3b3b37; border-radius: 100px; background: #fff; }
+  .st-way .rd img { display: none; }
+  .st-way[aria-checked="true"] .rd { border: 0; }
+  .st-way[aria-checked="true"] .rd img { display: block; }
+  .st-lines { flex: 1; min-width: 0; font-size: 16px; line-height: 24px; color: #25251f; }
+  .st-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; }
+  .st-line img { flex: none; width: 24px; height: 24px; }
+  .st-line em { padding: 1px 3px; border: 1px solid #25251f; border-radius: 2px; font-style: normal; font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; }
+  #storePanel.can-save .st-body { padding-bottom: 104px; }
+  #storePanel:not(.can-save) .af { transform: translateY(100%); visibility: hidden; transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s linear .34s; }
+  @media (prefers-reduced-motion: reduce) { #storePanel:not(.can-save) .af { transform: none; opacity: 0; transition: opacity .12s ease, visibility 0s linear .12s; } }
+  .st-body .skr { min-height: 44px; padding: 0; gap: 12px; border: 0; }
+  .st-body.rise > * { animation: addr-rise .36s cubic-bezier(.16,1,.3,1) both; }
+  @media (prefers-reduced-motion: reduce) { .st-body.rise > *, .st-body .skr i { animation: none; } }
+
+  .pc { flex: 1; overflow-y: auto; padding-bottom: 97px; display: flex; flex-direction: column; gap: 0; }
+  .pc > * { flex: none; }
+  /* Fulfilment method tabs + address row (Figma 5246:60783) */
+  .pm { flex: none; padding: 0 16px 8px; background: #fff; }   /* fixed Collection / Delivery tabs */
+  .fmsel { padding: 0 16px 8px; background: #fff; }
+  .method { position: relative; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary);   /* #f4f4f4, Figma 699:38653 */ border-radius: 24px; padding: 4px; overflow: hidden; }
+  /* The green selection: one element that slides between the tabs (positioned with % so it works while the panel is hidden) */
+  .method .pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 24px; background: #008446; filter: drop-shadow(-1px 1px 3px rgba(23,28,31,.17)); pointer-events: none; will-change: transform; }
+  .method button { position: relative; z-index: 1; transition: color .2s ease; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 4px 16px; border-radius: 24px; border: 2px solid transparent; text-align: left; color: var(--text-strong); }
+  .method .mt { display: flex; flex-direction: column; }
+  .method .mt b { font-weight: 400; font-size: 14px; line-height: 20px; white-space: nowrap; }
+  .method .mt small { font-size: 12px; line-height: 16px; white-space: nowrap; }
+  .method button.on { color: #fff; }
+  .method button.on .mt b { font-weight: 500; }
+  .mi-dtb { position: relative; width: 39.773px; height: 28px; overflow: hidden; flex: none; }
+  .mi-dtb img { position: absolute; width: 112.54%; height: 109.09%; left: -6.27%; top: -5.68%; max-width: none; }
+  .mi-del { position: relative; width: 40.49px; height: 28.05px; flex: none; }
+  .mi-del img { position: absolute; max-width: none; object-fit: contain; }
+  .mi-del .rd { left: 0; top: 0; width: 34.613px; height: 26.822px; }
+  .mi-del .pt { left: 17.31px; top: 13.41px; width: 23.176px; height: 14.638px; }
+  .loc { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 48px; margin: 4px 0 0; padding: 8px 0; border-radius: 8px; background: #fff; text-align: left; cursor: pointer; }
+  /* How the store hands the order over: car (Figma 759:38554) or bags (759:38520), in one 40px slot so the text never shifts */
+  .loc .li { flex: none; position: relative; width: 40px; height: 40px; }
+  .loc .li img { position: absolute; max-width: none; }
+  .loc .li .car { left: -7.51%; top: 10.26%; width: 130.49%; height: 86.41%; object-fit: cover; }
+  .loc .li .bags { left: 4px; top: .85px; width: 34.08px; height: 38.29px; object-fit: contain; }
+  .loc .lt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .loc small { font-size: 12px; line-height: 16px; color: var(--text-medium); }
+  .loc b { font-weight: 400; font-size: 16px; line-height: 24px; color: var(--text-strong); }
+  .loc .le { flex: none; font-size: 16px; line-height: 24px; color: #008446; text-decoration: underline; text-underline-position: from-font; }
+  /* Both methods live in the page; one block shows at a time. Address rows stack in one grid cell so they can cross-fade */
+  .locs { display: grid; }
+  .locs > .loc { grid-area: 1 / 1; }
+  .locs > .loc[hidden], .fmsblk[hidden] { display: none; }
+  .fmsblk { display: flex; flex-direction: column; gap: 16px; }
+  #fmsCollection { margin-top: 16px; }
+  #fmsCollection .slot { min-height: 56px; }
+  .sugg { background: #f4ffdb; padding-bottom: 16px; }
+  .sugg .h { display: flex; align-items: center; justify-content: space-between; padding: 16px; font-size: 16px; line-height: 24px; font-weight: 500; }
+  .sugg .h img { width: 20px; height: 20px; }
+  .sugg .list { display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
+  .sugg .slot .sc { gap: 0; }   /* Figma 737:56443: 68px cards, title and detail lines touch */
+  .slots { display: flex; flex-direction: column; gap: 12px; }
+  .slot { width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #fff; border: 1px solid var(--border-weak); border-radius: 12px; }
+  .slot:hover { border-color: #bdbdbd; }
+  .slot[hidden] { display: none; }
+  .slot.sel { border-color: #008446; box-shadow: inset 0 0 0 1px #008446; }
+  .slot .si { width: 40px; height: 28px; position: relative; flex: none; }
+  .slot .si img { position: absolute; inset: 7.45% 0 2.89% 0; width: 100%; height: 89.66%; object-fit: contain; }
+  .slot .si img.truck { inset: -4.26% 0 -4.24% 0; height: auto; }
+  .slot .sc { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .slot .t { font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text-strong); white-space: nowrap; }
+  .slot .m { font-size: 14px; line-height: 20px; color: var(--text-medium); }
+  .slot .p { font-size: 16px; line-height: 24px; font-weight: 500; }
+  .dn { display: inline-flex; align-items: center; gap: 0; padding: 2px; border-radius: 2px; background: #c8f170; font-size: 12px; line-height: 16px; font-weight: 700; align-self: flex-start; }
+  .dn .ic { width: 16px; height: 16px; position: relative; }
+  .dn .ic img { position: absolute; inset: 24.48% 6.25%; width: 87.5%; height: 51%; }
+  .dn span { padding: 0 2px; }
+  /* Times loading after a new address or store: every card keeps its size, its content becomes shimmer bars.
+     Delivery cards have one square for the car / truck; Collection cards have no picture. */
+  .loading-times .slot { cursor: default; }
+  .loading-times .slot :is(.t, .m, .p, .dn), .loading-times .day small { position: relative; color: transparent; }
+  .loading-times .slot .si { height: 40px; }
+  .loading-times .slot .si img, .loading-times .slot .dn > *, .loading-times .day .tag { visibility: hidden; }
+  .loading-times .slot .dn { background: none; }
+  .loading-times .slot :is(.si, .t, .m, .p, .dn)::after, .loading-times .day small::after { content: ''; position: absolute; left: 0; border-radius: 4px;
+    background: linear-gradient(90deg, #eee 25%, #f7f7f7 37%, #eee 63%) 0 0 / 400% 100%; animation: sk-shimmer 1.2s ease-in-out infinite; }
+  .loading-times .slot .si::after { inset: 0; border-radius: 8px; }
+  .loading-times .slot .dn::after { top: 2px; bottom: 2px; width: 104px; }
+  .loading-times .slot .t::after { top: 4px; bottom: 4px; width: 55%; }
+  .loading-times .slot .m::after { top: 4px; bottom: 4px; width: 38%; }
+  .loading-times .slot .p::after { top: 4px; bottom: 4px; left: auto; right: 0; width: 32px; }
+  .loading-times .day small::after { top: 6px; left: 50%; width: 32px; height: 12px; margin-left: -16px; background-image: linear-gradient(90deg, #dedede 25%, #ececec 37%, #dedede 63%); }
+  .loading-times .day.on small::after { background-image: linear-gradient(90deg, #ffffff4d 25%, #ffffff80 37%, #ffffff4d 63%); }
+  @media (prefers-reduced-motion: reduce) { .loading-times .slot *::after, .loading-times .day small::after { animation: none; } }
+  .days { display: flex; gap: 12px; padding-left: 16px; overflow-x: auto; scrollbar-width: none; }
+  .days::-webkit-scrollbar { display: none; }
+  .day { flex: none; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; }
+  .day .c { width: 72px; height: 72px; border-radius: 100px; background: var(--bg-tertiary); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-strong); }
+  .day .c b { font-size: 16px; line-height: 18px; font-weight: 500; }
+  .day .c small { font-size: 12px; line-height: 16px; text-align: center; }
+  .day:hover .c { background: #e6e6e6; }
+  .day.on .c { background: #008446; color: #fff; }
+  .day .tag { display: inline-block; background: var(--yellow); border-radius: 4px; padding: 0 2px; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--text-strong); }
+  .tod { padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+  .chips2 { display: flex; gap: 8px; }
+  .chips2 button { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 16px 8px 12px; border-radius: 24px; background: var(--bg-chip); color: var(--text-nav); font-size: 14px; line-height: 20px; font-weight: 500; }
+  .chips2 button:hover { background: #e1e3e4; }
+  .chips2 button.on { background: #178841; color: #fff; }
+  .chips2 img { width: 20px; height: 20px; }
+  .pf { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border-weak); padding: 16px;
+    transform: translateY(100%); visibility: hidden; transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s linear .34s; }
+  .panel.open .pf.show { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  @media (prefers-reduced-motion: reduce) {
+    .pf, .panel.open .pf.show { transform: none; }
+    .pf { opacity: 0; transition: opacity .12s ease, visibility 0s linear .12s; }
+    .panel.open .pf.show { opacity: 1; transition: opacity .12s ease, visibility 0s; }
+  }
+  .pf button { width: 100%; height: 48px; border-radius: 8px; background: #008446; color: #fff; font-size: 16px; line-height: 24px; font-weight: 500; }
+  .pf button:hover { background: #0d5127; }
+  @media (prefers-reduced-motion: reduce) { .panel, .dh, .dc, .df { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .drawer, .scrim { transition: none; } }
+  @media (max-width: 600px) { .drawer { top: 0; right: 0; bottom: 0; left: 0; width: auto; max-width: none; border-radius: 0; } }
 </style>
 </head>
 <body>
@@ -357,17 +659,21 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 <div class="fms-ribbon">
   <div class="fms-content">
     <div class="fms-method">
-      <img src="images/icon-delivery.svg" alt="" width="20" height="20">
-      <span class="fms-method-label">Delivery to:</span>
-      <span class="fms-method-value"><a href="#">Set your delivery address</a></span>
-      <a href="#" class="fms-method-choose">Choose&nbsp;&rsaquo;</a>
+      <span class="fms-method-ico"><img data-rib-ico="delivery" src="cart-prototype/assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="cart-prototype/assets/fms_layer4.svg" alt="" hidden></span>
+      <span class="fms-method-label" data-rib-where-label>Delivery to:</span>
+      <a href="#" class="fms-method-link" data-open-addr aria-haspopup="dialog" aria-controls="addrPanel">
+        <span class="fms-method-value" data-rib-where>46 Smith St, Surry Hills, NSW, 2010</span>
+        <span class="fms-method-choose"><u>Change</u><img class="fms-chev" src="cart-prototype/assets/rib_imgChevronRight.svg" alt="" width="8" height="8"></span>
+      </a>
     </div>
     <div class="fms-divider"></div>
     <div class="fms-method">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 3"/></svg>
       <span class="fms-method-label">Select a time:</span>
-      <span class="fms-method-value"><a href="#">View available times</a></span>
-      <a href="#" class="fms-method-choose">Choose&nbsp;&rsaquo;</a>
+      <a href="#" class="fms-method-link" data-open-time aria-haspopup="dialog" aria-controls="timePanel">
+        <span class="fms-method-value" data-rib-time>Today 9am – 2pm</span>
+        <span class="fms-method-choose"><u data-rib-time-action>Change</u><img class="fms-chev" src="cart-prototype/assets/rib_imgChevronRight.svg" alt="" width="8" height="8"></span>
+      </a>
     </div>
   </div>
 </div>
@@ -412,10 +718,10 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 <div class="fms-mobile">
   <div class="fms-mobile-row">
     <div class="fms-mobile-item">
-      <img src="images/icon-delivery.svg" alt="" width="20" height="20">
+      <span class="fms-method-ico"><img data-rib-ico="delivery" src="cart-prototype/assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="cart-prototype/assets/fms_layer4.svg" alt="" hidden></span>
       <div class="fms-text">
-        <span class="fms-label">Delivery to:</span>
-        <span class="fms-value"><a href="#">Set your delivery address</a></span>
+        <span class="fms-label" data-rib-where-label>Delivery to:</span>
+        <span class="fms-value"><a href="#" data-rib-where data-open-addr aria-haspopup="dialog" aria-controls="addrPanel">46 Smith St, Surry Hills, NSW, 2010</a></span>
       </div>
     </div>
     <div class="fms-mobile-divider"></div>
@@ -423,11 +729,12 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 3"/></svg>
       <div class="fms-text">
         <span class="fms-label">Select a time:</span>
-        <span class="fms-value"><a href="#">View available times</a></span>
+        <span class="fms-value"><a href="#" data-rib-time data-open-time aria-haspopup="dialog" aria-controls="timePanel">Today 9am – 2pm</a></span>
       </div>
     </div>
   </div>
 </div>
+
 
 <!-- ===== MAIN CONTENT ===== -->
 <main class="main-body hp">
@@ -542,6 +849,120 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
   </section>
 </main>
 
+<!-- FMS panels: the ribbon opens these on the right, as in the cart prototype -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Delivery method and time" aria-hidden="true">
+  <section class="panel" id="timePanel" role="dialog" aria-label="Select method and time" aria-hidden="true">
+    <div class="ph">
+      <button id="panelBack" aria-label="Back to cart"><img class="b" src="cart-prototype/assets/back_chevronLeft.svg" alt=""></button>
+      <h2>Select method and time</h2>
+      <button id="panelClose" aria-label="Close"><img class="c" src="cart-prototype/assets/fms_closeCancel.svg" alt=""></button>
+    </div>
+    <!-- Method tabs stay put; everything below scrolls -->
+    <div class="pm">
+      <div class="method" role="tablist" aria-label="Fulfilment method">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" data-method="collection" aria-selected="false"><span class="mi-dtb" aria-hidden="true"><img src="cart-prototype/assets/fms_iconDtbIsolated.png" alt=""></span><span class="mt"><b>Collection</b><small>$0 – $5</small></span></button>
+        <button type="button" role="tab" data-method="delivery" aria-selected="true" class="on"><span class="mi-del" aria-hidden="true"><img class="rd" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""><img class="pt" src="cart-prototype/assets/fms_image25.png" alt=""></span><span class="mt"><b>Delivery</b><small>$0 – $15</small></span></button>
+      </div>
+    </div>
+    <div class="pc">
+      <div>
+        <div class="fmsel">
+          <div class="locs">
+            <button type="button" class="loc" id="locDelivery"><span class="lt"><small>Deliver to</small><b>46 Smith St, Surry Hills, NSW, 2010</b></span><span class="le">Edit</span></button>
+            <button type="button" class="loc" id="locCollection" hidden><span class="li"><img class="car" src="cart-prototype/assets/fms_storeDtb.png" alt=""><img class="bags" src="cart-prototype/assets/fms_storeBags.png" alt="" hidden></span><span class="lt"><small>Direct to boot from</small><b>Balgowlah (Manly Vale)</b></span><span class="le">Edit</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="fmsblk" id="fmsDelivery">
+        <span class="sr-only" role="status" data-times-status></span>
+        <div class="sugg">
+          <div class="h"><span>Suggested for you</span><img src="cart-prototype/assets/fms_info.svg" alt=""></div>
+          <div class="list">
+            <button class="slot" data-label="Today • 10am – 11am" data-price="$15"><span class="si"><img src="cart-prototype/assets/fms_image25.png" alt=""></span><span class="sc"><span class="t">Today • 10am – 11am</span><span class="m">1 hr • 75 item limit</span></span><span class="p">$15</span></button>
+            <button class="slot" data-label="Mon 3 Jul • 10am – 1pm" data-price="$14"><span class="si"><img class="truck" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span><span class="sc"><span class="t">Mon, 3 Jul • 10am – 1pm</span><span class="m">3 hrs</span></span><span class="p">$14</span></button>
+          </div>
+        </div>
+      <div class="days"><button class="day on" data-day="Today"><span>Today</span><span class="c"><b>1</b><small>From<br>$8</small></span></button><button class="day" data-day="Sun"><span>Sun</span><span class="c"><b>2</b><small>From<br>$10</small></span></button><button class="day" data-day="Mon"><span>Mon</span><span class="c"><b>3</b><small>From<br>$8</small></span></button><button class="day" data-day="Tue"><span>Tue</span><span class="c"><b>4</b><small>From<br>$15</small></span></button><button class="day" data-day="Wed"><span>Wed</span><span class="c"><b>5</b><small>From<br>$15</small></span></button><button class="day" data-day="Thu"><span>Thu</span><span class="c"><b>6</b><small>From<br><span class="tag">$2</span></small></span></button><button class="day" data-day="Fri"><span>Fri</span><span class="c"><b>7</b><small>From<br>$8</small></span></button></div>
+      <div class="tod">
+        <div class="chips2">
+          <button class="on" type="button" data-icon="cart-prototype/assets/fms_morning.svg"><img src="cart-prototype/assets/fms_tick.svg" alt="">Morning</button>
+          <button type="button" data-icon="cart-prototype/assets/fms_afternoon.svg"><img src="cart-prototype/assets/fms_afternoon.svg" alt="">Afternoon</button>
+          <button type="button" data-icon="cart-prototype/assets/fms_evening.svg"><img src="cart-prototype/assets/fms_evening.svg" alt="">Evening</button>
+        </div>
+        <div class="slots">
+          <button class="slot" data-label="Delivery Now" data-price="$15"><span class="si"><img src="cart-prototype/assets/fms_image25.png" alt=""></span><span class="sc"><span class="dn"><span class="ic"><img src="cart-prototype/assets/fms_layer4.svg" alt=""></span><span>Delivery Now</span></span><span class="t">In approx. 55 mins</span><span class="m">60 item limit</span></span><span class="p">$15</span></button>
+          <button class="slot sel" data-label="Today 9am – 2pm" data-price="$8"><span class="si"><img class="truck" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span><span class="sc"><span class="t">9am – 2pm</span><span class="m">5 hrs</span></span><span class="p">$8</span></button>
+          <button class="slot" data-label="Today 10am – 11am" data-price="$15"><span class="si"><img src="cart-prototype/assets/fms_image25.png" alt=""></span><span class="sc"><span class="t">10am – 11am</span><span class="m">1 hr • 75 item limit</span></span><span class="p">$15</span></button>
+          <button class="slot" data-label="Today 10am – 1pm" data-price="$10"><span class="si"><img class="truck" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span><span class="sc"><span class="t">10am – 1pm</span><span class="m">3 hrs</span></span><span class="p">$10</span></button>
+          <button class="slot" data-label="Today 11am – 2pm" data-price="$10"><span class="si"><img class="truck" src="cart-prototype/assets/fms_deliveryRoadBase.png" alt=""></span><span class="sc"><span class="t">11am – 2pm</span><span class="m">3 hrs</span></span><span class="p">$10</span></button>
+        </div>
+      </div>
+      </div>
+      <div class="fmsblk" id="fmsCollection" hidden>
+        <span class="sr-only" role="status" data-times-status></span>
+        <div class="days"><button class="day on" data-day="Today"><span>Today</span><span class="c"><b>1</b><small>From<br>$0</small></span></button><button class="day" data-day="Sun"><span>Sun</span><span class="c"><b>2</b><small>From<br>$0</small></span></button><button class="day" data-day="Mon"><span>Mon</span><span class="c"><b>3</b><small>From<br>$0</small></span></button><button class="day" data-day="Tue"><span>Tue</span><span class="c"><b>4</b><small>From<br>$0</small></span></button><button class="day" data-day="Wed"><span>Wed</span><span class="c"><b>5</b><small>From<br>$0</small></span></button><button class="day" data-day="Thu"><span>Thu</span><span class="c"><b>6</b><small>From<br>$0</small></span></button><button class="day" data-day="Fri"><span>Fri</span><span class="c"><b>7</b><small>From<br>$0</small></span></button></div>
+        <div class="tod">
+          <div class="chips2">
+            <button class="on" type="button" data-icon="cart-prototype/assets/fms_morning.svg"><img src="cart-prototype/assets/fms_tick.svg" alt="">Morning</button>
+            <button type="button" data-icon="cart-prototype/assets/fms_afternoon.svg"><img src="cart-prototype/assets/fms_afternoon.svg" alt="">Afternoon</button>
+            <button type="button" data-icon="cart-prototype/assets/fms_evening.svg"><img src="cart-prototype/assets/fms_evening.svg" alt="">Evening</button>
+          </div>
+          <div class="slots">
+            <button class="slot" data-label="Direct to boot Now" data-price="$5"><span class="sc"><span class="dn"><span class="ic"><img src="cart-prototype/assets/fms_layer4.svg" alt=""></span><span>Direct to boot Now</span></span><span class="t">Ready within 30 mins</span><span class="m">60 item limit</span></span><span class="p">$5</span></button>
+            <button class="slot" data-label="Today 9am – 10am" data-price="$0"><span class="sc"><span class="t">9am – 10am</span></span><span class="p">$0</span></button>
+            <button class="slot" data-label="Today 10am – 11am" data-price="$0"><span class="sc"><span class="t">10am – 11am</span></span><span class="p">$0</span></button>
+            <button class="slot" data-label="Today 11am – 12pm" data-price="$0"><span class="sc"><span class="t">11am – 12pm</span></span><span class="p">$0</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pf"><button id="reserveBtn" type="button">Reserve time</button></div>
+  </section>
+
+  <!-- "Select delivery address" panel: opens from Edit on the Deliver to row, slides over Select method and time -->
+  <section class="panel addr" id="addrPanel" role="dialog" aria-label="Select delivery address" aria-hidden="true">
+    <div class="ph">
+      <button id="addrBack" aria-label="Back to Select method and time"><img class="b" src="cart-prototype/assets/back_chevronLeft.svg" alt=""></button>
+      <h2>Select delivery address</h2>
+      <button id="addrClose" aria-label="Close"><img src="cart-prototype/assets/addr_close.svg" alt="" width="32" height="32"></button>
+    </div>
+    <div class="ab">
+      <h3 id="addrPrev">Previous addresses</h3>
+      <div class="ag" role="radiogroup" aria-labelledby="addrPrev">
+        <button type="button" class="ar" role="radio" aria-checked="true" data-address="46 Smith St, Surry Hills, NSW, 2010"><span class="rd"><img src="cart-prototype/assets/addr_radioChecked.svg" alt="" width="24" height="24"></span><span class="al"><b>46 Smith St</b><small>Surry Hills, NSW, 2010</small></span></button>
+        <button type="button" class="ar" role="radio" aria-checked="false" data-address="407-419 Elizabeth Street, Surry Hills, NSW 2020"><span class="rd"><img src="cart-prototype/assets/addr_radioChecked.svg" alt="" width="24" height="24"></span><span class="al"><b>407-419 Elizabeth Street</b><small>Surry Hills, NSW 2020</small></span></button>
+        <button type="button" class="ar" role="radio" aria-checked="false" data-address="116 Allen Crescent, Manly, NSW 2095"><span class="rd"><img src="cart-prototype/assets/addr_radioChecked.svg" alt="" width="24" height="24"></span><span class="al"><b>116 Allen Crescent</b><small>Manly, NSW 2095</small></span></button>
+      </div>
+      <div class="sk" aria-hidden="true"><div class="skr"><i class="c"></i><span><i></i><i></i></span></div><div class="skr"><i class="c"></i><span><i></i><i></i></span></div></div>
+      <button type="button" class="add"><img src="cart-prototype/assets/addr_plus.svg" alt="" width="24" height="24">Add new address</button>
+    </div>
+    <div class="af"><button type="button" id="addrSelect">Select address</button></div>
+  </section>
+
+  <!-- "Search pick up location" panel: opens from Edit on the Direct to boot from row, or the ribbon when Collection is set -->
+  <section class="panel addr" id="storePanel" role="dialog" aria-label="Search pick up location" aria-hidden="true">
+    <div class="ph">
+      <button id="storeBack" aria-label="Back to Select method and time"><img class="b" src="cart-prototype/assets/back_chevronLeft.svg" alt=""></button>
+      <h2>Search pick up location</h2>
+      <button id="storeClose" aria-label="Close"><img src="cart-prototype/assets/addr_close.svg" alt="" width="32" height="32"></button>
+    </div>
+    <div class="st-field">
+      <label for="storeInput">Enter postcode, suburb or store</label>
+      <div class="st-box">
+        <img src="cart-prototype/assets/store_search.svg" alt="">
+        <input type="text" id="storeInput" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" id="storeClear" aria-label="Clear search" hidden><img src="cart-prototype/assets/store_clear.svg" alt=""></button>
+      </div>
+    </div>
+    <span class="sr-only" role="status" id="storeStatus"></span>
+    <div class="ab st-body" id="storeBody"></div>
+    <div class="af"><button type="button" id="storeSave">Save method and store</button></div>
+  </section>
+
+</aside>
+
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="footer-inner">
@@ -645,5 +1066,897 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 })();
 </script>
 
+<!-- ===== FMS PANELS (copied from cart-prototype/index.html) ===== -->
+<script>
+(function () {
+  var drawer = document.getElementById('drawer');
+  var scrim = document.getElementById('scrim');
+  var lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    drawer.querySelectorAll('.pc, .ab').forEach(function (el) { el.scrollTop = 0; });
+    drawer.classList.add('open');
+    scrim.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+  }
+  function close() {
+    fromRibbon = null;
+    drawer.classList.remove('open');
+    scrim.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    closeAddr(false);
+    closeStore(false);
+    endAddrFlow();
+    closePanel(false);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  scrim.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) close();
+  });
+
+  // ---- "Select a time" panel ----
+  var panel = document.getElementById('timePanel');
+  var STORE = 'Balgowlah (Manly Vale)', ADDRESS = '46 Smith St, Surry Hills, NSW, 2010';   // ADDRESS changes via Select delivery address
+  var STORE_WAY = 'd';   // how the order is collected from STORE: d = Direct to boot, i = In-store pick up
+  function wayName() { return STORE_WAY === 'i' ? 'In-store pick up' : 'Direct to boot'; }
+  var ribbonMethod = 'delivery';   // what the page ribbon shows: its Change opens addresses or the store search
+  // Cart row: icon, title, subtitle and CTA for a method; label null = no time chosen yet
+  // No cart on this page: the ribbon is the only place the method, address and time show
+  function setFmsRow(method, label) { setRibbon(method, label); }
+  // Page ribbon (desktop + mobile) mirrors the cart row: method, address/store and reserved time
+  function setRibbon(method, label) {
+    var del = method === 'delivery';
+    ribbonMethod = method;
+    function each(attr, fn) { document.querySelectorAll('[' + attr + ']').forEach(fn); }
+    each('data-rib-ico', function (el) {
+      el.hidden = el.dataset.ribIco !== (del ? 'delivery' : 'collection');
+      if (el.dataset.ribIco === 'collection') el.src = STORE_WAY === 'i' ? 'cart-prototype/assets/store_bag.svg' : 'cart-prototype/assets/fms_layer4.svg';
+    });
+    each('data-open-addr', function (el) { el.setAttribute('aria-controls', del ? 'addrPanel' : 'storePanel'); });
+    each('data-rib-where-label', function (el) { el.textContent = del ? 'Delivery to:' : wayName() + ' from:'; });
+    each('data-rib-where', function (el) { el.textContent = del ? ADDRESS : STORE; });
+    var when = label === 'Now' ? (del ? 'Delivery Now' : 'Direct to boot Now') : label;   // bare "Now" needs its method
+    each('data-rib-time', function (el) { el.textContent = when || 'View available times'; });
+    each('data-rib-time-action', function (el) { el.textContent = label ? 'Change' : 'Choose'; });
+  }
+  var underlay = [];   // no cart under the panels on this page
+  function setInert(on) { underlay.forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); }
+  // ---- Fulfilment method tabs, selection and Reserve ----
+  var reserveBtn = document.getElementById('reserveBtn');
+  var pf = panel.querySelector('.pf');
+  var tabs = panel.querySelectorAll('.method [data-method]');
+  var blocks = { delivery: document.getElementById('fmsDelivery'), collection: document.getElementById('fmsCollection') };
+  var locs = { delivery: document.getElementById('locDelivery'), collection: document.getElementById('locCollection') };
+  var state = { method: /[?&]notime=collection\b/.test(location.search) ? 'collection' : 'delivery', reserved: /[?&]notime\b/.test(location.search) ? null : { method: 'delivery', label: 'Today 9am – 2pm', slot: 'Today 9am – 2pm' } };
+  // Cart row text for a slot: "Now" slots read just "Now"; the suggested list's "Today • 10am" bullet is dropped
+  // Day + time for a slot: "Suggested for you" carries its own day; list slots take the selected day ("Sun 2 Jul")
+  function slotLabel(slot) {
+    var l = slot.dataset.label;
+    if (/Now$/.test(l)) return l;
+    if (slot.closest('.sugg')) return l.replace(' • ', ' ');
+    var d = slot.closest('.fmsblk').querySelector('.day.on');
+    var day = !d || d.dataset.day === 'Today' ? 'Today' : d.dataset.day + ' ' + d.querySelector('b').textContent + ' Jul';
+    return day + ' ' + timeText(l);
+  }
+  function rowLabel(slot) { return /Now$/.test(slot.dataset.label) ? 'Now' : slotLabel(slot); }
+  // Reserve text: the time range when there is one, otherwise the slot's name ("Delivery Now")
+  function timeText(label) { var m = label.match(/\d{1,2}(?:am|pm) – \d{1,2}(?:am|pm)/); return m ? m[0] : label; }
+  function resetBlock(blk) {
+    blk.querySelectorAll('.slot.sel').forEach(function (x) { x.classList.remove('sel'); });
+    blk.querySelectorAll('.day').forEach(function (x, i) { x.classList.toggle('on', i === 0); });
+    blk.querySelectorAll('.chips2 button').forEach(function (x, i) { x.classList.toggle('on', i === 0); });
+    syncChips(blk);
+  }
+  // Time-of-day chips: tick on the selected one, each period's own icon on the rest
+  function syncChips(blk) {
+    blk.querySelectorAll('.chips2 button').forEach(function (x) { x.querySelector('img').src = x.classList.contains('on') ? 'cart-prototype/assets/fms_tick.svg' : x.dataset.icon; });
+  }
+  function updateReserve() {
+    var sel = blocks[state.method].querySelector('.slot.sel');
+    pf.toggleAttribute('inert', !sel);
+    pf.classList.toggle('show', !!sel);
+    // Button: day without date, dot, time ("Reserve Mon • 10am – 1pm"); "Now" slots stay as named
+    if (sel) reserveBtn.textContent = 'Reserve ' + slotLabel(sel).replace(/ \d{1,2} [A-Z][a-z]{2}(?= )/, '').replace(/ (?=\d{1,2}(?:am|pm) – )/, ' • ');
+  }
+  // Switching method always starts clean: no slot, first day, Morning, no Reserve button.
+  // animated = a tab tap (slide the pill and fade the content); otherwise it just snaps.
+  var pill = panel.querySelector('.method .pill');
+  var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Fast out, a hair of overshoot, soft settle: the "liquid" ripple at the end
+  var SPRING = (window.CSS && CSS.supports('animation-timing-function', 'linear(0, 1)'))
+    ? 'linear(0, 0.42 9%, 0.8 18%, 0.96 27%, 1.012 36%, 1.014 42%, 1.004 52%, 0.998 62%, 1.001 76%, 1)'
+    : 'cubic-bezier(.22, 1, .36, 1)';
+  var EASE = 'cubic-bezier(.2,.8,.2,1)';
+  var swTimers = [];
+  function cancelSwitch() {
+    swTimers.forEach(clearTimeout); swTimers = [];
+    [pill].concat(Object.keys(blocks).map(function (k) { return blocks[k]; }), Object.keys(locs).map(function (k) { return locs[k]; }))
+      .forEach(function (el) { el.getAnimations({ subtree: true }).forEach(function (a) {
+        if (!(window.CSSAnimation && a instanceof CSSAnimation)) a.cancel();   // leave the loading shimmer running
+      }); });
+  }
+  function showOnly(method) {
+    Object.keys(blocks).forEach(function (k) { blocks[k].hidden = k !== method; locs[k].hidden = k !== method; });
+  }
+  function animateSwitch(to, pillFrom) {
+    var rm = reduceMq.matches, other = to === 'delivery' ? 'collection' : 'delivery';
+    if (!rm && pill.animate) pill.animate([{ transform: pillFrom }, { transform: pill.style.transform }], { duration: 380, easing: SPRING });
+    if (blocks[other].hidden) { showOnly(to); return; }   // the target was already on screen (quick tap back)
+    // Address / store row: plain cross-fade
+    locs[to].hidden = false;
+    locs[other].animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' });
+    locs[to].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' });
+    swTimers.push(setTimeout(function () { locs[other].hidden = true; locs[other].getAnimations().forEach(function (a) { a.cancel(); }); }, 200));
+    // Times: old content fades out, then the new content fades in with a slight rise, a little staggered down the page
+    blocks[other].animate([{ opacity: 1 }, { opacity: 0 }], { duration: rm ? 60 : 150, easing: 'ease-out', fill: 'forwards' });
+    swTimers.push(setTimeout(function () {
+      blocks[other].hidden = true; blocks[other].getAnimations().forEach(function (a) { a.cancel(); });
+      blocks[to].hidden = false;
+      var rows = blocks[to].querySelectorAll(':scope > .sugg, :scope > .days, :scope .chips2, :scope .slots > .slot');
+      rows.forEach(function (el, i) {
+        el.animate(rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+          { duration: rm ? 120 : 200, delay: rm ? 0 : Math.min(i, 6) * 25, easing: EASE, fill: 'backwards' });
+      });
+    }, rm ? 60 : 150));
+  }
+  function setMethod(method, animated) {
+    var prev = state.method, pillFrom = getComputedStyle(pill).transform;
+    cancelSwitch();
+    state.method = method;
+    tabs.forEach(function (b) { var on = b.dataset.method === method; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    resetBlock(blocks[method]);
+    updateReserve();
+    pill.style.transform = method === 'delivery' ? 'translateX(100%)' : 'none';
+    if (animated && prev !== method) animateSwitch(method, pillFrom); else showOnly(method);
+  }
+  // Fake API call: a new address (or store) needs its times fetched again. Call it after the block is reset.
+  // Covers the panel's slide plus about 1.2s of skeleton, then the times fade in with a slight rise.
+  var LOAD_MS = 1500, loadTimers = {};
+  function loadTimes(method) {
+    var blk = blocks[method], picks = blk.querySelectorAll('.sugg .list, .slots'), status = blk.querySelector('[data-times-status]');
+    clearTimeout(loadTimers[method]);
+    blk.classList.add('loading-times');
+    picks.forEach(function (el) { el.setAttribute('inert', ''); el.setAttribute('aria-busy', 'true'); });
+    status.textContent = 'Loading available times';
+    loadTimers[method] = setTimeout(function () {
+      blk.classList.remove('loading-times');
+      picks.forEach(function (el) { el.removeAttribute('inert'); el.removeAttribute('aria-busy'); });
+      status.textContent = 'Available times updated';
+      var rm = reduceMq.matches;
+      blk.querySelectorAll('.slot').forEach(function (el, i) {
+        el.animate(rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+          { duration: rm ? 120 : 360, delay: rm ? 0 : Math.min(i, 6) * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      });
+      blk.querySelectorAll('.day small').forEach(function (el) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: rm ? 120 : 360, easing: 'ease' }); });
+    }, LOAD_MS);
+  }
+  // Opening shows the reserved method with its slot picked, or a clean current method when nothing is reserved
+  function restorePanel() {
+    var r = state.reserved;
+    setMethod(r ? r.method : state.method);
+    if (r && r.day) blocks[r.method].querySelectorAll('.day').forEach(function (x, i) { x.classList.toggle('on', i === r.day); });
+    if (r) blocks[r.method].querySelectorAll('.slot').forEach(function (x) { if (x.dataset.label === r.slot) x.classList.add('sel'); });
+    updateReserve();
+  }
+  restorePanel();
+  if (!state.reserved) setFmsRow(state.method, null);   // ?notime / ?notime=collection: start with no time chosen
+  tabs.forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.method !== state.method) setMethod(b.dataset.method, true); }); });
+
+  // backTo: true when the panel opens over the cart (Back returns there), false from the page ribbon
+  function openPanel(backTo) {
+    var hasBack = false;   // home page: nothing underneath, so no Back
+    panel.classList.toggle('no-back', !hasBack);
+    restorePanel();
+    panel.querySelector('.pc').scrollTop = 0;   // always open at the top
+    panel.classList.add('open'); drawer.classList.add('panel-open');
+    panel.setAttribute('aria-hidden', 'false'); setInert(true);
+    setTimeout(function () { document.getElementById(hasBack ? 'panelBack' : 'panelClose').focus(); }, 60);
+  }
+  function closePanel(returnFocus) {
+    panel.classList.remove('open'); drawer.classList.remove('panel-open');
+    panel.setAttribute('aria-hidden', 'true'); setInert(false);
+  }
+  // Page ribbon "Select a time": the cart slides in already on the Select a time panel.
+  // Opened this way, Back, Reserve and Escape close the whole cart and return to the page.
+  var fromRibbon = null;
+  function openPanelFromRibbon(e) {
+    e.preventDefault();
+    var still = [panel].concat(Array.prototype.slice.call(underlay));
+    still.forEach(function (el) { el.style.transition = 'none'; });
+    open();
+    openPanel(false);
+    fromRibbon = lastFocus = e.currentTarget;   // Safari doesn't focus links on click, so set where focus returns
+    panel.offsetWidth;   // apply the open panel before the transitions come back
+    still.forEach(function (el) { el.style.transition = ''; });
+  }
+  function leavePanel() { if (addrFlow) backToAddr(); else close(); }
+  document.querySelectorAll('[data-open-time]').forEach(function (a) { a.addEventListener('click', openPanelFromRibbon); });
+  document.getElementById('panelBack').addEventListener('click', leavePanel);
+  document.getElementById('panelClose').addEventListener('click', function () { closePanel(false); close(); });
+  panel.addEventListener('click', function (e) {
+    var blk = e.target.closest('.fmsblk');
+    if (!blk) return;
+    var slot = e.target.closest('.slot');   // "Suggested for you" and day slots share one selection
+    if (slot) { blk.querySelectorAll('.slot.sel').forEach(function (x) { x.classList.remove('sel'); }); slot.classList.add('sel'); updateReserve(); return; }
+    var day = e.target.closest('.day');
+    if (day) { blk.querySelectorAll('.day.on').forEach(function (x) { x.classList.remove('on'); }); day.classList.add('on'); updateReserve(); return; }
+    var chip = e.target.closest('.chips2 button');
+    if (chip) { blk.querySelectorAll('.chips2 button.on').forEach(function (x) { x.classList.remove('on'); }); chip.classList.add('on'); syncChips(blk); }
+  });
+  reserveBtn.addEventListener('click', function () {
+    var sel = blocks[state.method].querySelector('.slot.sel');
+    if (!sel) return;
+    var days = Array.prototype.slice.call(blocks[state.method].querySelectorAll('.day'));
+    state.reserved = { method: state.method, label: rowLabel(sel), slot: sel.dataset.label, day: days.indexOf(blocks[state.method].querySelector('.day.on')) };
+    setFmsRow(state.method, state.reserved.label);
+    if (addrFlow) close(); else leavePanel();
+  });
+  // ---- "Select delivery address" panel: Edit on the Deliver to row ----
+  var addrPanel = document.getElementById('addrPanel');
+  var addrGroup = addrPanel.querySelector('.ag');
+  function addrRows() { return Array.prototype.slice.call(addrGroup.querySelectorAll('.ar')); }
+  function checkAddr(row) {
+    addrRows().forEach(function (r) { r.setAttribute('aria-checked', r === row); r.tabIndex = r === row ? 0 : -1; });
+    addrPanel.classList.toggle('pristine', row.dataset.address === ADDRESS);   // ribbon screen: no button until a change
+  }
+  var addrTimer = null;
+  // The current address leads the list (it's the card the Deliver to row turns into); the rest "load" below it
+  function prepAddr() {
+    var af = addrPanel.querySelector('.af'); af.style.transition = 'none';
+    var cur = addrRows().find(function (r) { return r.dataset.address === ADDRESS; }) || addrRows()[0];
+    addrRows().forEach(function (r) { r.classList.toggle('cur', r === cur); });
+    addrGroup.insertBefore(cur, addrGroup.firstChild);
+    checkAddr(cur);
+    addrPanel.classList.remove('loaded'); addrPanel.classList.add('loading'); addrGroup.setAttribute('aria-busy', 'true');
+    addrPanel.querySelector('.ab').scrollTop = 0;
+    af.offsetWidth; af.style.transition = '';
+    clearTimeout(addrTimer);
+    addrTimer = setTimeout(function () {   // fake API call for the other saved addresses
+      addrPanel.classList.remove('loading'); addrPanel.classList.add('loaded'); addrGroup.removeAttribute('aria-busy');
+    }, 900);
+  }
+  function openAddr() {
+    document.getElementById('addrSelect').textContent = 'Select address';
+    prepAddr();
+    addrPanel.classList.add('open'); addrPanel.setAttribute('aria-hidden', 'false');
+    panel.classList.add('under'); panel.setAttribute('inert', '');
+    setTimeout(function () { document.getElementById('addrBack').focus(); }, 60);
+  }
+
+  // ---- Page ribbon "Delivery to … Change": the cart opens already on Select delivery address (no Back).
+  // Save and continue slides Select method and time in over it; its Back returns to the addresses.
+  // Reserve, Close and Escape on the addresses close the cart and return to the page.
+  var addrFlow = false;
+  function openAddrFromRibbon(e) {
+    e.preventDefault();
+    addrFlow = true;
+    document.getElementById('addrSelect').textContent = 'Save and continue';
+    prepAddr();
+    addrPanel.classList.add('no-back');
+    var still = [addrPanel, addrPanel.querySelector('.af')].concat(Array.prototype.slice.call(underlay));   // .af: start hidden, don't slide away
+    still.forEach(function (el) { el.style.transition = 'none'; });
+    open();
+    addrPanel.classList.add('open'); addrPanel.setAttribute('aria-hidden', 'false');
+    drawer.classList.add('panel-open'); setInert(true);
+    lastFocus = e.currentTarget;   // focus returns to the ribbon link when the cart closes
+    addrPanel.offsetWidth;
+    still.forEach(function (el) { el.style.transition = ''; });
+    setTimeout(function () { document.getElementById('addrClose').focus(); }, 60);
+  }
+  document.querySelectorAll('[data-open-addr]').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (ribbonMethod === 'collection') openStoreFromRibbon(e); else openAddrFromRibbon(e); });
+  });
+  // fresh: a new address, so the time screen starts clean; otherwise it shows the reserved time as usual
+  function forwardToTime(fresh) {
+    panel.classList.add('over');
+    openPanel(true);
+    if (state.method !== 'delivery') setMethod('delivery');   // a delivery address means Delivery
+    // New address, fresh choice (Figma 737:59358): no time picked, first day, Morning, no Reserve bar, top of the list
+    if (fresh) { resetBlock(blocks.delivery); updateReserve(); loadTimes('delivery'); }
+    panel.querySelector('.pc').scrollTop = 0;
+    addrPanel.classList.add('under'); addrPanel.setAttribute('inert', '');
+    // Once it has slid in, this is the normal cart flow: Back goes to the cart, Edit opens the addresses again
+    clearTimeout(overTimer);
+    overTimer = setTimeout(function () {
+      addrPanel.style.transition = 'none';
+      addrPanel.classList.remove('open'); addrPanel.setAttribute('aria-hidden', 'true');
+      endAddrFlow();
+      addrPanel.offsetWidth; addrPanel.style.transition = '';
+    }, 340);
+  }
+  var overTimer = null;
+  function backToAddr() {
+    panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true');
+    clearTimeout(overTimer);
+    overTimer = setTimeout(function () { panel.classList.remove('over'); }, 340);   // drop below once it has slid out
+    addrPanel.classList.remove('under'); addrPanel.removeAttribute('inert');
+    setTimeout(function () { addrPanel.querySelector('.ar[aria-checked="true"]').focus(); }, 60);
+  }
+  function endAddrFlow() {
+    addrFlow = false;
+    clearTimeout(overTimer);
+    panel.classList.remove('over');
+    addrPanel.classList.remove('no-back', 'under', 'pristine'); addrPanel.removeAttribute('inert');
+  }
+  function closeAddr(returnFocus) {
+    if (!addrPanel.classList.contains('open')) return;
+    clearTimeout(addrTimer);
+    addrPanel.classList.remove('open'); addrPanel.setAttribute('aria-hidden', 'true');
+    panel.classList.remove('under'); panel.removeAttribute('inert');
+    if (returnFocus !== false) locs.delivery.focus();
+  }
+  // In the ribbon flow the addresses are already underneath, so Edit just goes back to them
+  locs.delivery.addEventListener('click', function () { if (addrFlow) backToAddr(); else openAddr(); });
+  addrRows().forEach(function (r) { r.addEventListener('click', function () { checkAddr(r); }); });
+  addrPanel.querySelector('.ag').addEventListener('keydown', function (e) {
+    var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    var list = addrRows().filter(function (r) { return r.offsetParent; }), i = list.indexOf(document.activeElement);
+    var next = list[(i + d + list.length) % list.length]; checkAddr(next); next.focus();
+  });
+  document.getElementById('addrBack').addEventListener('click', function () { closeAddr(); });
+  document.getElementById('addrClose').addEventListener('click', function () { close(); });
+  document.getElementById('addrSelect').addEventListener('click', function () {
+    var chosen = addrPanel.querySelector('.ar[aria-checked="true"]');
+    if (addrFlow) {   // Save and continue: a new address always needs a new time; the same one keeps it
+      var fresh = chosen.dataset.address !== ADDRESS;
+      if (fresh) {
+        ADDRESS = chosen.dataset.address;
+        locs.delivery.querySelector('b').textContent = ADDRESS;
+        state.reserved = null;
+        setFmsRow('delivery', null);
+      }
+      forwardToTime(fresh);
+      return;
+    }
+    var moved = chosen.dataset.address !== ADDRESS;
+    ADDRESS = chosen.dataset.address;
+    // A new delivery address means Delivery at a new place: drop any reservation (even Collection) and the
+    // picked slot, so the cart row and page ribbon switch to Delivery + this address with no time
+    if (moved) state.reserved = null;
+    var r = state.reserved;
+    locs.delivery.querySelector('b').textContent = ADDRESS;
+    if (moved) { setFmsRow('delivery', null); resetBlock(blocks.delivery); updateReserve(); loadTimes('delivery'); }
+    else setFmsRow(r ? r.method : state.method, r ? r.label : null);
+    closeAddr();
+  });
+
+  // ---- "Search pick up location" panel: look up suburbs and stores as you type ----
+  // Prototype data. Rows shown in Figma come first, in Figma's order; store addresses and services are illustrative.
+  // Suburb: [latitude, longitude], rounded, only used to sort stores by distance
+  var PLACES = {
+    'North Sydney NSW 2060': [-33.839, 151.207], 'North Melbourne VIC 3051': [-37.799, 144.943], 'North Lakes QLD 4509': [-27.222, 153.010],
+    'North Perth WA 6006': [-31.927, 115.852], 'North Adelaide SA 5006': [-34.907, 138.594], 'North Ryde NSW 2113': [-33.797, 151.124],
+    'North Randwick NSW 2031': [-33.906, 151.243], 'North Richmond NSW 2754': [-33.582, 150.720], 'North Rocks NSW 2151': [-33.775, 151.028],
+    'North Rockhampton QLD 4701': [-23.345, 150.520], 'North Rothbury NSW 2335': [-32.700, 151.340], 'North Parramatta NSW 2151': [-33.797, 151.002],
+    'North Turramurra NSW 2074': [-33.713, 151.147], 'North Manly NSW 2100': [-33.775, 151.268], 'North Bondi NSW 2026': [-33.885, 151.281],
+    'North Curl Curl NSW 2099': [-33.763, 151.293], 'North Strathfield NSW 2137': [-33.860, 151.088], 'Northbridge NSW 2063': [-33.812, 151.217],
+    'Northmead NSW 2152': [-33.784, 150.993], 'Normanhurst NSW 2076': [-33.723, 151.098], 'Norwest NSW 2153': [-33.731, 150.962],
+    'Manly NSW 2095': [-33.797, 151.287], 'Manly Vale NSW 2093': [-33.785, 151.267], 'Balgowlah NSW 2093': [-33.794, 151.262],
+    'Balgowlah Heights NSW 2093': [-33.806, 151.262], 'Fairlight NSW 2094': [-33.794, 151.274], 'Seaforth NSW 2092': [-33.797, 151.251],
+    'Freshwater NSW 2096': [-33.779, 151.286], 'Brookvale NSW 2100': [-33.761, 151.271], 'Dee Why NSW 2099': [-33.752, 151.290],
+    'Curl Curl NSW 2096': [-33.769, 151.289], 'Narrabeen NSW 2101': [-33.713, 151.297], 'Mona Vale NSW 2103': [-33.677, 151.303],
+    'Ryde NSW 2112': [-33.815, 151.105], 'West Ryde NSW 2114': [-33.807, 151.084], 'East Ryde NSW 2113': [-33.814, 151.139],
+    'Macquarie Park NSW 2113': [-33.777, 151.125], 'Marsfield NSW 2122': [-33.776, 151.104], 'Gladesville NSW 2111': [-33.832, 151.127],
+    'Eastwood NSW 2122': [-33.790, 151.081], 'Epping NSW 2121': [-33.773, 151.082], 'Parramatta NSW 2150': [-33.815, 151.003],
+    'Westmead NSW 2145': [-33.807, 150.988], 'Castle Hill NSW 2154': [-33.732, 151.004], 'Chatswood NSW 2067': [-33.797, 151.183],
+    'Lane Cove NSW 2066': [-33.814, 151.168], 'Neutral Bay NSW 2089': [-33.834, 151.219], 'Mosman NSW 2088': [-33.829, 151.244],
+    'Hornsby NSW 2077': [-33.704, 151.099], 'Turramurra NSW 2074': [-33.733, 151.129], 'Gordon NSW 2072': [-33.757, 151.153],
+    'Sydney NSW 2000': [-33.869, 151.209], 'Surry Hills NSW 2010': [-33.886, 151.212], 'Redfern NSW 2016': [-33.893, 151.204],
+    'Newtown NSW 2042': [-33.898, 151.179], 'Marrickville NSW 2204': [-33.911, 151.155], 'Bondi NSW 2026': [-33.893, 151.263],
+    'Bondi Junction NSW 2022': [-33.892, 151.247], 'Randwick NSW 2031': [-33.914, 151.241], 'Coogee NSW 2034': [-33.920, 151.255],
+    'Maroubra NSW 2035': [-33.950, 151.243], 'Rozelle NSW 2039': [-33.862, 151.171], 'Leichhardt NSW 2040': [-33.884, 151.157],
+    'Balmain NSW 2041': [-33.858, 151.179], 'Burwood NSW 2134': [-33.877, 151.104], 'Strathfield NSW 2135': [-33.874, 151.094],
+    'Blacktown NSW 2148': [-33.771, 150.906], 'Liverpool NSW 2170': [-33.920, 150.924], 'Bankstown NSW 2200': [-33.917, 151.035],
+    'Hurstville NSW 2220': [-33.967, 151.102], 'Cronulla NSW 2230': [-34.055, 151.152], 'Penrith NSW 2750': [-33.751, 150.694]
+  };
+  var SUBURBS = Object.keys(PLACES);
+  // [name, address, services]: n = Direct to boot Now, d = Direct to boot, i = In-store pick up; then where it is
+  var STORES = [
+    ['Woolworths North Sydney', '100 Miller St, North Sydney NSW 2060', 'i', [-33.838, 151.207]],
+    ['Woolworths North Parramatta', '1 Windsor Rd, North Parramatta NSW 2151', 'ndi', [-33.799, 151.005]],
+    ['Woolworths Macquarie Ryde', '80 Waterloo Rd, North Ryde NSW 2113', 'nd', [-33.7974, 151.1243]],
+    ['Woolworths North Turramurra', '290 Bobbin Head Rd, North Turramurra NSW 2074', 'i', [-33.716, 151.146]],
+    ['Woolworths Northbridge', '79–113 Sailors Bay Rd, Northbridge NSW 2063', 'i', [-33.811, 151.216]],
+    ['Woolworths North Rockhampton', '331 Yaamba Rd, Park Avenue QLD 4701', 'ndi', [-23.355, 150.523]],
+    ['Woolworths Balgowlah (Manly Vale)', '17-31 Roseberry Street, Balgowlah NSW 2093', 'ndi', [-33.788, 151.264]],
+    ['Woolworths Warringah Mall (Brookvale)', '145 Old Pittwater Rd, Brookvale NSW 2100', 'nd', [-33.767, 151.266]],
+    ['Woolworths Manly', '22 Darley Rd, Manly NSW 2095', 'i', [-33.798, 151.285]],
+    ['Woolworths Dee Why', '15 Oaks Ave, Dee Why NSW 2099', 'di', [-33.753, 151.287]],
+    ['Woolworths Marsfield', 'Cnr Epping & Balaclava Rd, Marsfield NSW 2122', 'ndi', [-33.786, 151.113]],
+    ['Woolworths West Ryde', '14 Anthony Rd, West Ryde NSW 2114', 'di', [-33.805, 151.101]],
+    ['Woolworths Top Ryde', 'Cnr Devlin St & Blaxland Rd, Ryde NSW 2112', 'i', [-33.813, 151.102]],
+    ['Woolworths Boronia Park', '130 Pittwater Rd, Gladesville NSW 2111', 'i', [-33.824, 151.133]],
+    ['Woolworths Parramatta', '159 Church St, Parramatta NSW 2150', 'di', [-33.817, 151.004]],
+    ['Woolworths Castle Hill', '6 Castle St, Castle Hill NSW 2154', 'ndi', [-33.731, 151.006]],
+    ['Woolworths Chatswood', '1 Anderson St, Chatswood NSW 2067', 'i', [-33.796, 151.181]],
+    ['Woolworths Lane Cove', '24 Burns Bay Rd, Lane Cove NSW 2066', 'di', [-33.815, 151.167]],
+    ['Woolworths Neutral Bay', '43 Grosvenor St, Neutral Bay NSW 2089', 'di', [-33.831, 151.221]],
+    ['Woolworths Town Hall', 'Cnr Park & George St, Sydney NSW 2000', 'i', [-33.873, 151.207]],
+    ['Woolworths Surry Hills', '425 Bourke St, Surry Hills NSW 2010', 'i', [-33.888, 151.214]],
+    ['Woolworths Rozelle Metro', '605 Darling Street, Rozelle NSW 2039', 'nd', [-33.861, 151.172]],
+    ['Woolworths Bondi Junction', '500 Oxford St, Bondi Junction NSW 2022', 'di', [-33.891, 151.249]],
+    ['Woolworths Randwick', '1 Belmore Rd, Randwick NSW 2031', 'di', [-33.916, 151.241]],
+    ['Woolworths Marrickville', '34 Victoria Rd, Marrickville NSW 2204', 'ndi', [-33.91, 151.16]],
+    ['Woolworths Burwood', '100 Burwood Rd, Burwood NSW 2134', 'di', [-33.874, 151.104]],
+    ['Woolworths Penrith', '585 High St, Penrith NSW 2750', 'ndi', [-33.753, 150.692]],
+    // One store each for the other capitals, so every suburb shown for "North" leads somewhere
+    ['Woolworths Errol Street', '55 Errol St, Melbourne VIC 3051', 'di', [-37.803, 144.949]],
+    ['Woolworths Mango Hill', '12 Halpine Dr, Mango Hill QLD 4509', 'ndi', [-27.240, 153.024]],
+    ['Woolworths Angove Street', '40 Angove St, Perth WA 6006', 'di', [-31.933, 115.858]],
+    ['Woolworths Melbourne Street', '80 Melbourne St, Adelaide SA 5006', 'i', [-34.908, 138.606]]];
+  var PREVIOUS = [['Balgowlah (Manly Vale)', '17-31 Roseberry Street, Balgowlah NSW 2093', 'ndi'],
+    ['Warringah Mall (Brookvale)', '145 Old Pittwater Rd, Brookvale NSW 2100', 'nd']];
+  var SERVICES = { n: ['Direct to boot Now', 'store_tagNow', 'now'], d: ['Direct to boot', 'store_tagDtb', ''], i: ['In-store pick up', 'store_tagInstore', ''] };
+  // Look-up rules, worked out again on every keystroke:
+  //  - Digits only (AU): the postcode path. Nothing until 4 digits, then that postcode.
+  //  - Digits then a space or letters ("45 Mil", "2/45 Miller", "17-31 Rose"): the address path. Nothing until the street
+  //    name has 3 letters, then store addresses with that number and street; geocoded addresses only if the market allows.
+  //  - Anything else, 2+ letters: suburbs and stores whose name starts with the text. 3+ letters: also a word inside the
+  //    name or the store's address.
+  // Market config: postcodes are AU-only; NZ (?market=nz) matches store name and suburb text only.
+  // addressSuggestions: a geocoded "Addresses" group on the address path. Off by default, TBC by Tech.
+  var MARKET = /[?&]market=nz\b/i.test(location.search) ? { code: 'NZ', postcodes: false, addressSuggestions: false }
+                                                         : { code: 'AU', postcodes: true, addressSuggestions: false };
+  var STORE_MIN = 2, LOOSE_MIN = 3, POSTCODE_LEN = 4, STORE_CAP = 5, STORE_LOAD_MS = 400;
+  if (!MARKET.postcodes) document.querySelector('label[for="storeInput"]').textContent = 'Enter suburb or store';
+  var storePanel = document.getElementById('storePanel'), storeInput = document.getElementById('storeInput');
+  var storeBody = document.getElementById('storeBody'), storeStatus = document.getElementById('storeStatus'), storeClear = document.getElementById('storeClear');
+  var storeTimer = null, storeLive = false, storeFlow = false, storeHint = false;   // storeLive: results are up; storeFlow: opened from the ribbon
+
+  function mk(tag, cls, text) { var el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; }
+  function icon(name) { var i = mk('img'); i.src = 'cart-prototype/assets/' + name + '.svg'; i.alt = ''; return i; }
+  function storeQuery() { return storeInput.value.trim().replace(/\s+/g, ' '); }
+  function isPostcode(q) { return MARKET.postcodes && /^\d+$/.test(q); }
+  // ---- Normalising: both sides are split into words, and words compare in their long form
+  var LONG = { rd: 'road', st: 'street', nth: 'north' };
+  function word(w) { return w.toLowerCase().replace(/[–—]/g, '-').replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''); }   // "(Manly" → "manly", "17–31" → "17-31"
+  function long(w) { return LONG[w] || w; }
+  // The typed text as words: "17 - 31" → "17-31", units dropped ("2/45", "U2/45", "Unit 2, 45" → "45"), "45Miller" → "45 miller"
+  function queryWords(q) {
+    q = q.toLowerCase().replace(/[–—]/g, '-').replace(/(\d)\s*-\s*(?=\d)/g, '$1-')
+      .replace(/^(?:unit|u|shop|suite|apt|flat)?\s*\.?\s*\d+[a-z]?\s*\/\s*(?=\d)/, '')
+      .replace(/^(?:unit|u|shop|suite|apt|flat)\.?\s*\d+[a-z]?\s*,?\s+(?=\d)/, '')
+      .replace(/^(\d+(?:-\d+)?)([a-z]{2,})/, '$1 $2')
+      .replace(/^woolworths\s+/, '');   // "Woolworths North" finds North Sydney too
+    return q.split(/\s+/).map(word).filter(Boolean);
+  }
+  // The text's words, with where each sits in the text (for the bold)
+  function textWords(text) {
+    var out = [], re = /\S+/g, m;
+    while ((m = re.exec(text))) {
+      var lead = m[0].search(/[a-z0-9]/i); if (lead < 0) continue;
+      var inner = m[0].slice(lead).replace(/[^a-z0-9]+$/i, '');
+      out.push({ s: m.index + lead, e: m.index + lead + inner.length, w: word(inner) });
+    }
+    return out;
+  }
+  function addressPath(q) { var t = queryWords(q); return !isPostcode(q) && t.length > 0 && /^\d/.test(t[0]); }
+  function streetLetters(q) { return queryWords(q).slice(1).join('').replace(/[^a-z]/g, '').length; }
+  // What the field holds: 'idle' (previous stores), 'hint' (1 to 3 digits) or 'search'
+  function queryKind(q) {
+    if (isPostcode(q)) return q.length < POSTCODE_LEN ? 'hint' : 'search';
+    if (addressPath(q)) return streetLetters(q) >= LOOSE_MIN ? 'search' : 'idle';
+    return q.length < STORE_MIN ? 'idle' : 'search';
+  }
+  function range(w) { var m = w.match(/^(\d+)[a-z]?(?:-(\d+)[a-z]?)?$/); return m && [+m[1], +(m[2] || m[1])]; }
+  // Where the typed words sit in the text, as { i, j } characters, or null. Every typed word but the last must be a whole
+  // word; the last can be the start of one ("Mil" → Miller). mode 'prefix': only at the start of the name (after
+  // "Woolworths", which every store shares). 'loose': at any word. 'address': the street number (inside a range like
+  // 17-31 counts) then the street, from the start of the address.
+  function findSpan(text, qt, mode) {
+    var tt = textWords(text), from = mode !== 'address' && tt.length && tt[0].w === 'woolworths' ? 1 : 0;
+    var lastStart = mode === 'loose' ? tt.length - qt.length : from;
+    for (var s = from; s <= lastStart; s++) {
+      var ok = true;
+      for (var j = 0; ok && j < qt.length; j++) {
+        var t = tt[s + j], k = qt[j];
+        if (!t) ok = false;
+        else if (mode === 'address' && j === 0) { var a = range(t.w), b = range(k); ok = !!(a && b && b[0] >= a[0] && b[1] <= a[1]); }
+        else if (j < qt.length - 1) ok = t.w === k || long(t.w) === long(k);
+        else ok = [t.w, long(t.w)].some(function (x) { return x.indexOf(k) === 0 || x.indexOf(long(k)) === 0; });
+      }
+      if (!ok) continue;
+      var end = tt[s + qt.length - 1], typed = qt[qt.length - 1];
+      return { i: tt[s].s, j: end.w.indexOf(typed) === 0 ? end.s + typed.length : end.e };
+    }
+    return null;
+  }
+  // The match for the query in the text, whichever path it is on
+  function spanFor(text, q, prefixOnly) {
+    if (isPostcode(q)) { var pc = text.match(/\b\d{4}$/); return pc && pc[0] === q ? { i: text.length - 4, j: text.length } : null; }
+    var qt = queryWords(q); if (!qt.length) return null;
+    if (addressPath(q)) return findSpan(text, qt, 'address');
+    return findSpan(text, qt, prefixOnly || qt.join(' ').length < LOOSE_MIN ? 'prefix' : 'loose');
+  }
+  // Text with the matched part bold. Always text nodes, so typed characters can't become HTML.
+  function marked(el, text, q) {
+    var m = q ? spanFor(text, q) : null;
+    if (!m) { el.append(text); return el; }
+    el.append(text.slice(0, m.i), mk('b', '', text.slice(m.i, m.j)), text.slice(m.j));
+    return el;
+  }
+  // Geocoded addresses for the address path, as [{ name, at: [lat, lng] }]. Only called when the market allows it;
+  // the service is TBC by Tech, so nothing comes back yet.
+  function geocode(q) { return []; }
+  function rowButton(place) { var r = mk('button', 'st-row'); r.type = 'button'; r.addEventListener('click', function () { openNear(place); }); return r; }
+  function inItem(el) { var li = mk('div'); li.setAttribute('role', 'listitem'); li.append(el); return li; }
+  function suburbRow(name, q) { var r = rowButton({ name: name, at: PLACES[name] }); r.append(icon('store_pin'), marked(mk('div', 'st-tx'), name, q)); return inItem(r); }
+  function tagList(st) {
+    var tags = mk('span', 'st-tags');
+    st[2].split('').forEach(function (k) { var t = mk('span', 'st-tag ' + SERVICES[k][2]); t.append(icon(SERVICES[k][1]), mk('span', '', SERVICES[k][0])); tags.append(t); });
+    return tags;
+  }
+  function storeRow(st, q, img, km) {
+    var full = STORES.find(function (x) { return x[0] === st[0] || x[0] === 'Woolworths ' + st[0]; });   // previous stores drop "Woolworths"
+    var r = rowButton({ name: full[0], at: full[3], store: full }), tx = mk('div', 'st-tx'), tags = tagList(st);
+    if (q) marked(tx, st[0], q); else tx.append(mk('b', '', st[0]));
+    tx.append(marked(mk('small'), st[1], q));
+    tx.append(tags); r.append(icon(img), tx);
+    if (km != null) r.append(mk('span', 'st-km', kmText(km)));
+    return inItem(r);
+  }
+  function addList(title, rows, cls) {
+    var h = mk('h3', '', title), list = mk('div', 'st-list ' + (cls || ''));
+    list.setAttribute('role', 'list'); list.setAttribute('aria-label', title);
+    rows.forEach(function (r) { list.append(r); });
+    storeBody.append(h, list);
+    return list;
+  }
+  // A capped section: the first five, then "See all …", which opens the rest in place and becomes "Show less"
+  function addSection(title, rows, cls, q) {
+    var list = addList(title, rows.slice(0, STORE_CAP), cls);
+    if (rows.length <= STORE_CAP) return;
+    var wrap = mk('div'), more = mk('button', 'st-all');
+    wrap.setAttribute('role', 'listitem');
+    more.type = 'button';
+    var rest = rows.slice(STORE_CAP), all = false, text = mk('span');
+    function label() { text.textContent = all ? 'Show less' : 'See all ' + title.toLowerCase() + ' matching “' + q + '”'; more.setAttribute('aria-expanded', all); }
+    more.append(icon('store_chevron'), text); label();
+    more.addEventListener('click', function () {
+      all = !all; label();
+      rest.forEach(function (r) { if (all) list.insertBefore(r, wrap); else r.remove(); });
+      if (all) rest[0].querySelector('button').focus({ preventScroll: true });   // keep keyboard users where they were
+      else more.focus();   // also scrolls back to the end of the short list
+    });
+    wrap.append(more); list.append(wrap);
+  }
+  function addPrevious() { addList('Previous stores', PREVIOUS.map(function (st) { return storeRow(st, '', 'store_clock'); })); }
+  // ---- "Show stores near me": a switch that stays under whatever the search shows. Typing never turns it off;
+  // the stores near the customer only show while there are no search results. The location is made up (no browser prompt).
+  var HERE = [-33.8692, 151.172], HERE_KM = 3, nearOn = false, nearTimer = null;
+  function addNearYou(withStores) {
+    var h = mk('h3', '', 'Near you'), row = mk('button', 'st-row st-near'), tx = mk('span', 'st-tx'), sub = mk('small'), sw = mk('span', 'st-sw');
+    var list = mk('div', 'st-list st-nearlist');
+    list.setAttribute('role', 'list'); list.setAttribute('aria-label', 'Stores near you');
+    row.type = 'button'; row.setAttribute('role', 'switch');
+    tx.append(mk('b', '', 'Show stores near me'), sub);
+    sw.append(icon('store_switchOff'), icon('store_switchOn'));
+    row.append(icon('store_myLocation'), tx, sw);
+    function paint() { row.setAttribute('aria-checked', nearOn); sub.textContent = nearOn ? 'Using your device location' : 'Uses your device location'; }
+    function fill() {
+      list.textContent = ''; list.classList.remove('rise');
+      if (!nearOn || !withStores) return 0;
+      var near = STORES.map(function (st) { return { store: st, km: kmBetween(HERE, st[3]) }; })
+        .filter(function (n) { return n.km <= HERE_KM; }).sort(function (a, b) { return a.km - b.km; });
+      near.forEach(function (n) { list.append(storeRow([n.store[0].replace(/^Woolworths /, ''), n.store[1], n.store[2]], '', 'store_shop', n.km)); });
+      return near.length;
+    }
+    row.addEventListener('click', function () {
+      nearOn = !nearOn; paint(); clearTimeout(nearTimer); fill();
+      if (!nearOn) { storeStatus.textContent = 'Stores near you hidden'; return; }
+      if (!withStores) { storeStatus.textContent = 'Location on'; return; }
+      list.textContent = ''; list.append(skeletonRow()); storeStatus.textContent = 'Finding stores near you';
+      nearTimer = setTimeout(function () { storeStatus.textContent = plural(fill(), 'store') + ' near you'; list.classList.add('rise'); }, STORE_LOAD_MS);
+    });
+    paint(); fill();
+    storeBody.append(h, row, list);
+  }
+  function skeletonRow() {
+    var r = mk('div', 'skr'), sp = mk('span'); r.setAttribute('aria-hidden', 'true');
+    sp.append(mk('i'), mk('i')); r.append(mk('i', 'c'), sp);
+    return r;
+  }
+  function clearBody() { clearTimeout(nearTimer); storePanel.classList.remove('can-save'); storeBody.textContent = ''; storeBody.classList.remove('rise'); storeBody.removeAttribute('aria-busy'); storeBody.scrollTop = 0; }
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+  function showResults() {
+    var q = storeQuery();
+    // Rank: name starts with it, then a word in the name, then the store's address. The sort is stable, so ties keep their order.
+    function rank(name, addr) { return spanFor(name, q, true) ? 0 : spanFor(name, q) ? 1 : addr && spanFor(addr, q) ? 2 : 3; }
+    function ranked(list, score) { return list.map(function (x) { return [score(x), x]; }).filter(function (r) { return r[0] < 3; })
+      .sort(function (a, b) { return a[0] - b[0]; }).map(function (r) { return r[1]; }); }
+    // Suburbs and addresses match on words only: their state and postcode are left out, so "nsw" isn't every store
+    function words(t) { return t.replace(/ [A-Z]{2,3} \d{4}$/, ''); }
+    var addr = addressPath(q), subs = [], stores, places = [];
+    if (addr) {   // address path: store addresses first, then geocoded addresses where the market has them
+      stores = STORES.filter(function (st) { return spanFor(st[1], q); });
+      if (MARKET.addressSuggestions) places = geocode(q);
+    } else {
+      subs = ranked(SUBURBS, function (n) { return isPostcode(q) ? (spanFor(n, q) ? 0 : 3) : rank(words(n)); });
+      stores = ranked(STORES, function (st) { return isPostcode(q) ? (spanFor(st[1], q) ? 0 : 3) : rank(st[0], words(st[1])); });
+    }
+    clearBody();
+    if (!subs.length && !stores.length && !places.length) {
+      var box = mk('div', 'st-none'), tx = mk('div');
+      var tip = MARKET.postcodes ? 'Check spelling, or try a postcode' : 'Check spelling';
+      tx.append(mk('b', '', 'No location found for “' + q + '”'), tip);
+      box.append(icon('store_error'), tx); storeBody.append(box);
+      addPrevious(); addNearYou(false);
+      storeStatus.textContent = 'No location found for ' + q + '. ' + tip;
+      return;
+    }
+    if (subs.length) addSection('Suburbs', subs.map(function (n) { return suburbRow(n, q); }), 'sub', q);
+    if (stores.length) addSection('Stores', stores.map(function (st) { return storeRow(st, q, 'store_shop'); }), '', q);
+    if (places.length) addSection('Addresses', places.map(function (pl) {
+      var r = rowButton(pl); r.append(icon('store_pin'), marked(mk('div', 'st-tx'), pl.name, q)); return inItem(r);
+    }), 'sub', q);
+    addNearYou(false);
+    storeStatus.textContent = addr ? plural(stores.length, 'store') + (MARKET.addressSuggestions ? ' and ' + places.length + (places.length === 1 ? ' address' : ' addresses') : '') + ' found'
+                                   : plural(subs.length, 'suburb') + ' and ' + plural(stores.length, 'store') + ' found';
+  }
+  function showSkeleton() {
+    clearBody(); storeBody.setAttribute('aria-busy', 'true');
+    storeStatus.textContent = 'Searching';
+    for (var i = 0; i < 6; i++) storeBody.append(skeletonRow());
+  }
+  // Previous stores, with "Postcodes have 4 digits" above them while 1 to 3 digits are typed (no call is made)
+  function resetResults(hint) {
+    clearTimeout(storeTimer); storeTimer = null; storeLive = false; storeNear = null; storeHint = !!hint;
+    storeStatus.textContent = hint ? 'Postcodes have ' + POSTCODE_LEN + ' digits' : '';
+    clearBody();
+    if (hint) storeBody.append(mk('p', 'st-hint', 'Postcodes have ' + POSTCODE_LEN + ' digits'));
+    addPrevious(); addNearYou(true);
+  }
+  // Under two letters, or 1 to 3 digits: previous stores. A search starts a short fake API call; after that results follow the typing.
+  function onStoreInput() {
+    storeNear = null;   // typing leaves the store cards
+    storeClear.hidden = !storeInput.value;
+    var kind = queryKind(storeQuery());
+    if (kind !== 'search') { if (storeTimer || storeLive || storeHint !== (kind === 'hint')) resetResults(kind === 'hint'); return; }
+    storeHint = false;
+    if (storeLive) { showResults(); return; }
+    if (storeTimer) return;   // already loading: it reads the latest text when it lands
+    showSkeleton();
+    storeTimer = setTimeout(function () { storeTimer = null; storeLive = true; if (storeNear) showNear(); else showResults(); storeBody.classList.add('rise'); }, STORE_LOAD_MS);
+  }
+
+  // ---- Store cards: tapping a suburb lists the stores around it; tapping a store lists it first, then its neighbours.
+  // One card is open at a time, in place, with its methods (Direct to boot first); then Save method and store.
+  var NEAR_KM = 30, storeNear = null, storeBackTo = '', pick = null;   // pick: { store, way }
+  function kmBetween(a, b) {
+    var y = (a[0] - b[0]) * 111.2, x = (a[1] - b[1]) * 111.2 * Math.cos(a[0] * Math.PI / 180);
+    return Math.sqrt(x * x + y * y);
+  }
+  function kmText(km) { return Math.max(km, .05).toFixed(2) + 'km'; }
+  function shortName(st) { var n = st[0].replace(/^Woolworths /, ''); return PREVIOUS.some(function (p) { return p[0] === n; }) ? n : st[0]; }
+  function focusField() { storeInput.focus({ preventScroll: true }); storeInput.setSelectionRange(storeInput.value.length, storeInput.value.length); }
+  function openNear(place) {
+    storeBackTo = storeInput.value;
+    storeNear = place;
+    storeInput.value = place.name; storeClear.hidden = false;
+    focusField();   // the field now holds the chosen place, ready to change
+    clearTimeout(storeTimer);
+    showSkeleton();
+    storeTimer = setTimeout(function () {
+      storeTimer = null; storeLive = true;
+      if (!storeNear) showResults(); else showNear();
+      storeBody.classList.add('rise');
+    }, STORE_LOAD_MS);
+  }
+  function radioRow(st, way) {
+    var r = mk('button', 'st-way' + (way === 'd' ? ' boot' : '')), rd = mk('span', 'rd'), dot = icon('addr_radioChecked'), lines = mk('span', 'st-lines');
+    function line(img, text) { var l = mk('span', 'st-line'); l.append(icon(img), mk('span', '', text)); lines.append(l); return l; }
+    r.type = 'button'; r.setAttribute('role', 'radio'); r.setAttribute('aria-checked', 'false'); r.tabIndex = -1;
+    dot.width = dot.height = 24; rd.append(dot);
+    if (way === 'd') {
+      line('store_dtb', 'Direct to boot');
+      if (st[2].indexOf('n') >= 0) { r.classList.add('now'); line('store_dtbNow', 'Direct to boot Now').append(mk('em', '', 'Ready from 30mins')); }
+    } else line('store_bag', 'In-store pick up');
+    r.append(rd, lines);
+    r.choice = { store: st, way: way };
+    r.addEventListener('click', function (e) { e.stopPropagation(); choose(r); });
+    return r;
+  }
+  function choose(row) {
+    var card = row.closest('.st-card');
+    pick = row.choice;
+    storeBody.querySelectorAll('.st-way').forEach(function (r) { r.setAttribute('aria-checked', r === row); r.tabIndex = r === row ? 0 : -1; });
+    storeBody.querySelectorAll('.st-card').forEach(function (c) {
+      c.classList.toggle('on', c === card);
+      c.querySelector('.st-info').setAttribute('aria-expanded', c === card);
+    });
+  }
+  // Direct to boot where the store has it. The store in use keeps the method it was saved with.
+  function firstWay(card) {
+    var rows = Array.prototype.slice.call(card.querySelectorAll('.st-way'));
+    return rows.find(function (r) { return shortName(r.choice.store) === STORE && r.choice.way === STORE_WAY; }) || rows[0];
+  }
+  function storeCard(near) {
+    var st = near.store, card = mk('div', 'st-card'), info = mk('button', 'st-info'), tx = mk('span', 'st-ct');
+    var tags = mk('span', 'st-fold tags'), ways = mk('div', 'st-fold ways'), group = mk('div');
+    info.type = 'button'; info.setAttribute('aria-expanded', 'false');
+    tags.append(mk('span')); tags.firstChild.append(tagList(st));   // the wrapper has no padding, so it can fold to nothing
+    tx.append(mk('b', '', st[0]), st[1], tags);
+    info.append(tx);
+    if (st !== storeNear.store) info.append(mk('span', 'st-km', kmText(near.km)));   // a store picked by name has no distance to itself
+    group.setAttribute('role', 'radiogroup'); group.setAttribute('aria-label', 'How to collect from ' + st[0]);
+    ['d', 'i'].forEach(function (w) { if (st[2].indexOf(w) >= 0) group.append(radioRow(st, w)); });
+    ways.append(group); card.append(info, ways);
+    info.addEventListener('click', function (e) {
+      if (card.classList.contains('on')) return;
+      var row = firstWay(card);
+      choose(row);
+      if (!e.detail) row.focus({ preventScroll: true });   // opened with the keyboard: carry on from its method
+      setTimeout(function () { if (card.isConnected && card.classList.contains('on')) showWhole(card); }, 250);
+    });
+    return card;
+  }
+  // Once a card has opened, bring it clear of the save bar (and of the top edge)
+  function showWhole(card) {
+    var c = card.getBoundingClientRect(), b = storeBody.getBoundingClientRect(), bar = storePanel.querySelector('.af').offsetHeight + 16;
+    var by = c.bottom > b.bottom - bar ? c.bottom - (b.bottom - bar) : c.top < b.top ? c.top - b.top - 8 : 0;
+    if (by) storeBody.scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function showNear() {
+    var near = STORES.map(function (st) { return { store: st, km: kmBetween(storeNear.at, st[3]) }; })
+      .filter(function (n) { return n.km <= NEAR_KM; }).sort(function (a, b) { return a.km - b.km; });
+    clearBody();
+    if (!near.length) {
+      var box = mk('div', 'st-none'), tx = mk('div');
+      tx.append(mk('b', '', 'No stores near ' + storeNear.name), 'Try another suburb or postcode');
+      box.append(icon('store_error'), tx); storeBody.append(box); addPrevious(); addNearYou(false);
+      storeStatus.textContent = 'No stores near ' + storeNear.name;
+      return;
+    }
+    // A suburb heads the whole list. A store picked by name stands alone on top, with its neighbours under "Nearby stores".
+    var list = mk('div', 'st-list cards'), cards = [], more = mk('button', 'st-all');
+    function addCards() {
+      near.slice(cards.length, cards.length + STORE_CAP).forEach(function (n) {
+        if (storeNear.store && cards.length === 1) list.append(mk('h3', '', 'Nearby stores'));
+        var c = storeCard(n); cards.push(c); list.append(c);
+      });
+      more.hidden = cards.length >= near.length;
+    }
+    addCards();
+    more.type = 'button'; more.append(icon('store_plus'), 'Show more');
+    more.addEventListener('click', function () {
+      var first = cards.length; addCards();
+      if (more.hidden) cards[first].querySelector('.st-info').focus({ preventScroll: true });
+    });
+    if (!storeNear.store) storeBody.append(mk('h3', '', 'Stores near ' + storeNear.name + ', nearest first'));
+    storeBody.append(list, more);
+    choose(firstWay(cards[0]));   // the nearest store, or the one picked by name, starts open
+    storePanel.classList.add('can-save');
+    storeStatus.textContent = plural(near.length, 'store') + ' near ' + storeNear.name;
+  }
+  // Arrow keys: Down from the field walks the list (results, "See all", the near-me switch, store cards); Up from the top
+  // of it goes back to the field. Inside the open card Up/Down also pick the method, and Left/Right cycle through them.
+  function stops() {
+    return Array.prototype.slice.call(storeBody.querySelectorAll('.st-row, .st-all:not([hidden]), .st-card:not(.on) .st-info, .st-card.on .st-way'));
+  }
+  storePanel.addEventListener('keydown', function (e) {
+    var on = document.activeElement, up = e.key === 'ArrowUp', down = e.key === 'ArrowDown';
+    if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (on.classList.contains('st-way') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      var ways = Array.prototype.slice.call(on.parentNode.children), way = ways[(ways.indexOf(on) + (e.key === 'ArrowRight' ? 1 : -1) + ways.length) % ways.length];
+      e.preventDefault(); choose(way); way.focus();
+      return;
+    }
+    if (!up && !down) return;
+    var list = stops(), i;
+    if (on === storeInput) { if (up) return; i = -1; }
+    else {
+      if (on.classList.contains('st-info') && on.parentNode.classList.contains('on')) on = on.parentNode.querySelector('[aria-checked="true"]');
+      i = list.indexOf(on);
+      if (i < 0) return;
+    }
+    e.preventDefault();
+    var next = list[i + (down ? 1 : -1)];
+    if (up && i === 0) {
+      storeBody.scrollTop = 0;
+      focusField();
+      return;
+    }
+    if (!next) return;   // the end of the list, or still loading
+    if (next.classList.contains('st-way')) {
+      if (on.parentNode === next.parentNode) choose(next);
+      else next = next.parentNode.querySelector('[aria-checked="true"]');   // coming into the open card lands on its picked method
+    }
+    next.focus();
+    if (list.indexOf(next) === 0) storeBody.scrollTop = 0;   // show the heading above the first row again
+  });
+  // Back from the cards returns to the results (or previous stores) they were opened from
+  function backFromNear() {
+    storeInput.value = storeBackTo; storeClear.hidden = !storeBackTo;
+    clearTimeout(storeTimer); storeTimer = null; storeNear = null;
+    var kind = queryKind(storeQuery());
+    if (kind === 'search') { storeLive = true; showResults(); } else resetResults(kind === 'hint');
+    storeInput.focus({ preventScroll: true });
+  }
+  function backOrClose() { if (storeNear) backFromNear(); else closeStore(); }
+
+  // "Direct to boot Now" is only offered where the store has it and the order is going to the boot
+  function setStore(st, way) {
+    STORE = shortName(st); STORE_WAY = way;
+    locs.collection.querySelector('small').textContent = wayName() + ' from';
+    locs.collection.querySelector('b').textContent = STORE;
+    locs.collection.querySelector('.car').hidden = way === 'i';
+    locs.collection.querySelector('.bags').hidden = way !== 'i';
+    blocks.collection.querySelector('.slot[data-label="Direct to boot Now"]').hidden = way === 'i' || st[2].indexOf('n') < 0;
+  }
+  document.getElementById('storeSave').addEventListener('click', function () {
+    var fresh = shortName(pick.store) !== STORE || pick.way !== STORE_WAY;   // same store and method: nothing to reload
+    if (fresh) { setStore(pick.store, pick.way); state.reserved = null; setFmsRow('collection', null); }
+    function reload() { if (fresh) { resetBlock(blocks.collection); updateReserve(); loadTimes('collection'); } }
+    if (!storeFlow) { reload(); closeStore(); return; }
+    // From the ribbon: Select method and time slides in over the search, then it's the normal cart flow
+    panel.classList.add('over');
+    openPanel(true);
+    if (state.method !== 'collection') setMethod('collection');
+    reload();
+    panel.querySelector('.pc').scrollTop = 0;
+    storePanel.classList.add('under'); storePanel.setAttribute('inert', '');
+    storeOver = setTimeout(function () {
+      storePanel.style.transition = 'none';
+      closeStore(false);
+      storePanel.offsetWidth; storePanel.style.transition = '';
+    }, 340);
+  });
+  var storeOver = null;
+  storeInput.addEventListener('input', onStoreInput);
+  storeClear.addEventListener('click', function () { storeInput.value = ''; onStoreInput(); storeInput.focus(); });
+
+  function prepStore(fromRib) {
+    storeFlow = fromRib;
+    storePanel.classList.toggle('no-back', fromRib);
+    storeInput.value = ''; storeClear.hidden = true;
+    resetResults();
+  }
+  function focusStoreInput() { setTimeout(function () { if (storePanel.classList.contains('open')) storeInput.focus({ preventScroll: true }); }, 60); }
+  function openStore() {
+    prepStore(false);
+    storePanel.classList.add('open'); storePanel.setAttribute('aria-hidden', 'false');
+    panel.classList.add('under'); panel.setAttribute('inert', '');
+    focusStoreInput();
+  }
+  // Page ribbon "Change" with Collection set: the cart slides in already on the search, with no Back
+  function openStoreFromRibbon(e) {
+    e.preventDefault();
+    prepStore(true);
+    var still = [storePanel].concat(Array.prototype.slice.call(underlay));
+    still.forEach(function (el) { el.style.transition = 'none'; });
+    open();
+    storePanel.classList.add('open'); storePanel.setAttribute('aria-hidden', 'false');
+    drawer.classList.add('panel-open'); setInert(true);
+    lastFocus = e.currentTarget;
+    storePanel.offsetWidth;
+    still.forEach(function (el) { el.style.transition = ''; });
+    focusStoreInput();
+  }
+  function closeStore(returnFocus) {
+    if (!storePanel.classList.contains('open')) return;
+    clearTimeout(storeOver); panel.classList.remove('over');
+    storePanel.classList.remove('under'); storePanel.removeAttribute('inert');
+    clearTimeout(storeTimer); storeTimer = null; storeFlow = false;
+    storePanel.classList.remove('open'); storePanel.setAttribute('aria-hidden', 'true');
+    panel.classList.remove('under'); panel.removeAttribute('inert');
+    if (returnFocus !== false) locs.collection.focus();
+  }
+  locs.collection.addEventListener('click', function () { closeStore(false); openStore(); });
+  document.getElementById('storeBack').addEventListener('click', backOrClose);
+  document.getElementById('storeClose').addEventListener('click', function () { close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && storePanel.classList.contains('open')) { e.stopImmediatePropagation(); if (storeFlow) close(); else backOrClose(); return; }
+    if (e.key === 'Escape' && addrFlow) { e.stopImmediatePropagation(); if (panel.classList.contains('open')) backToAddr(); else close(); return; }
+    if (e.key === 'Escape' && addrPanel.classList.contains('open')) { e.stopImmediatePropagation(); closeAddr(); return; }
+    if (e.key === 'Escape' && panel.classList.contains('open')) { e.stopImmediatePropagation(); leavePanel(); }
+  }, true);
+
+  // Allow ?open to land with the cart already open
+})();
+</script>
 </body>
 </html>
