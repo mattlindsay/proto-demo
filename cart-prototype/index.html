@@ -142,6 +142,23 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 .hp-welcome h2{font-size:20px;line-height:26px;font-weight:700;margin-bottom:16px;}
 .hp-welcome p{font-size:16px;line-height:24px;}
 .hp-welcome a{color:var(--gl);text-decoration:underline;font-size:16px;line-height:24px;}
+/* Signed-in dashboard (Cart Redesign 6295:113458) */
+.hp-dash{display:flex;flex-direction:column;gap:16px;color:#3a474e;}
+.hp-dash h2{font-size:20px;line-height:24px;font-weight:700;}
+.edr-dash{display:flex;flex-direction:column;gap:8px;}
+.edr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.edr-boost{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:#b14600;text-decoration:none;white-space:nowrap;}
+.edr-boost:hover{text-decoration:underline;}
+.edr-ico{position:relative;flex:none;width:24px;height:24px;overflow:hidden;}
+.edr-ico img{position:absolute;display:block;max-width:none;}
+.edr-ico .g1{inset:4.17% 3.08% 4.19% 3.14%;width:93.78%;height:91.64%;}
+.edr-ico .g2{inset:7.3% 6.2% 7.35% 6.25%;width:87.55%;height:85.35%;}
+.edr-ico .g3{inset:7.3% 8.16% 7.32% 7.34%;width:84.5%;height:85.38%;}
+.edr-amt{display:flex;gap:2px;font-size:14px;line-height:20px;white-space:nowrap;}
+.edr-amt b,.edr-txt b{font-weight:700;}
+.edr-bar{height:4px;border-radius:100px;background:#ebeded;overflow:hidden;}
+.edr-bar img{display:block;width:50%;height:100%;}
+.edr-txt{font-size:14px;line-height:20px;}
 .hp-links{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;}
 .hp-link{display:flex;align-items:center;gap:8px;height:54px;padding:3px 3px 3px 1px;border:1px solid var(--bd);border-radius:8px;color:var(--dk);text-decoration:none;background:var(--w);}
 .hp-link:hover{background:#f4f4f4;}
@@ -169,12 +186,13 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 @media(max-width:1023px){
   .hp-top{grid-template-columns:1fr;gap:0;}
   .hp-side{flex-direction:row;align-items:flex-start;gap:12px;padding-top:12px;}
-  .hp-welcome{flex:0 0 280px;}
+  .hp-welcome,.hp-dash{flex:0 0 280px;}
   .hp-links{flex:1;grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 @media(max-width:767px){
   .hp-side{flex-direction:column;gap:16px;}
-  .hp-welcome{flex:none;}
+  .hp-welcome,.hp-dash{flex:none;}
+  .hp-dash{align-self:stretch;}
   .hp-links{grid-template-columns:1fr;width:100%;}
   .hp-slide{flex-direction:column;min-height:0;}
   .hp-img{flex:0 0 178px;order:-1;}
@@ -1146,10 +1164,17 @@ p{margin:0;}
     </section>
 
     <aside class="hp-side">
-      <div class="hp-welcome">
-        <h2>Welcome to Woolworths</h2>
-        <p>Get the most out of your shop</p>
-        <a href="#">Log in or sign up</a>
+      <!-- Signed-in dashboard (Cart Redesign 6295:113458): greeting + Everyday Rewards progress -->
+      <div class="hp-dash">
+        <h2>Hello Michelle</h2>
+        <div class="edr-dash">
+          <div class="edr-row">
+            <a class="edr-boost" href="#"><span class="edr-ico" aria-hidden="true"><img class="g1" src="assets/edr_boostGroup.svg" alt=""><img class="g2" src="assets/edr_boostVector.svg" alt=""><img class="g3" src="assets/edr_boostWarm.svg" alt=""></span>View 12 offers to boost</a>
+            <span class="edr-amt"><b>1000</b>/<span>2000</span></span>
+          </div>
+          <div class="edr-bar" role="progressbar" aria-label="Everyday Rewards points" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="1000"><img src="assets/edr_progress.svg" alt=""></div>
+          <p class="edr-txt"><b>1000</b> points to collect your reward</p>
+        </div>
       </div>
       <ul class="hp-links" aria-label="Quick links">
         <li><a class="hp-link" href="#"><span class="t"><b>New</b><span>Catalogue</span></span><img src="../images/home/ql-catalogue.png" alt=""></a></li>
