@@ -209,6 +209,17 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 .rewards-badge{position:absolute;left:32px;top:32px;width:18px;height:18px;pointer-events:none;}
 .header-action-icon img.rewards-badge,.mobile-icon-btn img.rewards-badge{width:18px;height:18px;}
 
+/* ===== EASTER EGG MENU (Figma 6293:109745) ===== */
+.ee-menu{position:fixed;z-index:150;min-width:213px;display:flex;flex-direction:column;gap:12px;padding:20px 24px;border-radius:12px;background:#50504f;filter:drop-shadow(0 4px 4px rgba(0,0,0,.16));}
+.ee-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap;width:100%;padding:0;border:0;background:none;font-family:'Roboto',sans-serif;font-size:14px;line-height:20px;color:#fff;text-align:left;cursor:pointer;}
+.ee-menu button[aria-checked="false"]{color:rgba(255,255,255,.6);transition:color .15s ease;}
+.ee-menu button[aria-checked="false"]:hover,.ee-menu button[aria-checked="false"]:focus-visible{color:#fff;}
+.ee-menu button[aria-checked="false"]:hover span,.ee-menu button[aria-checked="false"]:focus-visible span{text-decoration:underline;text-underline-offset:2px;}
+.ee-menu button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px;}
+.ee-tick{flex:none;width:16px;height:16px;visibility:hidden;}
+.ee-menu button[aria-checked="true"] .ee-tick{visibility:visible;}
+.ee-line{display:block;width:100%;height:.5px;}
+
 .footer{background:var(--dm);color:var(--w);padding:40px 0 0;}
 .footer-inner{max-width:var(--cx);margin:0 auto;padding:0 var(--px);display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:32px;}
 .footer-col h4{font-size:14px;font-weight:700;margin-bottom:12px;}
@@ -987,7 +998,7 @@ p{margin:0;}
     </button>
   </div>
   <div class="header-actions">
-    <a class="header-action" href="#">
+    <a class="header-action" href="#" data-ee-trigger aria-haspopup="menu" aria-controls="eeMenu" aria-expanded="false">
       <span class="header-action-icon"><img src="assets/icon-lists.svg" alt=""></span>
       <span class="header-action-label"><small>Lists &amp;</small><span>Buy again</span></span>
     </a>
@@ -1027,7 +1038,7 @@ p{margin:0;}
 </nav>
 
 <!-- ===== FMS RIBBON (scrolls with page, visible >1023px) ===== -->
-<div class="fms-ribbon">
+<div class="fms-ribbon" data-variant="new">
   <div class="fms-content">
     <div class="fms-method">
       <span class="fms-method-ico"><img data-rib-ico="delivery" src="assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="assets/fms_layer4.svg" alt="" hidden></span>
@@ -1063,7 +1074,7 @@ p{margin:0;}
       <img class="logo-icon" src="assets/logo.png" alt="Woolworths">
     </a>
     <div class="mobile-header-right">
-      <button class="mobile-icon-btn" aria-label="Lists">
+      <button class="mobile-icon-btn" aria-label="Lists" data-ee-trigger aria-haspopup="menu" aria-controls="eeMenu" aria-expanded="false">
         <img src="assets/icon-lists.svg" alt="" width="24" height="24">
       </button>
       <button class="mobile-icon-btn" aria-label="Account">
@@ -1087,7 +1098,7 @@ p{margin:0;}
 </div>
 
 <!-- Mobile FMS (scrolls with page, visible <=1023px) -->
-<div class="fms-mobile">
+<div class="fms-mobile" data-variant="new">
   <div class="fms-mobile-row">
     <div class="fms-mobile-item">
       <div class="fms-mhead"><span class="fms-method-ico"><img data-rib-ico="delivery" src="assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="assets/fms_layer4.svg" alt="" hidden></span><span class="fms-label" data-rib-where-label>Delivery to:</span></div>
@@ -1258,6 +1269,16 @@ p{margin:0;}
     &copy; 2024 Woolworths Group Limited. All rights reserved.
   </div>
 </footer>
+
+<!-- ===== EASTER EGG: FMS ribbon switcher (Figma Cart Redesign 6293:109752). Opens from the Lists button.
+     Every load starts on Current AU. A variant without its own ribbon yet (AU, NZ) shows the New ribbon until its design arrives. ===== -->
+<div class="ee-menu" id="eeMenu" role="menu" aria-label="FMS ribbon" hidden>
+  <button type="button" role="menuitemradio" data-ribbon="au" aria-checked="true"><span>Current AU FMS Ribbon</span><svg class="ee-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <img class="ee-line" src="assets/ee_line.svg" alt="" aria-hidden="true">
+  <button type="button" role="menuitemradio" data-ribbon="nz" aria-checked="false"><span>Current NZ FMS Ribbon</span><svg class="ee-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <img class="ee-line" src="assets/ee_line.svg" alt="" aria-hidden="true">
+  <button type="button" role="menuitemradio" data-ribbon="new" aria-checked="false"><span>New FMS Ribbon</span><svg class="ee-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
 
 <!-- Cart drawer -->
 <div class="scrim" id="scrim"></div>
@@ -1612,6 +1633,60 @@ p{margin:0;}
   car.addEventListener('focusout', function(e){ if (!car.contains(e.relatedTarget) && car.dataset.resume) { delete car.dataset.resume; play(); } });
   go(0);
   if (still) pause(); else play();   // reduced motion: starts paused
+})();
+</script>
+
+<!-- ===== EASTER EGG: FMS ribbon switcher ===== -->
+<script>
+(function () {
+  var menu = document.getElementById('eeMenu');
+  var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitemradio"]'));
+  var trigger = null;
+  // Only the chosen ribbon shows. Variants other than "new" are added as their designs arrive.
+  function setRibbonVariant(v) {
+    var show = document.querySelector('[data-variant="' + v + '"]') ? v : 'new';   // no ribbon of its own yet: show the New ribbon
+    document.querySelectorAll('[data-variant]').forEach(function (el) { el.hidden = el.dataset.variant !== show; });
+    items.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.ribbon === v); });
+  }
+  function place() {
+    var r = trigger.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.top = (r.bottom + 4) + 'px';
+    menu.style.left = Math.max(16, Math.min(r.left, window.innerWidth - w - 16)) + 'px';
+  }
+  function openMenu(t) {
+    trigger = t; menu.hidden = false; place();
+    t.setAttribute('aria-expanded', 'true');
+    (items.find(function (b) { return b.getAttribute('aria-checked') === 'true'; }) || items[0]).focus();
+  }
+  function closeMenu(refocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (refocus !== false) trigger.focus();
+  }
+  document.querySelectorAll('[data-ee-trigger]').forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!menu.hidden && trigger === t) closeMenu(); else { closeMenu(false); openMenu(t); }
+    });
+  });
+  items.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setRibbonVariant(b.dataset.ribbon);
+      closeMenu();
+    });
+  });
+  menu.addEventListener('keydown', function (e) {
+    var d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); var i = items.indexOf(document.activeElement); items[(i + d + items.length) % items.length].focus(); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); items[e.key === 'Home' ? 0 : items.length - 1].focus(); }
+    else if (e.key === 'Tab') closeMenu(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { e.stopPropagation(); closeMenu(); } }, true);
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !trigger.contains(e.target)) closeMenu(false); });
+  window.addEventListener('resize', function () { if (!menu.hidden) place(); });
+  window.addEventListener('scroll', function () { if (!menu.hidden) place(); }, { passive: true });
+  setRibbonVariant('au');   // every load starts on Current AU
 })();
 </script>
 
