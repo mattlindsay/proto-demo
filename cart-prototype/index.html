@@ -209,8 +209,45 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 .rewards-badge{position:absolute;left:32px;top:32px;width:18px;height:18px;pointer-events:none;}
 .header-action-icon img.rewards-badge,.mobile-icon-btn img.rewards-badge{width:18px;height:18px;}
 
+/* ===== NEW FMS RIBBON (Figma 6293:111262, breakpoints 6303:114418) =====
+   lg >=1280: one line, content spread across 550px. md 767-1279: one line, 10px gaps.
+   md also holds 767-1023 (user decision). sm/xs <767: two lines (method and time over the address). Always the full content width. */
+.nrib{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:2px 12px 2px 8px;border:0;border-radius:8px;background:#f4f4f4;font-family:inherit;color:#25251f;text-align:left;cursor:pointer;}
+.nrib:hover{background:#ececec;}
+.nrib:focus-visible{outline:2px solid var(--g);outline-offset:2px;}
+.nrib .tr{flex:none;position:relative;width:46px;height:46px;zoom:.848;}   /* the cart row's 46px icon, scaled to Figma's 39px */
+.nrib .tr img{position:absolute;left:50%;transform:translateX(-50%);top:8.14%;height:83.7%;width:auto;aspect-ratio:1;object-fit:contain;}
+.nrib .tr img.bag{left:calc(50% + .5px);top:-.5px;width:43.64px;height:47.35px;aspect-ratio:auto;}
+.nrib .tr .dtb{position:absolute;left:0;top:50%;width:45.704px;height:32.175px;margin-top:-16.09px;overflow:hidden;}
+.nrib .tr .dtb img{left:-6.27%;top:-5.68%;width:112.54%;height:109.09%;max-width:none;transform:none;aspect-ratio:auto;object-fit:fill;}
+.nrib .tr [hidden]{display:none;}
+.nrib-tx{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:550px;margin-left:-4px;font-size:16px;line-height:24px;white-space:nowrap;}
+.nrib-mt{flex:none;display:flex;gap:8px;font-weight:700;}
+.nrib-bar{flex:none;font-weight:700;color:#666;}
+.nrib-where{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#666;}
+.nrib-cta{display:none;flex:none;margin-left:auto;margin-right:-8px;color:#008446;font-size:16px;line-height:24px;font-weight:500;white-space:nowrap;}
+.nrib[data-empty] .nrib-cta{display:block;}
+.nrib[data-empty] .nrib-dot,.nrib[data-empty] [data-nrib-time]{display:none;}
+.nrib-chev{flex:none;position:relative;width:24px;height:24px;margin-left:auto;}
+.nrib[data-empty] .nrib-chev{margin-left:0;}
+.nrib-chev img{position:absolute;inset:26.68% 33.33% 28.6% 40.14%;width:26.5%;height:44.7%;}
+@media (max-width:1279px){ .nrib-tx{justify-content:flex-start;max-width:none;} }
+@media (max-width:766px){   /* md holds down to 767px (user decision) */
+  .nrib{padding:4px 12px;}
+  .nrib .tr{zoom:.696;margin-left:-2px;}   /* 32px icon in a 30px slot */
+  .nrib-tx{flex-direction:column;align-items:flex-start;gap:2px;margin-left:-4px;}
+  .nrib-mt{max-width:100%;gap:4px;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;}
+  .nrib-bar{display:none;}
+  .nrib-where{max-width:100%;font-size:12px;line-height:16px;}
+}
+
+/* NZ ribbon (Figma 6293:109714): the Current AU ribbon flipped, time first, labelled "Time slot:" */
+.lbl-nz{display:none;}
+html[data-ribbon="nz"] .lbl-au{display:none;}
+html[data-ribbon="nz"] .lbl-nz{display:inline;}
+
 /* ===== EASTER EGG MENU (Figma 6293:109745) ===== */
-.ee-menu{position:fixed;z-index:150;min-width:213px;display:flex;flex-direction:column;gap:12px;padding:20px 24px;border-radius:12px;background:#50504f;filter:drop-shadow(0 4px 4px rgba(0,0,0,.16));}
+.ee-menu{position:fixed;z-index:150;min-width:213px;display:flex;flex-direction:column;gap:12px;padding:20px 24px;border-radius:12px;background:rgba(50,50,50,.75);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 4px 8px rgba(0,0,0,.16);}
 .ee-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap;width:100%;padding:0;border:0;background:none;font-family:'Roboto',sans-serif;font-size:14px;line-height:20px;color:#fff;text-align:left;cursor:pointer;}
 .ee-menu button[aria-checked="false"]{color:rgba(255,255,255,.6);transition:color .15s ease;}
 .ee-menu button[aria-checked="false"]:hover,.ee-menu button[aria-checked="false"]:focus-visible{color:#fff;}
@@ -1038,7 +1075,7 @@ p{margin:0;}
 </nav>
 
 <!-- ===== FMS RIBBON (scrolls with page, visible >1023px) ===== -->
-<div class="fms-ribbon" data-variant="new">
+<div class="fms-ribbon" data-variant="au nz">
   <div class="fms-content">
     <div class="fms-method">
       <span class="fms-method-ico"><img data-rib-ico="delivery" src="assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="assets/fms_layer4.svg" alt="" hidden></span>
@@ -1051,7 +1088,7 @@ p{margin:0;}
     <div class="fms-divider"></div>
     <div class="fms-method">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 3"/></svg>
-      <span class="fms-method-label">Select a time:</span>
+      <span class="fms-method-label"><span class="lbl-au">Select a time:</span><span class="lbl-nz">Time slot:</span></span>
       <a href="#" class="fms-method-link" data-open-time aria-haspopup="dialog" aria-controls="timePanel">
         <span class="fms-method-value" data-rib-time>Today 9am – 2pm</span>
         <span class="fms-method-choose"><u data-rib-time-action>Change</u><img class="fms-chev" src="assets/rib_imgChevronRight.svg" alt="" width="8" height="8"></span>
@@ -1098,7 +1135,7 @@ p{margin:0;}
 </div>
 
 <!-- Mobile FMS (scrolls with page, visible <=1023px) -->
-<div class="fms-mobile" data-variant="new">
+<div class="fms-mobile" data-variant="au nz">
   <div class="fms-mobile-row">
     <div class="fms-mobile-item">
       <div class="fms-mhead"><span class="fms-method-ico"><img data-rib-ico="delivery" src="assets/icon-delivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="assets/fms_layer4.svg" alt="" hidden></span><span class="fms-label" data-rib-where-label>Delivery to:</span></div>
@@ -1108,7 +1145,7 @@ p{margin:0;}
     </div>
     <div class="fms-mobile-divider"></div>
     <div class="fms-mobile-item">
-      <div class="fms-mhead"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 3"/></svg><span class="fms-label">Select a time:</span></div>
+      <div class="fms-mhead"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 3"/></svg><span class="fms-label"><span class="lbl-au">Select a time:</span><span class="lbl-nz">Time slot:</span></span></div>
       <div class="fms-text">
         <span class="fms-value"><a href="#" data-rib-time data-open-time aria-haspopup="dialog" aria-controls="timePanel">Today 9am – 2pm</a></span>
       </div>
@@ -1117,6 +1154,19 @@ p{margin:0;}
 </div>
 
 <main class="main-body hp">
+
+  <!-- New FMS ribbon (Figma Cart Redesign 6293:111262; breakpoints 6303:114418). Mirrors the cart's FMS row and,
+       like it, opens Select method and time (close only, no Back). Shown when "New FMS Ribbon" is picked in the Lists menu. -->
+  <button class="nrib" data-variant="new" data-open-time aria-haspopup="dialog" aria-controls="timePanel" hidden>
+    <span class="tr"><img data-nrib-ico="del" src="assets/cart_imgDeliveryRoadBase.png" alt=""><img data-nrib-ico="bag" class="bag" src="assets/cart_inStoreBags.png" alt="" hidden><span data-nrib-ico="dtb" class="dtb" hidden><img src="assets/fms_iconDtbIsolated.png" alt=""></span></span>
+    <span class="nrib-tx">
+      <b class="nrib-mt"><span data-nrib-method>Delivery</span><span class="nrib-dot" aria-hidden="true">•</span><span data-nrib-time>Today 9am – 2pm</span></b>
+      <span class="nrib-bar" aria-hidden="true">|</span>
+      <span class="nrib-where" data-nrib-where>46 Smith St, Surry Hills, NSW, 2010</span>
+    </span>
+    <span class="nrib-cta">Select a time</span>
+    <span class="nrib-chev"><img src="assets/cart_imgIcon.svg" alt=""></span>
+  </button>
 
   <div class="hp-top">
     <section class="hp-car" id="hpCar" aria-roledescription="carousel" aria-label="Offers">
@@ -1271,7 +1321,8 @@ p{margin:0;}
 </footer>
 
 <!-- ===== EASTER EGG: FMS ribbon switcher (Figma Cart Redesign 6293:109752). Opens from the Lists button.
-     Every load starts on Current AU. A variant without its own ribbon yet (AU, NZ) shows the New ribbon until its design arrives. ===== -->
+     Every load starts on Current AU (the ribbon below the nav). NZ is the same ribbon flipped, time first (Figma 6293:109714).
+     New is the cart's FMS row as a page ribbon (Figma 6293:111262). ===== -->
 <div class="ee-menu" id="eeMenu" role="menu" aria-label="FMS ribbon" hidden>
   <button type="button" role="menuitemradio" data-ribbon="au" aria-checked="true"><span>Current AU FMS Ribbon</span><svg class="ee-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <img class="ee-line" src="assets/ee_line.svg" alt="" aria-hidden="true">
@@ -1644,8 +1695,17 @@ p{margin:0;}
   var trigger = null;
   // Only the chosen ribbon shows. Variants other than "new" are added as their designs arrive.
   function setRibbonVariant(v) {
-    var show = document.querySelector('[data-variant="' + v + '"]') ? v : 'new';   // no ribbon of its own yet: show the New ribbon
-    document.querySelectorAll('[data-variant]').forEach(function (el) { el.hidden = el.dataset.variant !== show; });
+    // Current AU and NZ share one ribbon; NZ flips it (time first) through html[data-ribbon="nz"].
+    // New is its own ribbon at the top of the page (.nrib).
+    var has = function (x) { return document.querySelector('[data-variant~="' + x + '"]'); };
+    var show = has(v) ? v : 'au';
+    document.documentElement.dataset.ribbon = show;
+    // NZ: time first. Reverse the row in the DOM (not CSS order) so tab order matches what's seen.
+    document.querySelectorAll('.fms-content, .fms-mobile-row').forEach(function (row) {
+      var timeFirst = !!row.firstElementChild.querySelector('[data-open-time]');
+      if (timeFirst !== (show === 'nz')) [row.children[1], row.children[0]].forEach(function (c) { row.appendChild(c); });
+    });
+    document.querySelectorAll('[data-variant]').forEach(function (el) { el.hidden = el.dataset.variant.split(' ').indexOf(show) < 0; });
     items.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.ribbon === v); });
   }
   function place() {
@@ -2233,8 +2293,20 @@ p{margin:0;}
     fmsSub.textContent = del ? ADDRESS : STORE;
     fmsBtn.toggleAttribute('data-empty', !label);
     setRibbon(method, label);
+    setNewRibbon(del, label);
     var tx = fmsBtn.querySelector('.tx');
     if (tx.animate) tx.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
+  }
+  // New FMS ribbon (top of the page) mirrors the cart row exactly: same icon, title and address
+  function setNewRibbon(del, label) {
+    var nr = document.querySelector('.nrib'); if (!nr) return;
+    var ico = del ? 'del' : (STORE_WAY === 'i' ? 'bag' : 'dtb');
+    nr.querySelectorAll('[data-nrib-ico]').forEach(function (el) { el.hidden = el.dataset.nribIco !== ico; });
+    nr.querySelector('[data-nrib-method]').textContent = label ? (del ? 'Delivery' : wayName()) : (del ? 'Delivery' : 'Collection');
+    nr.querySelector('[data-nrib-time]').textContent = label || '';
+    nr.querySelector('[data-nrib-where]').textContent = del ? ADDRESS : STORE;
+    nr.toggleAttribute('data-empty', !label);
+    nr.setAttribute('aria-label', (label ? (del ? 'Delivery' : wayName()) + ', ' + label : (del ? 'Delivery' : 'Collection') + ', no time selected') + ', ' + (del ? ADDRESS : STORE) + '. Change method and time');
   }
   // Page ribbon (desktop + mobile) mirrors the cart row: method, address/store and reserved time
   function setRibbon(method, label) {
