@@ -1910,7 +1910,7 @@ p{margin:0;}
     each('data-open-addr', function (el) { el.setAttribute('aria-controls', del ? 'addrPanel' : 'storePanel'); });
     each('data-rib-where-label', function (el) { el.textContent = del ? 'Delivery to:' : wayName() + ' from:'; });
     each('data-rib-where', function (el) { el.textContent = del ? ADDRESS : STORE; });
-    var when = label === 'Now' ? (del ? 'Delivery Now' : 'Direct to boot Now') : label;   // bare "Now" needs its method
+    var when = label === 'Now' ? (del ? 'In approx. 55 mins' : 'Ready within 30 mins') : label;   // "Now" slots show their timing, as on the slot
     each('data-rib-time', function (el) { el.textContent = when || 'View available times'; });
     each('data-rib-time-action', function (el) { el.textContent = label ? 'Change' : 'Choose'; });
   }
