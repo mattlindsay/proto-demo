@@ -71,7 +71,7 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 /* Value + action form one tap target, from the value to the end of the row */
 .fms-method-link{display:flex;align-items:center;gap:8px;flex:1;min-width:0;align-self:stretch;color:inherit;text-decoration:none;cursor:pointer;}
 .fms-method-link:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:4px;}
-.fms-method-value,.fms-method-choose u{font-size:14px;color:var(--gl);text-decoration:underline;}
+.fms-method-value,.fms-method-choose u{font-size:14px;color:var(--gd);text-decoration:underline;}
 .fms-method-choose{display:flex;align-items:center;gap:8px;margin-left:auto;white-space:nowrap;}
 .fms-method-ico{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
 .fms-method-ico img[hidden]{display:none;}
@@ -228,12 +228,14 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 /* Mobile FMS — scrolls with page */
 .fms-mobile{display:none;background:var(--bg);border-bottom:1px solid var(--bd);padding:0 var(--px);}
 .fms-mobile-row{display:flex;align-items:center;gap:0;}
-.fms-mobile-item{display:flex;align-items:flex-start;gap:8px;flex:1;padding:8px 0;}
-.fms-mobile-item svg,.fms-mobile-item img{width:20px;height:20px;flex-shrink:0;margin-top:1px;}
-.fms-mobile-item .fms-text{display:flex;flex-direction:column;gap:2px;}
-.fms-mobile-item .fms-label{font-size:14px;font-weight:700;color:var(--dk);line-height:20px;}
-.fms-mobile-item .fms-value{font-size:14px;color:var(--dk);line-height:20px;}
-.fms-mobile-item .fms-value a{color:var(--g);text-decoration:underline;}
+.fms-mobile-item{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;padding:8px 0;}
+/* Figma 6293:109601: icon + label on the first line, the link left-aligned under the icon on one line, cut off with an ellipsis */
+.fms-mobile-item .fms-mhead{display:flex;align-items:center;gap:8px;max-width:100%;}
+.fms-mobile-item svg,.fms-mobile-item img{width:20px;height:20px;flex-shrink:0;}
+.fms-mobile-item .fms-text{display:block;width:100%;min-width:0;}
+.fms-mobile-item .fms-label{min-width:0;font-size:14px;font-weight:700;color:var(--dk);line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fms-mobile-item .fms-value{display:block;font-size:14px;color:var(--dk);line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fms-mobile-item .fms-value a{color:var(--gd);text-decoration:underline;}
 .fms-mobile-divider{width:1px;height:40px;background:var(--bd);flex-shrink:0;margin:0 16px;}
 
 
@@ -691,17 +693,15 @@ body{font-family:'Roboto',sans-serif;color:var(--dk);background:var(--w);min-wid
 <div class="fms-mobile">
   <div class="fms-mobile-row">
     <div class="fms-mobile-item">
-      <span class="fms-method-ico"><img data-rib-ico="delivery" src="cart-prototype/assets/rib_imgDelivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="cart-prototype/assets/fms_layer4.svg" alt="" hidden></span>
+      <div class="fms-mhead"><span class="fms-method-ico"><img data-rib-ico="delivery" src="cart-prototype/assets/rib_imgDelivery.svg" alt="" width="20" height="20"><img data-rib-ico="collection" class="dtb" src="cart-prototype/assets/fms_layer4.svg" alt="" hidden></span><span class="fms-label" data-rib-where-label>Delivery to:</span></div>
       <div class="fms-text">
-        <span class="fms-label" data-rib-where-label>Delivery to:</span>
         <span class="fms-value"><a href="#" data-rib-where data-open-addr aria-haspopup="dialog" aria-controls="cvpPanel">Set your delivery address</a></span>
       </div>
     </div>
     <div class="fms-mobile-divider"></div>
     <div class="fms-mobile-item">
-      <span class="fms-method-ico"><img src="cart-prototype/assets/rib_imgTime.svg" alt="" width="20" height="20"></span>
+      <div class="fms-mhead"><span class="fms-method-ico"><img src="cart-prototype/assets/rib_imgTime.svg" alt="" width="20" height="20"></span><span class="fms-label">Select a time:</span></div>
       <div class="fms-text">
-        <span class="fms-label">Select a time:</span>
         <span class="fms-value"><a href="#" data-open-time aria-haspopup="dialog" aria-controls="cvpPanel">View available times</a></span>
       </div>
     </div>
